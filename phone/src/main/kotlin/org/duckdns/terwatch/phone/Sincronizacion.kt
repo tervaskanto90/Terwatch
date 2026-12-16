@@ -47,7 +47,8 @@ object Sincronizacion {
         if (!cerrojo.tryLock()) return@withContext "ya se está revisando"
         try {
             val app = ctx.applicationContext
-            val pub = runCatching { Publicacion.leer(URL_VERSION) }
+            val pub = if (RedLocal.falta(app)) Result.failure(Exception(RedLocal.AVISO))
+            else runCatching { Publicacion.leer(URL_VERSION) }
             val partes = mutableListOf<String>()
             partes += reloj(app, pub.getOrNull())
             partes += telefono(app, pub, enPrimerPlano)

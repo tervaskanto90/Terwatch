@@ -207,3 +207,13 @@
   - Segmentos, Binario, Terminal y Colectivo arman la hora con `[HOUR_0_23]`: siempre 24 horas.
 - **Pendiente:** verlas en el reloj de verdad (sobre todo las que se mueven: Radar, Tambor, Hipnosis, Colectivo,
   Palabras) y corregir lo que no ande.
+
+## 2026-12-16 — las actualizaciones no llegaban al teléfono
+- **Síntoma:** en Ajustes, "failed to connect to terwatch.duckdns.org/192.168.1.250 (port 443) … after 8000ms". Desde
+  Chrome del mismo teléfono la PC contesta, el ping llega y no hay firewall.
+- **Causa:** Android 17 corta las conexiones a la red local de las apps que apuntan a la API 37 y no tienen el permiso
+  `ACCESS_LOCAL_NETWORK` (grupo "Dispositivos cercanos"). La conexión no da error: se queda esperando.
+- **Arreglo:** la app del teléfono declara el permiso, lo pide al abrirse y, si falta, Ajustes lo dice en vez del
+  error de conexión (`RedLocal.kt`). El reloj no lo necesita: recibe todo por el teléfono.
+- **Ojo:** la 1.0.0 no puede actualizarse sola (no llega a la PC); la versión que trae el arreglo se instala una vez a
+  mano desde Chrome (`terwatch-telefono.apk`). De ahí en adelante se actualiza sola.
