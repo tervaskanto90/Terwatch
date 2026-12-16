@@ -120,5 +120,5 @@ if [ -f docs/CHANGELOG.md ]; then cat docs/CHANGELOG.md.nuevo >> docs/CHANGELOG.
 else mv docs/CHANGELOG.md.nuevo docs/CHANGELOG.md; fi
 git add docs/CHANGELOG.md
 git commit -q -m "Publicada Terwatch $NOMBRE ($CODIGO)"
-git tag "v$NOMBRE-$CODIGO"
+git tag -a -m "Terwatch $NOMBRE ($CODIGO)" "v$NOMBRE-$CODIGO"
 echo "Anotada en docs/CHANGELOG.md (commit y etiqueta v$NOMBRE-$CODIGO). Subilos con: git push --follow-tags"
