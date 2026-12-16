@@ -4,7 +4,9 @@ package org.duckdns.terwatch.phone
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.background
@@ -61,11 +63,15 @@ private fun App(modelo: Modelo) {
     val novedad by modelo.novedad.collectAsStateWithLifecycle()
     val instalacion by Instalador.resultado.collectAsStateWithLifecycle()
 
+    // Android 17: el permiso de red local, para llegar a la PC de casa. Al contestar (sí o no) se revisa.
+    val pedirRedLocal = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { modelo.revisar() }
+
     // Al abrir y cada 6 h con la app abierta.
     LaunchedEffect(Unit) {
+        if (RedLocal.falta(ctx)) pedirRedLocal.launch(RedLocal.PERMISO) else modelo.revisar()
         while (true) {
-            modelo.revisar()
             delay(6 * 60 * 60 * 1000L)
+            modelo.revisar()
         }
     }
     LaunchedEffect(instalacion) {

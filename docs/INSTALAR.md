@@ -72,6 +72,8 @@ al reloj su app nueva y vuelve a aplicar la cara puesta si cambió.
 
 1. En Chrome, abrí **`https://terwatch.duckdns.org/terwatch-telefono.apk`** (en casa, o afuera con Tailscale).
 2. Permití que Chrome instale apps, instalá y abrí Terwatch.
+   Al abrirla pide **Dispositivos cercanos**: aceptá. Android 17 no deja que las apps hablen con la PC de casa sin ese
+   permiso, y sin él las actualizaciones no llegan.
 3. Trabas posibles:
    - **Play Protect:** Más detalles → **Instalar de todas formas**.
    - **Samsung no deja instalar:** Ajustes → Seguridad y privacidad → **Bloqueador automático** → apagado. Instalá y
