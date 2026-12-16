@@ -183,3 +183,11 @@
 - DuckDNS: la web no guardó la IP; se cambió con la URL de actualización y el token de `~/catalogo/.env`.
 - Primera publicación: 1.0.0 (26121601), compilada y firmada en Docker en la PC, sin errores.
 - **Descubierto:** en `sed`, el separador `#` choca con un comentario `#` en el reemplazo; se usa `|`.
+- Teléfono: instalado desde Chrome, sin trabas. Muestra las dos caras.
+- Reloj: la PC no tiene Wi-Fi y la compu del trabajo no se usa (además, su red rompió la descarga de adb). Se
+  instaló desde el teléfono con GeminiMan WearOS Manager, por depuración inalámbrica. **Anduvo todo**: Octavio
+  aplicó una cara desde el teléfono y se puso en el reloj, sin ADB desde una compu ni la app de Google.
+- Así instalada, la primera actualización del reloj va a pedir confirmar una vez en el reloj (no quedó como su propia
+  instaladora). Va en INSTALAR.md.
+- **Pendiente de comprobar:** que se ponga con la app del reloj cerrada y la primera actualización del reloj (en la
+  próxima publicación).

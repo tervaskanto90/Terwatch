@@ -3,7 +3,7 @@
 Terwatch son dos apps: una en el teléfono (el catálogo de caras) y una en el reloj (recibe la cara y la pone). Las
 dos se actualizan solas desde **`https://terwatch.duckdns.org/`**, igual que TerFlix. Esta guía se hace una sola vez.
 
-Orden: 1 y 2 en la PC de TerFlix, 3 en el teléfono, 4 en la Legion (o cualquier compu en el Wi-Fi de casa).
+Orden: 1 y 2 en la PC de TerFlix, 3 y 4 en el teléfono y el reloj.
 
 ## 1. En la PC: claves y servidor (una sola vez)
 
@@ -80,31 +80,28 @@ al reloj su app nueva y vuelve a aplicar la cara puesta si cambió.
 5. **La primera actualización** te pregunta una vez: permitile a Terwatch instalar apps y tocá Actualizar. Desde ahí
    Terwatch queda como su propia instaladora y no pregunta más.
 
-## 4. En el reloj (Pixel Watch 3), desde la Legion
+## 4. En el reloj (Pixel Watch 3), desde el teléfono
 
-La app del reloj no se puede bajar desde el reloj, así que la primera vez va por Wi-Fi desde una compu. La compu
-tiene que estar **en el mismo Wi-Fi que el reloj** (el de casa, no el cable de la PC: la PC no llega a los aparatos
-del Wi-Fi).
+La app del reloj no se baja desde el reloj: la primera vez va por Wi-Fi. Así se hizo el 2026-12-16, sin compu (la
+PC de TerFlix no tiene Wi-Fi y no llega a los aparatos del Wi-Fi; una compu del trabajo, mejor no usarla):
 
-1. En la Legion: bajá "SDK Platform-Tools" de `developer.android.com/tools/releases/platform-tools` y descomprimilo
-   (por ejemplo en `C:\platform-tools`). Necesitás también este repo y Git Bash.
-2. En el reloj, **modo desarrollador:** Ajustes → Sistema → Información → Versiones → tocá 7 veces "Número de
-   compilación".
-3. En el reloj: Ajustes → **Opciones para desarrolladores** → prendé **Depuración por ADB** y **Depuración
-   inalámbrica**. Entrá a Depuración inalámbrica → **Vincular nuevo dispositivo**. Si el Wi-Fi del reloj se apaga solo,
-   abrí Ajustes → Conectividad → Wi-Fi y prendelo.
-4. En la Legion, en Git Bash, dentro del repo:
+1. En el teléfono, con Chrome, bajá `https://terwatch.duckdns.org/terwatch-reloj.apk` y dejalo en Descargas sin
+   abrirlo (es la app del reloj).
+2. Instalá **GeminiMan WearOS Manager** de la Play Store.
+3. En el reloj: Ajustes → Sistema → Información → Versiones → tocá 7 veces "Número de compilación". Después,
+   Opciones para desarrolladores → prendé **Depuración por ADB** y **Depuración inalámbrica** (con el Wi-Fi del reloj
+   prendido). Si el reloj se pasa a Bluetooth, apagá un rato el Bluetooth del teléfono.
+4. Depuración inalámbrica → **Vincular nuevo dispositivo**: cargá en la app la dirección, el puerto y el código.
+   Para conectar, la dirección de la pantalla de Depuración inalámbrica (es otro puerto).
+5. En la app, instalar APK → `terwatch-reloj.apk`.
+6. En el reloj, **abrí Terwatch** y aceptá **"Permitir que Terwatch cambie la cara del reloj"**. Apagá la Depuración
+   inalámbrica y volvé a prender el Bluetooth del teléfono.
 
-   ```bash
-   ADB=/c/platform-tools/adb.exe scripts/instalar-reloj.sh
-   ```
+Instalada así, Terwatch no queda como su propia instaladora: **la primera actualización del reloj pide confirmar una
+vez en el reloj** (abrí Terwatch en el reloj si no aparece). Desde ahí se actualiza sola.
 
-   Baja la última versión, revisa que no esté dañada y te pide la dirección y el código que muestra el reloj, y
-   después la dirección de la pantalla "Depuración inalámbrica" (el puerto es otro). Instala la app de forma que las
-   actualizaciones no pregunten nada en el reloj.
-5. En el reloj, **abrí Terwatch** y aceptá **"Permitir que Terwatch cambie la cara del reloj"**. Es una sola vez: con
-   eso las caras se ponen solas.
-6. Apagá la Depuración inalámbrica (y, si querés, las opciones para desarrolladores).
+**Con una compu en el mismo Wi-Fi** (con adb): `scripts/instalar-reloj.sh` hace lo mismo y además instala con
+`-i org.duckdns.terwatch`, así ni la primera actualización pregunta.
 
 ## 5. Probar que anda
 
