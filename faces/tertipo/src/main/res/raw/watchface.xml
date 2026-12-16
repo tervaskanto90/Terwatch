@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ter Tipo (WFF 4): digital. La hora enorme en Archivo 800 crema, los minutos debajo en ámbar y el día abajo en
+     Archivo 600. Lienzo de 450. En ambiente, la hora y los minutos más chicos y sin el día (menos píxeles prendidos).
+     Las fuentes están recortadas a lo que se usa (dígitos; mayúsculas para el día): ver faces/README.md. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL" />
+    <Metadata key="PREVIEW_TIME" value="10:08:32" />
+    <Scene backgroundColor="#000000">
+        <Group name="activa" x="0" y="0" width="450" height="450">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <DigitalClock x="0" y="48" width="450" height="176">
+                <TimeText x="0" y="0" width="450" height="176" format="hh" align="CENTER">
+                    <Font family="archivo_extrabold" size="168" color="#F3EFE9" />
+                </TimeText>
+            </DigitalClock>
+            <DigitalClock x="0" y="212" width="450" height="176">
+                <TimeText x="0" y="0" width="450" height="176" format="mm" align="CENTER">
+                    <Font family="archivo_extrabold" size="168" color="#F2A33C" />
+                </TimeText>
+            </DigitalClock>
+            <PartText name="dia" x="75" y="384" width="300" height="32">
+                <Text align="CENTER">
+                    <Font family="archivo_semibold" size="22" color="#A89F95" letterSpacing="0.08">
+                        <Upper><Template>%s %d<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY]" /></Template></Upper>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+            <Variant mode="AMBIENT" target="alpha" value="255" />
+            <DigitalClock x="0" y="105" width="450" height="124">
+                <TimeText x="0" y="0" width="450" height="124" format="hh" align="CENTER">
+                    <Font family="archivo_extrabold" size="118" color="#F3EFE9" />
+                </TimeText>
+            </DigitalClock>
+            <DigitalClock x="0" y="221" width="450" height="124">
+                <TimeText x="0" y="0" width="450" height="124" format="mm" align="CENTER">
+                    <Font family="archivo_extrabold" size="118" color="#D98A1F" />
+                </TimeText>
+            </DigitalClock>
+        </Group>
+    </Scene>
+</WatchFace>

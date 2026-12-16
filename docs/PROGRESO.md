@@ -35,3 +35,32 @@
 - **Pendiente:**
   - Fijar las acciones de GitHub por commit, como en TerFlix.
   - Que `terwatch.duckdns.org` apunte a la PC, como los otros dominios (hoy tiene la IP pública).
+
+## 2026-12-16 — etapa 1: caras
+- `faces/build.gradle.kts`: configuración común. Cada carpeta con `ficha.json` es una cara con:
+  - paquete `org.duckdns.terwatch.watchfacepush.<id>`;
+  - WFF 4, minSdk 36, sin código (`enableKotlin = false`, R8 sin dex);
+  - nombre tomado de la ficha;
+  - firma propia de las caras.
+- **Ter Mínima** (analógica):
+  - 12 marcas; agujas crema rectas, hechas con `PartDraw` + `Transform` de ángulo, sin imágenes; segundero ámbar.
+  - En ambiente se apaga el segundero. Pesa 23 KB.
+- **Ter Tipo** (digital):
+  - Hora en Archivo 800 crema, minutos en ámbar y el día ("MIÉ. 16") en Archivo 600.
+  - En ambiente: más chica, minutos en `#D98A1F` y sin el día (8,3 % prendido).
+  - Fuentes recortadas a lo que usa (5 y 8 KB). Pesa 33 KB.
+- `scripts/previews.cjs` dibuja los previews desde el `watchface.xml` con Chromium y mide cuánto queda prendido en
+  ambiente.
+- `scripts/compilar.sh` hace todo en un paso:
+  - previews;
+  - compila y firma las caras;
+  - las valida con `wff-validator`, `memory-footprint` y `validator-push-cli` 1.1.0-alpha01 (este último da el token);
+  - arma `salida/assets/caras/` (APK, token, ficha y previews), que entra como assets en la app del teléfono;
+  - compila reloj y teléfono.
+- `./new-face.sh <id> "Nombre"` copia `faces/_plantilla` y dibuja el preview. Guía en `faces/README.md`.
+- **Descubierto:**
+  - El validador de Push revisa la firma, así que el token se saca del APK ya firmado. Por eso todo se arma en la PC.
+  - R8 acorta los nombres de los archivos de `res/` en las caras, y aun así pasan los tres validadores.
+- **Pendiente:**
+  - Ver las caras en el reloj de verdad. El preview es una aproximación y el centrado vertical del texto puede
+    variar unos píxeles.

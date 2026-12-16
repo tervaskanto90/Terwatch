@@ -1,0 +1,11 @@
+{
+  "id": "tertipo",
+  "nombre": "Ter Tipo",
+  "descripcion": "Digital y grande. La hora en Archivo bien negrita, los minutos en ámbar y el día abajo.",
+  "estilo": "Digital",
+  "acento": "#F2A33C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

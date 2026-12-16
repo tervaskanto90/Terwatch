@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ter Mínima (WFF 4): analógica, fondo negro, agujas crema y segundero ámbar. Lienzo de 450 (escala sola a 408 y 456).
+     Las agujas son rectángulos que giran alrededor del centro (Transform angle). En ambiente se apaga el segundero. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="ANALOG" />
+    <Metadata key="PREVIEW_TIME" value="10:08:32" />
+    <Scene backgroundColor="#000000">
+        <Group name="marcas" x="0" y="0" width="450" height="450">
+        <PartDraw name="marca0" x="0" y="0" width="450" height="450" angle="0">
+            <Rectangle x="222" y="12" width="6" height="30"><Fill color="#F3EFE9" /></Rectangle>
+        </PartDraw>
+        <PartDraw name="marca1" x="0" y="0" width="450" height="450" angle="30">
+            <Rectangle x="223" y="12" width="4" height="18"><Fill color="#F3EFE9" /></Rectangle>
+        </PartDraw>
+        <PartDraw name="marca2" x="0" y="0" width="450" height="450" angle="60">
+            <Rectangle x="223" y="12" width="4" height="18"><Fill color="#F3EFE9" /></Rectangle>
+        </PartDraw>
+        <PartDraw name="marca3" x="0" y="0" width="450" height="450" angle="90">
+            <Rectangle x="222" y="12" width="6" height="30"><Fill color="#F3EFE9" /></Rectangle>
+        </PartDraw>
+        <PartDraw name="marca4" x="0" y="0" width="450" height="450" angle="120">
+            <Rectangle x="223" y="12" width="4" height="18"><Fill color="#F3EFE9" /></Rectangle>
+        </PartDraw>
+        <PartDraw name="marca5" x="0" y="0" width="450" height="450" angle="150">
+            <Rectangle x="223" y="12" width="4" height="18"><Fill color="#F3EFE9" /></Rectangle>
+        </PartDraw>
+        <PartDraw name="marca6" x="0" y="0" width="450" height="450" angle="180">
+            <Rectangle x="222" y="12" width="6" height="30"><Fill color="#F3EFE9" /></Rectangle>
+        </PartDraw>
+        <PartDraw name="marca7" x="0" y="0" width="450" height="450" angle="210">
+            <Rectangle x="223" y="12" width="4" height="18"><Fill color="#F3EFE9" /></Rectangle>
+        </PartDraw>
+        <PartDraw name="marca8" x="0" y="0" width="450" height="450" angle="240">
+            <Rectangle x="223" y="12" width="4" height="18"><Fill color="#F3EFE9" /></Rectangle>
+        </PartDraw>
+        <PartDraw name="marca9" x="0" y="0" width="450" height="450" angle="270">
+            <Rectangle x="222" y="12" width="6" height="30"><Fill color="#F3EFE9" /></Rectangle>
+        </PartDraw>
+        <PartDraw name="marca10" x="0" y="0" width="450" height="450" angle="300">
+            <Rectangle x="223" y="12" width="4" height="18"><Fill color="#F3EFE9" /></Rectangle>
+        </PartDraw>
+        <PartDraw name="marca11" x="0" y="0" width="450" height="450" angle="330">
+            <Rectangle x="223" y="12" width="4" height="18"><Fill color="#F3EFE9" /></Rectangle>
+        </PartDraw>
+        </Group>
+        <PartDraw name="horas" x="0" y="0" width="450" height="450">
+            <Rectangle x="219" y="112" width="12" height="125"><Fill color="#F3EFE9" /></Rectangle>
+            <Transform target="angle" value="([HOUR_0_11] + [MINUTE] / 60) * 30" />
+        </PartDraw>
+        <PartDraw name="minutos" x="0" y="0" width="450" height="450">
+            <Rectangle x="221" y="50" width="8" height="187"><Fill color="#F3EFE9" /></Rectangle>
+            <Transform target="angle" value="([MINUTE] + [SECOND] / 60) * 6" />
+        </PartDraw>
+        <PartDraw name="segundos" x="0" y="0" width="450" height="450">
+            <Rectangle x="224" y="36" width="2" height="229"><Fill color="#F2A33C" /></Rectangle>
+            <Ellipse x="217" y="217" width="16" height="16"><Fill color="#F2A33C" /></Ellipse>
+            <Transform target="angle" value="[SECOND] * 6" />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+        </PartDraw>
+        <PartDraw name="centro" x="0" y="0" width="450" height="450">
+            <Ellipse x="221" y="221" width="8" height="8"><Fill color="#000000" /></Ellipse>
+        </PartDraw>
+    </Scene>
+</WatchFace>

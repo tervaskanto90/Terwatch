@@ -10,7 +10,7 @@ plugins {
 // compilación de release sale con la clave de depuración y publicar.sh la rechaza.
 val firma = Properties().apply {
     val f = file("${System.getProperty("user.home")}/.config/terwatch/firma/app.properties")
-    if (f.exists()) f.inputStream().use { load(it) }
+    if (f.exists() && findProperty("terwatch.sinFirma") != "true") f.inputStream().use { load(it) }
 }
 
 android {

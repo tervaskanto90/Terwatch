@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- __NOMBRE__ (WFF 4). Plantilla: hora digital centrada. Lienzo de 450 × 450 (el reloj lo escala).
+     Guía: https://developer.android.com/training/wearables/wff · Cómo armar una cara: faces/README.md -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL" />
+    <Metadata key="PREVIEW_TIME" value="10:08:32" />
+    <Scene backgroundColor="#000000">
+        <DigitalClock x="0" y="165" width="450" height="120">
+            <TimeText x="0" y="0" width="450" height="120" format="hh:mm" align="CENTER">
+                <Font family="SYNC_TO_DEVICE" size="110" color="#FFFFFF" />
+            </TimeText>
+            <!-- En ambiente (pantalla apagada), más tenue: -->
+            <Variant mode="AMBIENT" target="alpha" value="160" />
+        </DigitalClock>
+    </Scene>
+</WatchFace>

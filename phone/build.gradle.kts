@@ -10,7 +10,7 @@ plugins {
 // compilación de release sale con la clave de depuración y publicar.sh la rechaza.
 val firma = Properties().apply {
     val f = file("${System.getProperty("user.home")}/.config/terwatch/firma/app.properties")
-    if (f.exists()) f.inputStream().use { load(it) }
+    if (f.exists() && findProperty("terwatch.sinFirma") != "true") f.inputStream().use { load(it) }
 }
 
 android {
@@ -46,6 +46,12 @@ android {
     }
 
     buildFeatures { compose = true }
+}
+
+// Las caras (APK, token, ficha y previews) las arma scripts/compilar.sh en salida/assets/caras/ y van como assets.
+val assetsCaras = rootProject.layout.projectDirectory.dir("salida/assets").asFile.apply { mkdirs() }
+androidComponents {
+    onVariants { it.sources.assets?.addStaticSourceDirectory(assetsCaras.path) }
 }
 
 dependencies {
