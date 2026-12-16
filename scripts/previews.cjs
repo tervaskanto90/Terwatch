@@ -2,7 +2,8 @@
 // Chromium (Playwright). No es el motor del reloj, pero entiende lo que usan las caras de Terwatch:
 //   Group, Condition, PartDraw (Rectangle, RoundRectangle, Ellipse, Line, Arc; Fill y Stroke con color, rayado o
 //   degradé lineal, radial o circular), PartText (Text y TextCircular, Template, Upper/Lower, brillo, contorno y
-//   sombra), DigitalClock/TimeText, Transform sobre cualquier atributo, Variant de ambiente y las funciones de las
+//   sombra), PartImage y AnalogClock con agujas de imagen (res/drawable-nodpi), DigitalClock/TimeText, Transform
+//   sobre cualquier atributo, Variant de ambiente y las funciones de las
 //   expresiones (sin, cos, floor, clamp...). Gyro y Animation se ignoran (el preview es una foto quieta).
 // Si una cara usa otra cosa, avisa y hay que poner los PNG a mano (faces/<id>/preview*.png).
 //
@@ -15,10 +16,14 @@ const path = require("node:path");
 const { chromium } = require(process.env.PLAYWRIGHT || "playwright");
 
 const DIBUJAR = String.raw`
-async function dibujar(xmlTexto, fuentes, ambiente, fecha) {
+async function dibujar(xmlTexto, fuentes, ambiente, fecha, imagenesB64) {
   for (const [familia, datos] of Object.entries(fuentes)) {
     const f = new FontFace(familia, Uint8Array.from(atob(datos), (c) => c.charCodeAt(0)));
     await f.load(); document.fonts.add(f);
+  }
+  const imagenes = {};
+  for (const [nombre, datos] of Object.entries(imagenesB64 || {})) {
+    const im = new Image(); im.src = "data:image/png;base64," + datos; await im.decode(); imagenes[nombre] = im;
   }
   const doc = new DOMParser().parseFromString(xmlTexto, "application/xml");
   const raiz = doc.documentElement;
@@ -227,10 +232,25 @@ async function dibujar(xmlTexto, fuentes, ambiente, fecha) {
     const dos = (n) => String(n).padStart(2, "0");
     return formato.replace(/HH|H|hh|h|mm|m|ss|s/g, (t) => ({ HH: dos(hh), H: hh, hh: dos(hh), h: hh, mm: dos(mm), m: mm, ss: dos(ss), s: ss })[t]);
   };
-  const ignorar = ["Transform", "Variant", "Metadata", "Localization", "Gyro", "Animation", "ScreenReader", "Launch"];
+  const ignorar = ["Transform", "Variant", "Metadata", "Localization", "Gyro", "Animation", "ScreenReader", "Launch", "Sweep", "Tick", "ImageFilters"];
+  const recurso = (nombre) => imagenes[nombre] || (avisos.add("imagen " + nombre), null);
+  const angulosDeAguja = { HourHand: ((hh % 12) + mm / 60 + ss / 3600) * 30, MinuteHand: (mm + ss / 60) * 6, SecondHand: ss * 6 };
   const nodo = (el) => {
     switch (el.tagName) {
       case "Group": case "AnalogClock": case "DigitalClock": return caja(el, () => [...el.children].forEach(nodo));
+      case "PartImage": return caja(el, (w, h) => {
+        const im = recurso(el.querySelector(":scope > Image").getAttribute("resource"));
+        if (im) g.drawImage(im, 0, 0, w, h);
+      });
+      case "HourHand": case "MinuteHand": case "SecondHand": {
+        const im = recurso(el.getAttribute("resource"));
+        const x = num(el, "x"), y = num(el, "y"), w = num(el, "width"), h = num(el, "height"), alfa = num(el, "alpha", 255) / 255;
+        if (!im || alfa <= 0) return;
+        const px = x + num(el, "pivotX", 0.5) * w, py = y + num(el, "pivotY", 0.5) * h;
+        g.save(); g.globalAlpha *= alfa; g.translate(px, py); g.rotate((angulosDeAguja[el.tagName] * Math.PI) / 180); g.translate(-px, -py);
+        g.drawImage(im, x, y, w, h); g.restore();
+        return;
+      }
       case "Condition": {
         const exprs = {};
         for (const e of el.querySelectorAll(":scope > Expressions > Expression")) exprs[e.getAttribute("name")] = e.textContent;
@@ -293,11 +313,17 @@ async function main() {
         if (!(familia in fuentes)) fuentes[familia] = fs.readFileSync(path.join(d, f)).toString("base64");
       }
     }
+    // Capas de imagen de la cara (las dibuja scripts/taller). El preview que ve el reloj no cuenta.
+    const imagenes = {};
+    const dirImg = path.join(res, "drawable-nodpi");
+    if (fs.existsSync(dirImg)) for (const f of fs.readdirSync(dirImg)) {
+      if (f.endsWith(".png") && f !== "preview.png") imagenes[f.replace(/\.png$/, "")] = fs.readFileSync(path.join(dirImg, f)).toString("base64");
+    }
     await pagina.evaluate((nombres) => { window.__familias = Object.fromEntries(nombres.map((n) => [n, 1])); }, Object.keys(fuentes));
     // miércoles 16 de diciembre de 2026 (sólo para el preview)
     const fecha = { dia: 16, semana: 3, mes: 12, anio: 2026, diaDelAnio: 350 };
     for (const ambiente of [false, true]) {
-      const r = await pagina.evaluate(([x, f, a, d]) => dibujar(x, f, a, d), [xml, fuentes, ambiente, fecha]);
+      const r = await pagina.evaluate(([x, f, a, d, im]) => dibujar(x, f, a, d, im), [xml, fuentes, ambiente, fecha, imagenes]);
       const png = Buffer.from(r.png.split(",")[1], "base64");
       const nombre = ambiente ? "preview_ambiente.png" : "preview.png";
       fs.writeFileSync(path.join(dir, nombre), png);
