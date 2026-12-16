@@ -7,7 +7,7 @@ import groovy.json.JsonSlurper
 import java.util.Properties
 
 val firmaCaras = Properties().apply {
-    val f = file("${System.getProperty("user.home")}/.config/terwatch/firma/caras.properties")
+    val f = file("${System.getenv("TERWATCH_FIRMA") ?: System.getProperty("user.home") + "/.config/terwatch/firma"}/caras.properties")
     if (f.exists() && findProperty("terwatch.sinFirma") != "true") f.inputStream().use { load(it) }
 }
 

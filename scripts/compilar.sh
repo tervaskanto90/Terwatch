@@ -30,7 +30,7 @@ done
 PAQUETE=org.duckdns.terwatch
 HERR=${TERWATCH_HERRAMIENTAS:-$HOME/.cache/terwatch/herramientas}
 PUSH_VERSION=1.1.0-alpha01
-FIRMAS=$HOME/.config/terwatch/firma
+FIRMAS=${TERWATCH_FIRMA:-$HOME/.config/terwatch/firma}
 mkdir -p "$HERR"
 
 bajar() { # $1 destino · $2 URL

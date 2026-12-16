@@ -24,6 +24,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.duckdns.terwatch.marca.TerColor
 import org.duckdns.terwatch.marca.TerTheme
 import android.widget.Toast
+import kotlinx.coroutines.delay
+import org.duckdns.terwatch.actualizador.Instalador
 
 class Principal : ComponentActivity() {
     private val modelo: Modelo by viewModels()
@@ -32,6 +34,13 @@ class Principal : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContent { TerTheme { App(modelo) } }
+        Sincronizacion.programar(this)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        // Si hay una versión nueva esperando, se instala apenas la app deja de verse.
+        if (Sincronizacion.novedad.value != null) Sincronizacion.programar(this, alSalir = true)
     }
 
     override fun onResume() {
@@ -48,6 +57,24 @@ private fun App(modelo: Modelo) {
     // Navegación: null = Mis caras; "ajustes"; o el id de una cara (Ficha). Aplicando tapa todo mientras dura.
     var ruta by rememberSaveable { mutableStateOf<String?>(null) }
     val ctx = androidx.compose.ui.platform.LocalContext.current
+
+    val novedad by modelo.novedad.collectAsStateWithLifecycle()
+    val instalacion by Instalador.resultado.collectAsStateWithLifecycle()
+
+    // Al abrir y cada 6 h con la app abierta.
+    LaunchedEffect(Unit) {
+        while (true) {
+            modelo.revisar()
+            delay(6 * 60 * 60 * 1000L)
+        }
+    }
+    LaunchedEffect(instalacion) {
+        when (val r = instalacion) {
+            is Instalador.Resultado.Confirmar -> runCatching { ctx.startActivity(r.confirmar) }
+            is Instalador.Resultado.Fallo -> Toast.makeText(ctx, r.texto, Toast.LENGTH_LONG).show()
+            else -> Unit
+        }
+    }
 
     LaunchedEffect(aviso) {
         aviso?.let { Toast.makeText(ctx, it, Toast.LENGTH_LONG).show(); modelo.olvidarAviso() }
@@ -72,7 +99,10 @@ private fun App(modelo: Modelo) {
                 BackHandler { ruta = null }
                 Ficha(cara, modelo.catalogo, conexion, aplicar = { modelo.aplicar(cara) }, volver = { ruta = null })
             }
-            else -> MisCaras(modelo.catalogo, conexion, abrir = { ruta = it.id }, ajustes = { ruta = "ajustes" })
+            else -> MisCaras(
+                modelo.catalogo, conexion, novedad, instalar = modelo::instalarNovedad,
+                abrir = { ruta = it.id }, ajustes = { ruta = "ajustes" },
+            )
         }
     }
 }

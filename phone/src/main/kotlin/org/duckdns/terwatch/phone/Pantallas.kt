@@ -1,6 +1,7 @@
 // Las cuatro pantallas del teléfono: Mis caras, Ficha, Aplicando y Ajustes. Todo cuadrado salvo los previews.
 package org.duckdns.terwatch.phone
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -34,6 +35,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.duckdns.terwatch.marca.Boton
 import org.duckdns.terwatch.marca.ConAcento
 import org.duckdns.terwatch.marca.Icono
@@ -65,6 +67,8 @@ private fun enReloj(c: Conexion): CaraEnReloj? = (c as? Conexion.Conectado)?.est
 fun MisCaras(
     catalogo: Catalogo,
     conexion: Conexion,
+    novedad: Sincronizacion.Novedad?,
+    instalar: () -> Unit,
     abrir: (Cara) -> Unit,
     ajustes: () -> Unit,
 ) {
@@ -82,6 +86,18 @@ fun MisCaras(
                 Spacer(Modifier.width(TerEspacio.e2))
                 NombreTerwatch(Modifier.weight(1f))
                 Boton(null, ajustes, variante = Variante.Fantasma, tamano = TerControl.medio, icono = Lucide.settings, descripcion = "Ajustes")
+            }
+        }
+        if (novedad != null) {
+            item(span = { GridItemSpan(2) }) {
+                Column(
+                    Modifier.fillMaxWidth().background(TerColor.superficie).padding(TerEspacio.e4),
+                    verticalArrangement = Arrangement.spacedBy(TerEspacio.e3),
+                ) {
+                    Kicker("VERSIÓN NUEVA")
+                    Texto("Terwatch ${novedad.versionName} está lista. Se instala sola cuando no la estés usando.", estilo = Ter.tipo.chico)
+                    Boton("Instalar ahora", instalar, tamano = TerControl.medio, icono = Lucide.download)
+                }
             }
         }
         item(span = { GridItemSpan(2) }) {
@@ -265,6 +281,17 @@ fun Ajustes(
                     estilo = Ter.tipo.meta, color = TerColor.texto3,
                 )
             }
+        }
+        Seccion("ACTUALIZACIONES") {
+            val novedad by modelo.novedad.collectAsStateWithLifecycle()
+            val ultima by modelo.ultimaRevision.collectAsStateWithLifecycle()
+            Texto(
+                "Terwatch se actualiza sola: el teléfono, el reloj y las caras. Revisa al abrirse y cada 15 minutos.",
+                estilo = Ter.tipo.chico, color = TerColor.texto2,
+            )
+            Texto(ultima?.let { "Última revisión: $it" } ?: "Todavía no revisó.", estilo = Ter.tipo.meta, color = TerColor.texto3)
+            novedad?.let { Boton("Instalar ${it.versionName}", modelo::instalarNovedad, tamano = TerControl.medio, icono = Lucide.download) }
+            Boton("Buscar ahora", modelo::revisar, variante = Variante.Secundario, tamano = TerControl.medio, icono = Lucide.refreshCw)
         }
         Seccion("VERSIÓN") {
             Texto("Teléfono: ${modelo.version.first} (${modelo.version.second})", estilo = Ter.tipo.cuerpo)

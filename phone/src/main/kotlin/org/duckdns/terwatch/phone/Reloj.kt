@@ -7,7 +7,9 @@ import com.google.android.gms.wearable.CapabilityClient
 import com.google.android.gms.wearable.MessageClient
 import com.google.android.gms.wearable.Node
 import com.google.android.gms.wearable.Wearable
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.launch
@@ -18,6 +20,7 @@ import org.duckdns.terwatch.protocolo.Activacion
 import org.duckdns.terwatch.protocolo.Avance
 import org.duckdns.terwatch.protocolo.Etapa
 import org.duckdns.terwatch.protocolo.EstadoReloj
+import org.duckdns.terwatch.protocolo.PedidoActualizarReloj
 import org.duckdns.terwatch.protocolo.PedidoAplicar
 import org.duckdns.terwatch.protocolo.PedidoQuitar
 import org.duckdns.terwatch.protocolo.Respuesta
@@ -117,6 +120,39 @@ class Reloj(ctx: Context) {
             close()
         }
         awaitClose { mensajes.removeListener(oyente) }
+    }
+
+    /** Aplica una cara y espera a que termine (para las actualizaciones en segundo plano). */
+    suspend fun aplicarYEsperar(cara: Cara, catalogo: Catalogo): Paso =
+        withTimeoutOrNull(6 * 60_000L) { aplicar(cara, catalogo).first { it is Paso.Listo || it is Paso.Fallo } }
+            ?: Paso.Fallo("El reloj no terminó de instalar la cara. Se vuelve a probar más tarde.")
+
+    /**
+     * Le manda al reloj la versión nueva de su app. El reloj la verifica y se instala sola. Devuelve null si el reloj
+     * la aceptó, o el texto del problema.
+     */
+    suspend fun mandarAppReloj(n: Node, apk: File, versionCode: Long, versionNombre: String, sha: String): String? {
+        val t = UUID.randomUUID().toString()
+        val llego = CompletableDeferred<Avance>()
+        val oyente = MessageClient.OnMessageReceivedListener { m ->
+            if (m.path == Rutas.AVANCE + t) runCatching { Avance.de(m.data) }.getOrNull()?.let { llego.complete(it) }
+        }
+        mensajes.addListener(oyente).await()
+        try {
+            val pedido = PedidoActualizarReloj(t, versionCode, versionNombre, apk.length(), sha)
+            val r = withTimeoutOrNull(30_000) { Respuesta.de(mensajes.sendRequest(n.id, Rutas.ACTUALIZAR_RELOJ, pedido.bytes()).await()) }
+                ?: Respuesta.de(null)
+            if (!r.acepta) return r.motivo
+            val canal = canales.openChannel(n.id, Rutas.CANAL_RELOJ + t).await()
+            canales.sendFile(canal, Uri.fromFile(apk)).await()
+            val a = withTimeoutOrNull(5 * 60_000L) { llego.await() }
+                ?: return "El reloj no contestó. Se vuelve a probar más tarde."
+            return if (a.etapa == Etapa.ERROR) a.error else null
+        } catch (e: Exception) {
+            return "Se cortó la conexión con el reloj. Se vuelve a probar más tarde."
+        } finally {
+            mensajes.removeListener(oyente)
+        }
     }
 
     private fun sha256(f: File): String {

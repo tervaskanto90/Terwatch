@@ -65,19 +65,23 @@ object Instalador {
     } catch (_: Exception) { null }
 
     /**
-     * Revisa que el APK sea una versión más nueva de esta misma app, firmada con la misma clave, y que su SHA-256 sea
-     * el anunciado. Tira Falla con un texto para la persona si algo no cierra.
+     * Revisa que el APK sea una versión de esta misma app más nueva que [mayorQue] (por defecto, la instalada),
+     * firmada con la misma clave, y que su SHA-256 sea el anunciado. El teléfono lo usa también para el APK del reloj
+     * (mismo paquete y misma clave). Tira Falla con un texto para la persona si algo no cierra.
      */
-    fun verificar(ctx: Context, apk: File, shaEsperado: String) {
+    fun verificar(ctx: Context, apk: File, shaEsperado: String, mayorQue: Long = codigo(ctx)) {
         if (sha256(apk) != shaEsperado.lowercase()) throw Falla("La versión nueva llegó dañada. Se vuelve a probar más tarde.")
         val nueva = ctx.packageManager.getPackageArchiveInfo(apk.absolutePath, PackageManager.GET_SIGNING_CERTIFICATES)
             ?: throw Falla("El archivo de la versión nueva no es válido. Se vuelve a probar más tarde.")
         if (nueva.packageName != ctx.packageName) throw Falla("El archivo es de otra app. No se instala.")
-        val actual = instalada(ctx)
-        if (nueva.longVersionCode <= actual.longVersionCode) throw Falla("Ya tenés esta versión o una más nueva.")
+        if (nueva.longVersionCode <= mayorQue) throw Falla("Ya tenés esta versión o una más nueva.")
         val h = huellas(nueva)
-        if (h.isEmpty() || h != huellas(actual)) throw Falla("La versión nueva no está firmada con la clave de Terwatch. No se instala.")
+        if (h.isEmpty() || h != huellas(instalada(ctx))) throw Falla("La versión nueva no está firmada con la clave de Terwatch. No se instala.")
     }
+
+    /** versionCode de un APK (0 si no se puede leer). */
+    fun codigoDe(ctx: Context, apk: File): Long =
+        ctx.packageManager.getPackageArchiveInfo(apk.absolutePath, 0)?.longVersionCode ?: 0
 
     /**
      * Instala con PackageInstaller, sin confirmación cuando Android lo permite. El hash se vuelve a calcular mientras

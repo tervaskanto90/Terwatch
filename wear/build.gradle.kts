@@ -9,7 +9,7 @@ plugins {
 // Firma: la clave vive fuera del repo (~/.config/terwatch/firma/app.properties, ver docs/FIRMA.md). Sin ella, la
 // compilación de release sale con la clave de depuración y publicar.sh la rechaza.
 val firma = Properties().apply {
-    val f = file("${System.getProperty("user.home")}/.config/terwatch/firma/app.properties")
+    val f = file("${System.getenv("TERWATCH_FIRMA") ?: System.getProperty("user.home") + "/.config/terwatch/firma"}/app.properties")
     if (f.exists() && findProperty("terwatch.sinFirma") != "true") f.inputStream().use { load(it) }
 }
 

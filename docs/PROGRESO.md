@@ -117,3 +117,32 @@
 - **Probado** en el emulador con la pantalla agrandada a tamaño de teléfono (sin reloj conectado): las cuatro
   pantallas se ven bien y el aviso de "No encuentro el reloj" sale donde tiene que salir.
 - **Pendiente:** probar teléfono y reloj juntos (en casa: no se pueden emparejar dos emuladores acá).
+
+## 2026-12-16 — etapa 4: autoactualización
+- `actualizador/`:
+  - `Publicacion` lee `https://terwatch.duckdns.org/version.json` (sólo HTTPS, sin redirecciones) y baja los APK
+    revisando tamaño y SHA-256. Tiene prueba.
+  - `Instalador.verificar` también revisa el APK del reloj (mismo paquete y misma clave que el teléfono).
+- Teléfono (`Sincronizacion`): revisa al abrir la app, cada 6 h con la app abierta y cada 15 min en segundo plano
+  (`TrabajoSegundoPlano`, sigue después de reiniciar). En cada revisión:
+  1. Si hay app del reloj más nueva, la baja, la verifica y se la manda al reloj, que se instala sola (como mucho un
+     intento cada 6 h por versión).
+  2. Si la app trae una versión más nueva de la cara que está en el reloj, la vuelve a aplicar (sigue puesta).
+  3. Si hay app del teléfono más nueva, la baja y la verifica. Se instala sola cuando no la estás usando (a los 3 s
+     de salir de la app, o en la próxima revisión). En Mis caras aparece "Instalar ahora" y en Ajustes, qué pasó en
+     la última revisión.
+- `scripts/publicar.sh`: arma todo firmado con `compilar.sh`, comprueba la huella de docs/FIRMA.md en las dos apps,
+  copia los APK a `~/catalogo/terwatch/` y escribe `version.json` de una vez. Deja las 3 últimas versiones y
+  `terwatch-telefono.apk` / `terwatch-reloj.apk` (la última, para instalar a mano). Anota en `docs/CHANGELOG.md`,
+  commitea y etiqueta. Las notas: 3 a 6 líneas sin palabras técnicas, como en TerFlix.
+- `scripts/crear-firma.sh` (dos claves: app y caras, RSA 4096, contraseña al azar, 600, fuera del repo; anota las
+  huellas en docs/FIRMA.md) y `scripts/respaldar-firma.sh` (archivo cifrado + frase). `TERWATCH_FIRMA` cambia la
+  carpeta de las claves.
+- **Probado acá:** `publicar.sh --ensayo` con claves de prueba, en una copia del repo. Compiló, firmó con cada clave,
+  validó las caras y escribió `version.json`. Las huellas coinciden.
+- **Descubierto:**
+  - `adb install -i org.duckdns.terwatch` deja a la app como su propia instaladora (probado en el emulador). Así, la
+    primera actualización del reloj ya no pregunta nada. Va en INSTALAR.md.
+- **Pendiente (Octavio, con su OK):**
+  - Que Caddy sirva `terwatch.duckdns.org` desde `~/catalogo/terwatch/` (bloque en INSTALAR.md) y que el dominio
+    apunte a la PC como los otros.

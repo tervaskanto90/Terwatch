@@ -5,11 +5,13 @@ import android.app.Application
 import androidx.core.content.pm.PackageInfoCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import org.duckdns.terwatch.actualizador.Instalador
 import org.duckdns.terwatch.protocolo.EstadoReloj
 
 sealed interface Conexion {
@@ -76,4 +78,24 @@ class Modelo(app: Application) : AndroidViewModel(app) {
     }
 
     fun olvidarAviso() { _aviso.value = null }
+
+    // ---------- actualizaciones ----------
+
+    val novedad = Sincronizacion.novedad
+    val ultimaRevision = Sincronizacion.ultima
+
+    /** Revisa lo publicado y pone al día reloj, caras y teléfono (sin instalar el teléfono encima de la app abierta). */
+    fun revisar() {
+        viewModelScope.launch {
+            Sincronizacion.correr(getApplication(), enPrimerPlano = true)
+            refrescar()
+        }
+    }
+
+    fun instalarNovedad() {
+        val n = novedad.value ?: return
+        viewModelScope.launch(Dispatchers.IO) {
+            runCatching { Instalador.instalar(getApplication(), n.apk, n.sha256) }.onFailure { _aviso.value = it.message }
+        }
+    }
 }

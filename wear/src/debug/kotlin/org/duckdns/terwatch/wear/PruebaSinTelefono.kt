@@ -3,7 +3,8 @@
 //   adb shell run-as org.duckdns.terwatch cp /data/local/tmp/cara.apk files/cara.apk
 //   adb shell am start -n org.duckdns.terwatch/.wear.PruebaSinTelefono \
 //     --es id terminima --es nombre "'Ter Mínima'" --es token "$(cat salida/assets/caras/terminima/token.txt)"
-// Con --es quitar <paquete> quita esa cara. El resultado queda en logcat (etiqueta TerwatchPrueba).
+// Con --es quitar <paquete> quita esa cara. Con --es actualizar <sha256> instala files/nueva.apk como versión nueva de
+// la app (lo que hace el reloj cuando el teléfono le manda una actualización). El resultado queda en logcat (etiqueta TerwatchPrueba).
 // Es una actividad (y no un receptor) porque Android congela una app que trabaja sin nada en pantalla.
 package org.duckdns.terwatch.wear
 
@@ -13,6 +14,7 @@ import android.util.Log
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import org.duckdns.terwatch.actualizador.Instalador
 import org.duckdns.terwatch.protocolo.PedidoAplicar
 import java.io.File
 
@@ -32,6 +34,13 @@ class PruebaSinTelefono : Principal() {
             intent.getStringExtra("quitar")?.let {
                 Log.i(TAG, "quitar $it: ${caras.quitar(it)}")
                 Estado.huboCambios()
+                return@launch
+            }
+            intent.getStringExtra("actualizar")?.let { sha ->
+                val apk = File(filesDir, "nueva.apk")
+                Instalador.verificar(this@PruebaSinTelefono, apk, sha)
+                Log.i(TAG, "verificada, instalando (instala sola: ${Instalador.instalaSola(this@PruebaSinTelefono)})")
+                Instalador.instalar(this@PruebaSinTelefono, apk, sha)
                 return@launch
             }
             val id = intent.getStringExtra("id") ?: return@launch
