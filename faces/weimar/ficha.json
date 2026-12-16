@@ -1,0 +1,11 @@
+{
+  "id": "weimar",
+  "nombre": "Weimar",
+  "descripcion": "Bauhaus alemán: esfera plateada, números finos alternados con bastones, agujas de acero azulado y segundero chico a las 6.",
+  "estilo": "Analógica",
+  "acento": "#2F4BC4",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

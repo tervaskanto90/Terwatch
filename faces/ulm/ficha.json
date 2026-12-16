@@ -1,0 +1,11 @@
+{
+  "id": "ulm",
+  "nombre": "Ulm",
+  "descripcion": "Funcionalismo alemán: negro mate, números blancos, agujas blancas y el segundero amarillo. Menos, pero mejor.",
+  "estilo": "Analógica",
+  "acento": "#F2C200",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

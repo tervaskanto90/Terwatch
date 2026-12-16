@@ -1,0 +1,11 @@
+{
+  "id": "lunar",
+  "nombre": "Lunar",
+  "descripcion": "El cronógrafo que fue a la Luna: bisel de taquímetro, esfera negra mate y tres subesferas hundidas con los pasos, la batería y las 24 horas.",
+  "estilo": "Analógica",
+  "acento": "#F1F1EC",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

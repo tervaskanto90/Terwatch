@@ -1,0 +1,11 @@
+{
+  "id": "copo",
+  "nombre": "Copo",
+  "descripcion": "Esfera blanca con textura de nieve, índices y agujas facetados como navajas, segundero azulado que se desliza y reserva de marcha con la batería.",
+  "estilo": "Analógica",
+  "acento": "#2742B8",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

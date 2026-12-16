@@ -1,0 +1,11 @@
+{
+  "id": "tapiz",
+  "nombre": "Tapiz",
+  "descripcion": "Deportivo de lujo de los 70: bisel octogonal cepillado con ocho tornillos, esfera azul con relieve de cuadraditos, bastones aplicados y fecha.",
+  "estilo": "Analógica",
+  "acento": "#3F66AD",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

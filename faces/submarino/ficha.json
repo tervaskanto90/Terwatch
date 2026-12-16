@@ -1,0 +1,11 @@
+{
+  "id": "submarino",
+  "nombre": "Submarino",
+  "descripcion": "El buzo de acero de toda la vida: bisel de cerámica negra, índices aplicados, aguja de horas con círculo partido y fecha con lupa.",
+  "estilo": "Analógica",
+  "acento": "#D5D9DD",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "bicolor",
+  "nombre": "Bicolor",
+  "descripcion": "El GMT de los pilotos: bisel azul y rojo de 24 horas y una cuarta aguja roja que da una vuelta por día.",
+  "estilo": "Analógica",
+  "acento": "#C8102E",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}
