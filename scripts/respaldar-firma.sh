@@ -5,7 +5,7 @@
 set -euo pipefail
 DIR=${TERWATCH_FIRMA:-$HOME/.config/terwatch/firma}
 for f in app.p12 app.properties caras.p12 caras.properties; do
-  [ -f "$DIR/$f" ] || { echo "No encuentro $DIR/$f. ¿Corriste scripts/crear-firma.sh?"; exit 1; }
+  [ -f "$DIR/$f" ] || { echo "No encuentro $DIR/$f. Primero corré scripts/crear-firma.sh."; exit 1; }
 done
 command -v gpg >/dev/null || { echo "Falta gpg."; exit 1; }
 SALIDA=${1:-$HOME/terwatch-firma-$(date +%Y%m%d).tar.gpg}

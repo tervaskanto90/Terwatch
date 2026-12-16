@@ -1,6 +1,6 @@
 # Si la PC no tiene Java 21 y el SDK de Android, los scripts corren en un contenedor (como TerFlix): no hay que
 # instalar nada más que Docker. Se usa con "source scripts/docker.sh" desde la raíz del repo.
-#   hace_falta_docker     ¿faltan las herramientas acá? (dentro del contenedor, nunca)
+#   hace_falta_docker     si faltan las herramientas acá (dentro del contenedor, nunca)
 #   en_docker [--sin-red] [--firma-escribible] comando…
 #       corre el comando en el contenedor, con el repo y la carpeta de las claves en la misma ruta que en la PC.
 # Lo bajado (Gradle, validadores) queda en ~/.cache/terwatch, así la segunda vez es rápida.

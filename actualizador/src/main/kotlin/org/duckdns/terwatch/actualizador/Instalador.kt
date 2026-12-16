@@ -121,7 +121,7 @@ object Instalador {
         }
     }
 
-    /** ¿Se actualiza sin preguntar? Sólo si la instaló ella misma (o Android la reconoce como su instaladora). */
+    /** Si se actualiza sin preguntar: sólo si la instaló ella misma (o Android la reconoce como su instaladora). */
     fun instalaSola(ctx: Context): Boolean = try {
         ctx.packageManager.getInstallSourceInfo(ctx.packageName).installingPackageName == ctx.packageName
     } catch (_: Exception) { false }
