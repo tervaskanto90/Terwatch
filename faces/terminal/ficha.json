@@ -1,0 +1,11 @@
+{
+  "id": "terminal",
+  "nombre": "Terminal",
+  "descripcion": "Una computadora vieja: letras verdes que brillan, líneas de barrido y el cursor que titila cada segundo.",
+  "estilo": "Digital",
+  "acento": "#33FF66",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

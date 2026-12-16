@@ -149,9 +149,9 @@ async function dibujar(xmlTexto, fuentes, ambiente, fecha) {
     g.letterSpacing = num(fuente, "letterSpacing", 0) * num(fuente, "size", 16) + "px";
     g.fillStyle = colorDe(attr(fuente, "color", "#FFFFFF"));
   };
-  // Pinta un texto en (x, y) con las decoraciones de la fuente (brillo, sombra, contorno).
+  // Pinta un texto en (x, y) con las decoraciones que lo envuelven (brillo, sombra, contorno).
   const pintarTexto = (fuente, cadena, x, y) => {
-    for (const d of fuente.children) {
+    for (const d of fuente.querySelectorAll("OutGlow, Shadow, Outline, Underline, StrikeThrough")) {
       if (d.tagName === "OutGlow" || d.tagName === "Shadow") {
         g.save(); g.shadowColor = colorDe(d.getAttribute("color")); g.shadowBlur = num(d, "radius", 8);
         g.shadowOffsetX = num(d, "offsetX", 0); g.shadowOffsetY = num(d, "offsetY", 0);
@@ -159,7 +159,7 @@ async function dibujar(xmlTexto, fuentes, ambiente, fecha) {
       } else if (d.tagName === "Outline") {
         g.save(); g.strokeStyle = colorDe(d.getAttribute("color")); g.lineWidth = num(d, "width", 2) * 2; g.lineJoin = "round";
         g.strokeText(cadena, x, y); g.restore();
-      } else if (!["Template", "Upper", "Lower", "Transform"].includes(d.tagName)) avisos.add("texto " + d.tagName);
+      } else avisos.add("texto " + d.tagName);
     }
     g.fillText(cadena, x, y);
   };
@@ -184,15 +184,15 @@ async function dibujar(xmlTexto, fuentes, ambiente, fecha) {
     const usado = (total / (2 * Math.PI * r)) * 360;
     const al = (el.getAttribute("align") || "CENTER").toUpperCase();
     const inicio = al === "START" ? 0 : al === "END" ? tramo - usado : (tramo - usado) / 2;
-    const m = g.measureText(cadena);
     let ang = a0 + (anti ? -inicio : inicio);
     [...cadena].forEach((c, i) => {
       const medio = ((anchos[i] / 2) / (2 * Math.PI * r)) * 360;
       const a = ang + (anti ? -medio : medio);
       g.save();
       g.translate(cx, cy); g.rotate((a * Math.PI) / 180);
-      if (anti) { g.translate(0, r); g.rotate(Math.PI); g.translate(-anchos[i] / 2, m.actualBoundingBoxAscent); }
-      else g.translate(-anchos[i] / 2, -r);
+      g.translate(0, -r);
+      if (anti) g.rotate(Math.PI); // abajo: derecho, con las letras hacia el centro
+      g.translate(-anchos[i] / 2, 0);
       pintarTexto(fuente, c, 0, 0);
       g.restore();
       ang += ((anchos[i] / (2 * Math.PI * r)) * 360) * (anti ? -1 : 1);
@@ -219,6 +219,7 @@ async function dibujar(xmlTexto, fuentes, ambiente, fecha) {
         s += formatear(plantilla, params);
       } else if (n.tagName === "Upper") s += textoDe(n).toLocaleUpperCase("es");
       else if (n.tagName === "Lower") s += textoDe(n).toLocaleLowerCase("es");
+      else if (["OutGlow", "Shadow", "Outline", "Underline", "StrikeThrough"].includes(n.tagName)) s += textoDe(n);
     }
     return s.trim();
   };

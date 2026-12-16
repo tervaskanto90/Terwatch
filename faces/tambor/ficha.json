@@ -1,0 +1,11 @@
+{
+  "id": "tambor",
+  "nombre": "Tambor",
+  "descripcion": "Los números giran como un tambor: la hora y los minutos se leen en la ventana roja de la derecha.",
+  "estilo": "Analógica",
+  "acento": "#FF5A36",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

@@ -14,6 +14,31 @@ faces/<id>/
   src/main/res/font/             fuentes propias, si usa (recortadas, ver abajo)
 ```
 
+## Las caras
+
+| Cara | Estilo | Qué tiene de particular |
+|---|---|---|
+| `terminima`, `tertipo` | Analógica, Digital | Las dos de ejemplo, con los colores Ter. |
+| `clasica` | Analógica | Números romanos, agujas doradas, segundero chico abajo. |
+| `piloto` | Analógica | De aviador: triángulo con dos puntos a las 12 (un cuadrado girado, tapado a medias). |
+| `buzo` | Analógica | Bisel de minutos, índices que brillan, fecha a las 3, segundero con chupetín. |
+| `cronografo` | Analógica | Tres esferas chicas: batería, 24 horas y pasos. |
+| `bauhaus` | Analógica | Barras y círculos en colores primarios. |
+| `anillos` | Digital | Anillos de horas, minutos y segundos (`Arc` con `Transform` sobre `endAngle`). |
+| `terminal` | Digital | Pantalla verde: brillo en las letras (`OutGlow`), líneas de barrido, cursor que titila. |
+| `segmentos` | Digital | Dígitos de siete segmentos: cada segmento se prende con una cuenta sobre la cifra. |
+| `palabras` | Palabras | La hora escrita en una grilla de letras; cada letra sabe en qué palabras está. |
+| `binario` | Digital | Una columna por cifra; cada punto vale 8, 4, 2 o 1. |
+| `orbita` | Analógica | Planetas como agujas, una luna que gira sobre el de los minutos y la fecha en curva. |
+| `radar` | Analógica | Barrido que gira cada minuto; la hora y los minutos son ecos que se apagan. |
+| `tambor` | Analógica | Dos discos de números que giran; se lee en la ventana roja. |
+| `colectivo` | Digital | Cartel de LEDs naranjas; abajo rota fecha, batería y pasos cada 4 segundos. |
+| `hipnosis` | Analógica | Anillos rayados que giran en sentidos opuestos y se corren al inclinar el reloj (`Gyro`). |
+
+Las letras de las caras son de Google Fonts, todas con licencia SIL Open Font License 1.1 (se pueden meter recortadas en
+una app): Cormorant Garamond, Barlow, Saira Condensed, IBM Plex Sans Condensed, Jost, Outfit, VT323, Share Tech Mono,
+Space Mono, JetBrains Mono, Michroma, Bebas Neue, Doto, Silkscreen y Unbounded.
+
 ## Sumar una cara
 
 ```bash
@@ -53,5 +78,11 @@ app). Con `scripts/publicar.sh` llega sola al teléfono.
   caracteres que usa la cara para que pese poco (se manda por Bluetooth):
   `pyftsubset fuente.ttf --text="0123456789" --output-file=faces/<id>/src/main/res/font/mi_fuente.ttf`.
 - Las caras **no** llevan la marca Ter: cada una tiene su estilo. Sólo las dos de ejemplo usan los colores Ter.
+- Las partes (`Group`, `PartDraw`, `PartText`) piden `x`, `y`, `width` y `height` enteros; las formas de adentro no.
+- Para prender o apagar algo según la hora: `<Transform target="alpha" value="[MINUTE] % 5 >= 2 ? 255 : 0"/>`. En las
+  cuentas hay `floor`, `clamp`, `sin`, `cos`, `%`, `? :`, `&&`, `||`, `!`, `==`, `>` y `>=` (el `<` hay que escribirlo
+  `&lt;`, mejor evitarlo).
+- El brillo, la sombra y el contorno de un texto **envuelven** el texto: `<Font ...><OutGlow color="#8033FF66"
+  radius="7">hola</OutGlow></Font>`.
 - `previews.cjs` no es el motor del reloj: entiende lo que usan estas caras. Si avisa que no sabe dibujar algo,
   poné los PNG a mano (450 × 450, círculo).

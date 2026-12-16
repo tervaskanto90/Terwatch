@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colectivo (WFF 4). Cartel de LEDs que va rotando. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartDraw name="panel" x="0" y="0" width="450" height="450"><RoundRectangle x="38" y="120" width="374" height="214" cornerRadiusX="18" cornerRadiusY="18"><Fill color="#120800"/><Stroke color="#3A1F00" thickness="3"/></RoundRectangle></PartDraw>
+        <PartText name="r_fecha" x="40" y="262" width="370" height="56"><Text align="CENTER"><Font family="doto" size="36" color="#FF9F1C"><OutGlow color="#AAFF7B00" radius="9"><Upper><Template>%s %d %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/><Parameter expression="[MONTH_S]"/></Template></Upper></OutGlow></Font></Text><Transform target="alpha" value="[SECOND] % 12 >= 4 ? 0 : 255"/></PartText>
+        <PartText name="r_bat" x="40" y="262" width="370" height="56"><Text align="CENTER"><Font family="doto" size="36" color="#FF9F1C"><OutGlow color="#AAFF7B00" radius="9"><Template>BAT %d<Parameter expression="[BATTERY_PERCENT]"/></Template>%</OutGlow></Font></Text><Transform target="alpha" value="[SECOND] % 12 >= 4 &amp;&amp; !([SECOND] % 12 >= 8) ? 255 : 0"/></PartText>
+        <PartText name="r_pasos" x="40" y="262" width="370" height="56"><Text align="CENTER"><Font family="doto" size="36" color="#FF9F1C"><OutGlow color="#AAFF7B00" radius="9"><Template>PASOS %d<Parameter expression="[STEP_COUNT]"/></Template></OutGlow></Font></Text><Transform target="alpha" value="[SECOND] % 12 >= 8 ? 255 : 0"/></PartText>
+        <PartText name="saludo0" x="75" y="76" width="300" height="34"><Text align="CENTER"><Font family="silkscreen" size="20" color="#C27612">BUEN DÍA</Font></Text><Transform target="alpha" value="[HOUR_0_23] >= 6 &amp;&amp; !([HOUR_0_23] >= 13) ? 255 : 0"/></PartText>
+        <PartText name="saludo1" x="75" y="76" width="300" height="34"><Text align="CENTER"><Font family="silkscreen" size="20" color="#C27612">BUENAS TARDES</Font></Text><Transform target="alpha" value="[HOUR_0_23] >= 13 &amp;&amp; !([HOUR_0_23] >= 20) ? 255 : 0"/></PartText>
+        <PartText name="saludo2" x="75" y="76" width="300" height="34"><Text align="CENTER"><Font family="silkscreen" size="20" color="#C27612">BUENAS NOCHES</Font></Text><Transform target="alpha" value="!([HOUR_0_23] >= 6) || [HOUR_0_23] >= 20 ? 255 : 0"/></PartText>
+        <PartDraw name="led0" x="129" y="352" width="10" height="10"><Rectangle x="0" y="0" width="10" height="10"><Fill color="#FF9F1C"/></Rectangle><Transform target="alpha" value="[SECOND] >= 0 ? 255 : 40"/></PartDraw>
+        <PartDraw name="led1" x="145" y="352" width="10" height="10"><Rectangle x="0" y="0" width="10" height="10"><Fill color="#FF9F1C"/></Rectangle><Transform target="alpha" value="[SECOND] >= 5 ? 255 : 40"/></PartDraw>
+        <PartDraw name="led2" x="161" y="352" width="10" height="10"><Rectangle x="0" y="0" width="10" height="10"><Fill color="#FF9F1C"/></Rectangle><Transform target="alpha" value="[SECOND] >= 10 ? 255 : 40"/></PartDraw>
+        <PartDraw name="led3" x="177" y="352" width="10" height="10"><Rectangle x="0" y="0" width="10" height="10"><Fill color="#FF9F1C"/></Rectangle><Transform target="alpha" value="[SECOND] >= 15 ? 255 : 40"/></PartDraw>
+        <PartDraw name="led4" x="193" y="352" width="10" height="10"><Rectangle x="0" y="0" width="10" height="10"><Fill color="#FF9F1C"/></Rectangle><Transform target="alpha" value="[SECOND] >= 20 ? 255 : 40"/></PartDraw>
+        <PartDraw name="led5" x="209" y="352" width="10" height="10"><Rectangle x="0" y="0" width="10" height="10"><Fill color="#FF9F1C"/></Rectangle><Transform target="alpha" value="[SECOND] >= 25 ? 255 : 40"/></PartDraw>
+        <PartDraw name="led6" x="225" y="352" width="10" height="10"><Rectangle x="0" y="0" width="10" height="10"><Fill color="#FF9F1C"/></Rectangle><Transform target="alpha" value="[SECOND] >= 30 ? 255 : 40"/></PartDraw>
+        <PartDraw name="led7" x="241" y="352" width="10" height="10"><Rectangle x="0" y="0" width="10" height="10"><Fill color="#FF9F1C"/></Rectangle><Transform target="alpha" value="[SECOND] >= 35 ? 255 : 40"/></PartDraw>
+        <PartDraw name="led8" x="257" y="352" width="10" height="10"><Rectangle x="0" y="0" width="10" height="10"><Fill color="#FF9F1C"/></Rectangle><Transform target="alpha" value="[SECOND] >= 40 ? 255 : 40"/></PartDraw>
+        <PartDraw name="led9" x="273" y="352" width="10" height="10"><Rectangle x="0" y="0" width="10" height="10"><Fill color="#FF9F1C"/></Rectangle><Transform target="alpha" value="[SECOND] >= 45 ? 255 : 40"/></PartDraw>
+        <PartDraw name="led10" x="289" y="352" width="10" height="10"><Rectangle x="0" y="0" width="10" height="10"><Fill color="#FF9F1C"/></Rectangle><Transform target="alpha" value="[SECOND] >= 50 ? 255 : 40"/></PartDraw>
+        <PartDraw name="led11" x="305" y="352" width="10" height="10"><Rectangle x="0" y="0" width="10" height="10"><Fill color="#FF9F1C"/></Rectangle><Transform target="alpha" value="[SECOND] >= 55 ? 255 : 40"/></PartDraw><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="hora_g" x="0" y="0" width="450" height="450">
+        <PartText name="horas" x="40" y="128" width="168" height="128"><Text align="END"><Font family="doto" size="104" color="#FF9F1C"><OutGlow color="#AAFF7B00" radius="9"><Template>%02d<Parameter expression="[HOUR_0_23]"/></Template></OutGlow></Font></Text></PartText>
+        <PartText name="minutos" x="242" y="128" width="168" height="128"><Text align="START"><Font family="doto" size="104" color="#FF9F1C"><OutGlow color="#AAFF7B00" radius="9"><Template>%02d<Parameter expression="[MINUTE]"/></Template></OutGlow></Font></Text></PartText>
+        <PartDraw name="dos_puntos" x="0" y="0" width="450" height="450"><Rectangle x="219" y="164" width="12" height="12"><Fill color="#FF9F1C"/></Rectangle><Rectangle x="219" y="206" width="12" height="12"><Fill color="#FF9F1C"/></Rectangle><Transform target="alpha" value="[SECOND] % 2 == 0 ? 255 : 60"/></PartDraw><Variant mode="AMBIENT" target="alpha" value="150"/>
+        </Group>
+    </Scene>
+</WatchFace>

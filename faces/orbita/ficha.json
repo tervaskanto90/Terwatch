@@ -1,0 +1,11 @@
+{
+  "id": "orbita",
+  "nombre": "Órbita",
+  "descripcion": "Un sistema solar: el planeta azul da la hora, el rojo los minutos (con su luna) y un cometa recorre el borde con los segundos.",
+  "estilo": "Analógica",
+  "acento": "#FFB347",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

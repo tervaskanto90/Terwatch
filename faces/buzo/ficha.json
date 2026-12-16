@@ -1,0 +1,11 @@
+{
+  "id": "buzo",
+  "nombre": "Buzo",
+  "descripcion": "De buceo: bisel azul con los minutos, índices que brillan, fecha a las 3 y segundero con chupetín.",
+  "estilo": "Analógica",
+  "acento": "#2F6BFF",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

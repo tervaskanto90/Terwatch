@@ -1,0 +1,11 @@
+{
+  "id": "radar",
+  "nombre": "Radar",
+  "descripcion": "Pantalla de radar: el barrido da la vuelta cada minuto y la hora y los minutos aparecen como ecos que se van apagando.",
+  "estilo": "Analógica",
+  "acento": "#39FF14",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

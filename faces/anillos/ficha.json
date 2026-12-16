@@ -1,0 +1,11 @@
+{
+  "id": "anillos",
+  "nombre": "Anillos",
+  "descripcion": "Tres anillos que se van llenando: el rosa con las horas, el verde con los minutos y el celeste con los segundos.",
+  "estilo": "Digital",
+  "acento": "#FF2D75",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

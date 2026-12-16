@@ -1,0 +1,11 @@
+{
+  "id": "hipnosis",
+  "nombre": "Hipnosis",
+  "descripcion": "Op-art: anillos rayados que giran en sentidos opuestos y se corren al inclinar el reloj. Rosa la hora, celeste los minutos.",
+  "estilo": "Analógica",
+  "acento": "#FF2E63",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

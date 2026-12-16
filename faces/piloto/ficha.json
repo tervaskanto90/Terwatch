@@ -1,0 +1,11 @@
+{
+  "id": "piloto",
+  "nombre": "Piloto",
+  "descripcion": "De aviador: números grandes, triángulo con dos puntos a las 12 y agujas de espada que brillan.",
+  "estilo": "Analógica",
+  "acento": "#F28C28",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Anillos (WFF 4). Anillos de progreso y hora digital. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartDraw name="horas_fondo" x="0" y="0" width="450" height="450"><Arc centerX="225" centerY="225" width="396" height="396" startAngle="0" endAngle="360"><Stroke color="#33FF2D75" thickness="24"/></Arc></PartDraw>
+        <PartDraw name="horas" x="0" y="0" width="450" height="450"><Arc centerX="225" centerY="225" width="396" height="396" startAngle="0" endAngle="0"><Stroke color="#FF2D75" thickness="24" cap="ROUND"/><Transform target="endAngle" value="[HOUR_0_11_MINUTE] * 30"/></Arc></PartDraw>
+        <PartDraw name="minutos_fondo" x="0" y="0" width="450" height="450"><Arc centerX="225" centerY="225" width="336" height="336" startAngle="0" endAngle="360"><Stroke color="#33B4FF39" thickness="24"/></Arc></PartDraw>
+        <PartDraw name="minutos" x="0" y="0" width="450" height="450"><Arc centerX="225" centerY="225" width="336" height="336" startAngle="0" endAngle="0"><Stroke color="#B4FF39" thickness="24" cap="ROUND"/><Transform target="endAngle" value="[MINUTE_SECOND] * 6"/></Arc></PartDraw>
+        <PartDraw name="segundos_fondo" x="0" y="0" width="450" height="450"><Arc centerX="225" centerY="225" width="276" height="276" startAngle="0" endAngle="360"><Stroke color="#332DE2FF" thickness="24"/></Arc></PartDraw>
+        <PartDraw name="segundos" x="0" y="0" width="450" height="450"><Arc centerX="225" centerY="225" width="276" height="276" startAngle="0" endAngle="0"><Stroke color="#2DE2FF" thickness="24" cap="ROUND"/><Transform target="endAngle" value="[SECOND] * 6"/></Arc></PartDraw>
+        <PartText name="bateria" x="175" y="144" width="100" height="24"><Text align="CENTER"><Font family="outfit" size="18" color="#8C8C8C"><Template>%d<Parameter expression="[BATTERY_PERCENT]"/></Template> %</Font></Text></PartText>
+        <DigitalClock x="75" y="175" width="300" height="90"><TimeText x="0" y="0" width="300" height="90" format="hh:mm" align="CENTER"><Font family="outfit" size="78" color="#FFFFFF"></Font></TimeText></DigitalClock>
+        <PartText name="dia" x="125" y="275" width="200" height="30"><Text align="CENTER"><Font family="outfit" size="22" color="#BDBDBD" letterSpacing="0.1"><Upper><Template>%s %d<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template></Upper></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartDraw name="h_amb" x="0" y="0" width="450" height="450"><Arc centerX="225" centerY="225" width="396" height="396" startAngle="0" endAngle="0"><Stroke color="#FF2D75" thickness="6" cap="ROUND"/><Transform target="endAngle" value="[HOUR_0_11_MINUTE] * 30"/></Arc></PartDraw>
+        <PartDraw name="m_amb" x="0" y="0" width="450" height="450"><Arc centerX="225" centerY="225" width="336" height="336" startAngle="0" endAngle="0"><Stroke color="#B4FF39" thickness="6" cap="ROUND"/><Transform target="endAngle" value="[MINUTE_SECOND] * 6"/></Arc></PartDraw>
+        <DigitalClock x="75" y="175" width="300" height="90"><TimeText x="0" y="0" width="300" height="90" format="hh:mm" align="CENTER"><Font family="outfit" size="78" color="#B0B0B0"></Font></TimeText></DigitalClock><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+    </Scene>
+</WatchFace>

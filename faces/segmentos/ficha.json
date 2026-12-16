@@ -1,0 +1,11 @@
+{
+  "id": "segmentos",
+  "nombre": "Siete Segmentos",
+  "descripcion": "Despertador de LEDs rojos: los números se arman con segmentos y los apagados se adivinan atrás.",
+  "estilo": "Digital",
+  "acento": "#FF3B30",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "clasica",
+  "nombre": "Clásica",
+  "descripcion": "De vestir: números romanos, agujas doradas y un segundero chico abajo, como los de antes.",
+  "estilo": "Analógica",
+  "acento": "#C9A45C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

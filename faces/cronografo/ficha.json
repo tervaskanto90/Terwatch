@@ -1,0 +1,11 @@
+{
+  "id": "cronografo",
+  "nombre": "Cronógrafo",
+  "descripcion": "De carrera: tres esferas chicas con la batería, las 24 horas y los pasos, y un segundero rojo largo.",
+  "estilo": "Analógica",
+  "acento": "#E33B2E",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

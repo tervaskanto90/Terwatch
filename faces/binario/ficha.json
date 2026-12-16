@@ -1,0 +1,11 @@
+{
+  "id": "binario",
+  "nombre": "Binario",
+  "descripcion": "La hora en puntos: cada columna es una cifra y cada punto prendido vale 8, 4, 2 o 1. Abajo, la traducción.",
+  "estilo": "Digital",
+  "acento": "#00E5A0",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

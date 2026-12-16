@@ -1,0 +1,11 @@
+{
+  "id": "colectivo",
+  "nombre": "Colectivo",
+  "descripcion": "El cartel de LEDs naranjas del bondi: la hora grande y abajo va cambiando entre la fecha, la batería y los pasos.",
+  "estilo": "Digital",
+  "acento": "#FF9F1C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "palabras",
+  "nombre": "Palabras",
+  "descripcion": "La hora escrita en castellano: se prenden las palabras («son las diez y cinco») y los puntos de las esquinas suman los minutos sueltos.",
+  "estilo": "Palabras",
+  "acento": "#FFD166",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

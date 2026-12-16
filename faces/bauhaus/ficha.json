@@ -1,0 +1,11 @@
+{
+  "id": "bauhaus",
+  "nombre": "Bauhaus",
+  "descripcion": "Formas puras y colores primarios: barra azul para la hora, roja para los minutos y un círculo amarillo al medio.",
+  "estilo": "Analógica",
+  "acento": "#E63B2E",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}
