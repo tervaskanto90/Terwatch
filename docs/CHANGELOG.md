@@ -1,0 +1,6 @@
+# Versiones publicadas de Terwatch
+
+## 1.0.0 (26121601) — 2026-12-16
+- Primera versión.
+- Dos caras: Ter Mínima y Ter Tipo.
+- Se actualiza sola.
