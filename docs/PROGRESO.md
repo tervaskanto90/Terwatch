@@ -217,3 +217,22 @@
   error de conexión (`RedLocal.kt`). El reloj no lo necesita: recibe todo por el teléfono.
 - **Ojo:** la 1.0.0 no puede actualizarse sola (no llega a la PC); la versión que trae el arreglo se instala una vez a
   mano desde Chrome (`terwatch-telefono.apk`). De ahí en adelante se actualiza sola.
+
+## 2026-12-16 — caras premium (taller de imágenes)
+- **Pedido:** las 15 primeras están bien pero "parecen de las gratuitas": hacer cosas más precisas, con referencias de
+  la tienda y de relojes famosos.
+- **Qué se vio:** las caras pagas no son formas de un color: son capas de imagen (esfera con textura, índices con
+  relieve, agujas facetadas con su sombra en una capa aparte, luz siempre del mismo lado) y segundero que se desliza.
+- **Hecho:**
+  - `scripts/taller/`: dibuja esas capas con Canvas y arma el XML (cómo se usa, en `faces/README.md`).
+  - `previews.cjs` muestra imágenes (`PartImage`) y agujas de imagen.
+  - Nueve caras: Submarino, Bicolor, Lunar, Tapiz, Copo, Weimar, Ulm, Cuarzo y Nixie. Son homenajes sin marcas ni
+    logos. Pasan el validador de WFF 4, la prueba de memoria y el validador de Watch Face Push; en ambiente quedan
+    entre 2 % y 5 % prendido.
+- **Descubierto:**
+  - Para fijar el orden de las capas (sombra, aguja, sombra, aguja) va un `AnalogClock` por capa.
+  - Un `AnalogClock` chico con un `SecondHand` sirve de segundero en una subesfera (`weimar`).
+  - Dibujar en la imagen los segmentos apagados de un LCD no calza con el texto vivo; repetir el texto vivo sí.
+- **Pendiente:** verlas en el reloj. Es la primera vez que se usan agujas de imagen, `Sweep` y `PartImage`; si algo
+  sale corrido, se corrige en el `.js` de la cara y se vuelve a dibujar.
+

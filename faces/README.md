@@ -35,9 +35,25 @@ faces/<id>/
 | `colectivo` | Digital | Cartel de LEDs naranjas; abajo rota fecha, batería y pasos cada 4 segundos. |
 | `hipnosis` | Analógica | Anillos rayados que giran en sentidos opuestos y se corren al inclinar el reloj (`Gyro`). |
 
+Las **premium** están hechas con capas de imagen (ver "El taller" más abajo). Son homenajes a relojes famosos, sin
+marcas ni logos: cada una lleva su propio nombre en la esfera.
+
+| Cara | Estilo | Qué tiene de particular |
+|---|---|---|
+| `submarino` | Analógica | Buzo de acero: bisel de cerámica negra con números grabados, índices aplicados, lupa en la fecha. |
+| `bicolor` | Analógica | El buzo con bisel de 24 horas azul y rojo y una cuarta aguja que da una vuelta por día. |
+| `lunar` | Analógica | Cronógrafo con escala de taquímetro (cada número en su ángulo exacto) y tres subesferas hundidas: pasos, batería y 24 horas. |
+| `tapiz` | Analógica | Bisel octogonal cepillado con ocho tornillos y esfera azul con relieve de cuadraditos. |
+| `copo` | Analógica | Esfera blanca con textura de nieve, agujas e índices facetados, segundero azulado y reserva de marcha (batería). |
+| `weimar` | Analógica | Bauhaus alemán: esfera plateada, números finos, agujas azuladas y segundero chico a las 6. |
+| `ulm` | Analógica | Negro mate, números blancos y segundero amarillo. |
+| `cuarzo` | Digital | El digital de resina de los 80: LCD con segmentos apagados de fondo y sombra de cada segmento. |
+| `nixie` | Digital | Válvulas de neón: cada número es una imagen con su resplandor, que se prende con una cuenta. |
+
 Las letras de las caras son de Google Fonts, todas con licencia SIL Open Font License 1.1 (se pueden meter recortadas en
 una app): Cormorant Garamond, Barlow, Saira Condensed, IBM Plex Sans Condensed, Jost, Outfit, VT323, Share Tech Mono,
-Space Mono, JetBrains Mono, Michroma, Bebas Neue, Doto, Silkscreen y Unbounded.
+Space Mono, JetBrains Mono, Michroma, Bebas Neue, Doto, Silkscreen, Unbounded e Inter. Los segmentos de `cuarzo` son
+DSEG (de keshikan), también con licencia SIL Open Font License 1.1.
 
 ## Sumar una cara
 
@@ -47,6 +63,35 @@ Space Mono, JetBrains Mono, Michroma, Bebas Neue, Doto, Silkscreen y Unbounded.
 
 Después: diseñarla en `watchface.xml`, completar `ficha.json`, y correr `scripts/compilar.sh` (valida y la mete en la
 app). Con `scripts/publicar.sh` llega sola al teléfono.
+
+## El taller (caras premium)
+
+Una cara hecha sólo con formas de un color se ve plana. Las premium arman la esfera, el bisel, los índices y las
+agujas como **imágenes** con textura, relieve y sombras, y dejan en el XML sólo lo que se mueve.
+
+```bash
+node scripts/taller/taller.cjs            # dibuja todas
+node scripts/taller/taller.cjs lunar      # dibuja una
+```
+
+- Cada cara es un archivo en `scripts/taller/caras/<id>.js`. Dibuja con Canvas (las herramientas están en
+  `scripts/taller/lib.js`: metales, rayos de sol, grano, índices aplicados, agujas con su sombra, cristal) y devuelve
+  las imágenes, el XML y la ficha. El taller escribe todo en `faces/<id>/`: **esas imágenes y ese XML no se editan a
+  mano**, se cambia el `.js` y se vuelve a correr.
+- Hace falta Node con Playwright y `pyftsubset` (sólo para dibujar; para compilar y publicar no: las imágenes van al
+  repo).
+- La luz viene siempre de arriba a la izquierda. Cada aguja lleva su sombra en una capa aparte, corrida hacia abajo a
+  la derecha; cuanto más alta la aguja, más lejos la sombra.
+- Las agujas son `AnalogClock` con `HourHand`, `MinuteHand` y `SecondHand` de imagen; el segundero usa `Sweep`
+  (se desliza en vez de saltar). En ambiente se apagan las sombras y el segundero, y la esfera se cambia por una
+  versión de pocos píxeles prendidos.
+- Lo que cambia (fecha, batería, pasos) va por encima de la imagen: texto vivo, o una aguja chica (`PartImage` con
+  `Transform` sobre `angle`).
+- Truco del LCD (`cuarzo`): los segmentos apagados y la sombra son el mismo texto vivo repetido en la misma caja, casi
+  transparente; así calzan justo con los prendidos.
+- Truco de las válvulas (`nixie`): diez imágenes de números con resplandor; en cada válvula se prende una con
+  `<Transform target="alpha" value="([MINUTE] % 10) == 7 ? 255 : 0"/>`.
+- Los archivos que empiezan con `_` son piezas compartidas (`_buzo.js` arma el buzo que usan `submarino` y `bicolor`).
 
 ## La ficha
 
