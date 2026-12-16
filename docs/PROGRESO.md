@@ -146,3 +146,18 @@
 - **Pendiente (Octavio, con su OK):**
   - Que Caddy sirva `terwatch.duckdns.org` desde `~/catalogo/terwatch/` (bloque en INSTALAR.md) y que el dominio
     apunte a la PC como los otros.
+
+## 2026-12-16 — etapa 5: instalación, README y pasos de prueba
+- `docs/INSTALAR.md`: claves y respaldo, dominio, sitio de Caddy (con tu OK), primera publicación, teléfono desde
+  Chrome, reloj por Wi-Fi desde la Legion y los pasos para probar que anda.
+- `scripts/instalar-reloj.sh`: baja la última app del reloj, revisa su SHA-256 contra `version.json`, vincula y
+  conecta por depuración inalámbrica y la instala con `-i org.duckdns.terwatch` (así se actualiza sin preguntar).
+  **Probado** contra el emulador: instala y queda como su propia instaladora.
+- README completo: qué es, cómo funciona, partes, caras nuevas y comandos.
+- **Autoactualización del reloj en el emulador:** la instalación se verificó y arrancó, pero no terminó (no quedó
+  ninguna sesión abierta ni versión nueva; el emulador acá es lentísimo). Queda para probar en el reloj real.
+- **Pendiente:**
+  - Octavio: crear las claves, dominio a 192.168.1.250, sitio en Caddy, primera publicación, instalar y probar
+    (todo en INSTALAR.md).
+  - Comprobar en el reloj real: cara con la app del reloj cerrada y la autoactualización.
+  - Fijar las acciones de GitHub por SHA (hoy van por versión; el workflow es manual y sólo lee).
