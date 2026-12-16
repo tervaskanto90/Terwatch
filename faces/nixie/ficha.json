@@ -1,0 +1,11 @@
+{
+  "id": "nixie",
+  "nombre": "Nixie",
+  "descripcion": "Cuatro válvulas de neón sobre una base de nogal: cada número brilla con su resplandor y los dos puntos laten con los segundos. Siempre en 24 horas.",
+  "estilo": "Digital",
+  "acento": "#FF9440",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

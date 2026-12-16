@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cuarzo (WFF 4). Digital de resina con pantalla LCD (segmentos DSEG, licencia OFL).
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="esfera" x="0" y="0" width="450" height="450"><Image resource="esfera"/></PartImage>
+        <PartText name="hora_f" x="84" y="214" width="224" height="64" alpha="20"><Text align="START"><Font family="segmentos" size="64" color="#161C16">88:88</Font></Text></PartText>
+        <PartText name="hora_s" x="86" y="217" width="224" height="64" alpha="44"><Text align="START"><Font family="segmentos" size="64" color="#161C16"><Template>%02d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText>
+        <PartText name="hora" x="84" y="214" width="224" height="64" alpha="236"><Text align="START"><Font family="segmentos" size="64" color="#161C16"><Template>%02d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText>
+        <PartText name="segundos_f" x="314" y="246" width="54" height="32" alpha="20"><Text align="START"><Font family="segmentos" size="32" color="#161C16">88</Font></Text></PartText>
+        <PartText name="segundos_s" x="316" y="249" width="54" height="32" alpha="44"><Text align="START"><Font family="segmentos" size="32" color="#161C16"><Template>%02d<Parameter expression="[SECOND]"/></Template></Font></Text></PartText>
+        <PartText name="segundos" x="314" y="246" width="54" height="32" alpha="236"><Text align="START"><Font family="segmentos" size="32" color="#161C16"><Template>%02d<Parameter expression="[SECOND]"/></Template></Font></Text></PartText>
+        <PartText name="fecha_f" x="320" y="163" width="46" height="27" alpha="20"><Text align="START"><Font family="segmentos" size="27" color="#161C16">88</Font></Text></PartText>
+        <PartText name="fecha_s" x="322" y="166" width="46" height="27" alpha="44"><Text align="START"><Font family="segmentos" size="27" color="#161C16"><Template>%02d<Parameter expression="[DAY]"/></Template></Font></Text></PartText>
+        <PartText name="fecha" x="320" y="163" width="46" height="27" alpha="236"><Text align="START"><Font family="segmentos" size="27" color="#161C16"><Template>%02d<Parameter expression="[DAY]"/></Template></Font></Text></PartText>
+        <PartText name="dia_f" x="84" y="163" width="50" height="27" alpha="20"><Text align="START"><Font family="letras" size="27" color="#161C16">~~</Font></Text></PartText>
+        <PartText name="dia0_s" x="86" y="166" width="50" height="27" alpha="0"><Text align="START"><Font family="letras" size="27" color="#161C16">DO</Font></Text><Transform target="alpha" value="[DAY_OF_WEEK] == 1 ? 44 : 0"/></PartText>
+        <PartText name="dia0" x="84" y="163" width="50" height="27" alpha="0"><Text align="START"><Font family="letras" size="27" color="#161C16">DO</Font></Text><Transform target="alpha" value="[DAY_OF_WEEK] == 1 ? 236 : 0"/></PartText>
+        <PartText name="dia1_s" x="86" y="166" width="50" height="27" alpha="0"><Text align="START"><Font family="letras" size="27" color="#161C16">LU</Font></Text><Transform target="alpha" value="[DAY_OF_WEEK] == 2 ? 44 : 0"/></PartText>
+        <PartText name="dia1" x="84" y="163" width="50" height="27" alpha="0"><Text align="START"><Font family="letras" size="27" color="#161C16">LU</Font></Text><Transform target="alpha" value="[DAY_OF_WEEK] == 2 ? 236 : 0"/></PartText>
+        <PartText name="dia2_s" x="86" y="166" width="50" height="27" alpha="0"><Text align="START"><Font family="letras" size="27" color="#161C16">MA</Font></Text><Transform target="alpha" value="[DAY_OF_WEEK] == 3 ? 44 : 0"/></PartText>
+        <PartText name="dia2" x="84" y="163" width="50" height="27" alpha="0"><Text align="START"><Font family="letras" size="27" color="#161C16">MA</Font></Text><Transform target="alpha" value="[DAY_OF_WEEK] == 3 ? 236 : 0"/></PartText>
+        <PartText name="dia3_s" x="86" y="166" width="50" height="27" alpha="0"><Text align="START"><Font family="letras" size="27" color="#161C16">MI</Font></Text><Transform target="alpha" value="[DAY_OF_WEEK] == 4 ? 44 : 0"/></PartText>
+        <PartText name="dia3" x="84" y="163" width="50" height="27" alpha="0"><Text align="START"><Font family="letras" size="27" color="#161C16">MI</Font></Text><Transform target="alpha" value="[DAY_OF_WEEK] == 4 ? 236 : 0"/></PartText>
+        <PartText name="dia4_s" x="86" y="166" width="50" height="27" alpha="0"><Text align="START"><Font family="letras" size="27" color="#161C16">JU</Font></Text><Transform target="alpha" value="[DAY_OF_WEEK] == 5 ? 44 : 0"/></PartText>
+        <PartText name="dia4" x="84" y="163" width="50" height="27" alpha="0"><Text align="START"><Font family="letras" size="27" color="#161C16">JU</Font></Text><Transform target="alpha" value="[DAY_OF_WEEK] == 5 ? 236 : 0"/></PartText>
+        <PartText name="dia5_s" x="86" y="166" width="50" height="27" alpha="0"><Text align="START"><Font family="letras" size="27" color="#161C16">VI</Font></Text><Transform target="alpha" value="[DAY_OF_WEEK] == 6 ? 44 : 0"/></PartText>
+        <PartText name="dia5" x="84" y="163" width="50" height="27" alpha="0"><Text align="START"><Font family="letras" size="27" color="#161C16">VI</Font></Text><Transform target="alpha" value="[DAY_OF_WEEK] == 6 ? 236 : 0"/></PartText>
+        <PartText name="dia6_s" x="86" y="166" width="50" height="27" alpha="0"><Text align="START"><Font family="letras" size="27" color="#161C16">SA</Font></Text><Transform target="alpha" value="[DAY_OF_WEEK] == 7 ? 44 : 0"/></PartText>
+        <PartText name="dia6" x="84" y="163" width="50" height="27" alpha="0"><Text align="START"><Font family="letras" size="27" color="#161C16">SA</Font></Text><Transform target="alpha" value="[DAY_OF_WEEK] == 7 ? 236 : 0"/></PartText>
+        <PartImage name="cristal" x="0" y="0" width="450" height="450"><Image resource="cristal"/></PartImage><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartText name="hora_amb" x="113" y="214" width="224" height="64"><Text align="START"><Font family="segmentos" size="64" color="#9AA690"><Template>%02d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+    </Scene>
+</WatchFace>
