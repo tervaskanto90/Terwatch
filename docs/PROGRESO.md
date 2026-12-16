@@ -175,3 +175,11 @@
     imagen.
   - `grep -m1` después de `docker run` corta la salida y, con `pipefail`, cortaba `publicar.sh`. Ahora se lee con
     `awk`.
+
+## 2026-12-16 — puesta en marcha en la PC (con Octavio)
+- Claves creadas y respaldadas en la PC (Pop!_OS, con Docker). Huellas en `docs/FIRMA.md`.
+- Caddy: sitio `terwatch.duckdns.org` y carpeta `~/catalogo/terwatch` montada (detalle en INSTALAR.md). El
+  certificado sale por el mismo desafío DNS de DuckDNS que terflix.
+- DuckDNS: la web no guardó la IP; se cambió con la URL de actualización y el token de `~/catalogo/.env`.
+- Primera publicación: 1.0.0 (26121601), compilada y firmada en Docker en la PC, sin errores.
+- **Descubierto:** en `sed`, el separador `#` choca con un comentario `#` en el reemplazo; se usa `|`.

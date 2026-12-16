@@ -23,23 +23,36 @@ memoria, porque la PC también es el servidor. No publiques mientras alguien jue
 2. **Respaldo.** `scripts/respaldar-firma.sh` arma un archivo cifrado con una frase. Guardá el archivo y la frase en
    lugares distintos (por ejemplo, el archivo en un pendrive y la frase en tu gestor de contraseñas). Si se pierde la
    clave de la app, hay que desinstalar Terwatch del teléfono y del reloj y volver a empezar.
-3. **Dominio.** En duckdns.org, poné `terwatch` apuntando a la PC (`192.168.1.250`), como `terflix`. Hoy apunta a la
-   IP pública de la casa.
-4. **Caddy** (necesita tu OK: es la configuración de TerFlix). Agregá un sitio que sirva la carpeta donde publica
-   `scripts/publicar.sh` (`~/catalogo/terwatch/`). Con Caddy en Docker, montá la carpeta (por ejemplo
-   `- ~/catalogo/terwatch:/srv/terwatch:ro` en `volumes`) y sumá al Caddyfile:
+3. **Dominio** (hecho el 2026-12-16). `terwatch` apunta a la PC (`192.168.1.250`), como `terflix`. La web de DuckDNS
+   no lo guardó; se cambió con el token que ya usa Caddy, sin mostrarlo:
+
+   ```bash
+   cd ~/catalogo && T=$(grep '^DUCKDNS_TOKEN=' .env | cut -d= -f2- | tr -d "\"' "); curl -s "https://www.duckdns.org/update?domains=terwatch&token=$T&ip=192.168.1.250"; echo; unset T
+   ```
+
+   Responde OK. Para ver qué IP ve el resto del mundo:
+   `curl -s 'https://dns.google/resolve?name=terwatch.duckdns.org&type=A'`.
+4. **Caddy** (hecho el 2026-12-16). Caddy corre en Docker desde `~/catalogo`. Se agregaron:
+   - en `~/catalogo/docker-compose.yml`, en los `volumes` de `caddy`, debajo de `./app`:
+     `- ./terwatch:/srv/terwatch:ro   # Terwatch: APK y version.json (terwatch.duckdns.org)`;
+   - al final de `~/catalogo/caddy/Caddyfile`, el sitio con el mismo certificado que terflix (desafío DNS de DuckDNS):
 
    ```
    terwatch.duckdns.org {
-   	# el mismo bloque tls que usa terflix.duckdns.org
-   	root * /srv/terwatch
-   	file_server
-   	header /version.json Cache-Control "no-cache"
+       tls {
+           dns duckdns {env.DUCKDNS_TOKEN}
+       }
+       root * /srv/terwatch
+       header Cache-Control "no-cache"
+       file_server
    }
    ```
 
-   Sin Docker, poné en `root` la ruta real de la carpeta. Para probar: `curl https://terwatch.duckdns.org/version.json`
-   desde otra compu de la casa (después del paso 5).
+   Las copias de antes quedaron en `caddy/Caddyfile.antes-terwatch` y `docker-compose.yml.antes-terwatch`. Antes de
+   reiniciar Caddy, revisá el Caddyfile sin tocar el que anda:
+   `docker run --rm -v "$PWD/caddy/Caddyfile:/etc/caddy/Caddyfile:ro" -e DUCKDNS_TOKEN=prueba -e TF_CADDY_SECRETO=prueba caddy-duckdns:local caddy validate --config /etc/caddy/Caddyfile`.
+   Se aplica con `docker compose up -d caddy` (tiene que decir Recreated o Started; "Running" quiere decir que no vio
+   cambios). Sin publicar nada, `https://terwatch.duckdns.org/` da 404: está bien.
 5. **Primera publicación.**
 
    ```bash
