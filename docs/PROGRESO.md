@@ -99,3 +99,21 @@
   - El permiso para dejar la cara puesta conviene darlo al abrir la app la primera vez: si no, la primera cara queda
     instalada pero hay que elegirla a mano.
   - El emulador sin aceleración tarda minutos en cada paso; el reloj de verdad es mucho más rápido.
+
+## 2026-12-16 — etapa 3: app del teléfono
+- `phone/`:
+  - `Catalogo`: lee las caras que trae la app (`assets/caras/`, las arma `compilar.sh`): ficha, previews, token y APK.
+  - `Reloj`: encuentra al reloj por la capacidad `terwatch_reloj`, le pide el estado, le manda la cara (pedido +
+    APK por canal) y escucha el avance. Si el reloj no contesta, avisa en dos frases qué pasó y qué hacer.
+  - Pantallas con `TerTheme`, todo cuadrado salvo los previews:
+    - **Mis caras**: símbolo y nombre, kicker "EN EL RELOJ" con el preview grande de la que está puesta, y la
+      grilla de 2 columnas. La del reloj lleva el aro en su acento.
+    - **Ficha**: preview (se puede ver el modo ambiente), nombre en t1, descripción, datos y "Aplicar al reloj". Usa
+      el acento de la cara.
+    - **Aplicando**: línea de progreso de 2 en el acento de la cara: "Mandando al reloj…", "Instalando…", "Listo, ya
+      la tenés puesta.". Si falla: el aviso, "Probar de nuevo" y "Volver".
+    - **Ajustes**: conexión, la cara que está en el reloj (con "Quitar del reloj") y las versiones de las dos apps.
+  - El botón de la marca tiene `lleno` para ocupar todo el ancho.
+- **Probado** en el emulador con la pantalla agrandada a tamaño de teléfono (sin reloj conectado): las cuatro
+  pantallas se ven bien y el aviso de "No encuentro el reloj" sale donde tiene que salir.
+- **Pendiente:** probar teléfono y reloj juntos (en casa: no se pueden emparejar dos emuladores acá).

@@ -116,6 +116,8 @@ fun Boton(
     icono: List<String>? = null,
     habilitado: Boolean = true,
     descripcion: String? = texto,
+    /** Que el botón dibujado ocupe todo el ancho (además de pasar `Modifier.fillMaxWidth()`). */
+    lleno: Boolean = false,
 ) {
     val v = when (variante) {
         Variante.Primario -> Ter.acento.variante
@@ -148,6 +150,7 @@ fun Boton(
         Row(
             Modifier
                 .then(if (soloIcono) Modifier.size(tamano.alto) else Modifier.heightIn(min = tamano.alto))
+                .then(if (lleno) Modifier.fillMaxWidth() else Modifier)
                 .clip(RoundedCornerShape(TerRadio.r1))
                 .background(fondo)
                 .padding(horizontal = if (soloIcono) 0.dp else tamano.relleno),

@@ -59,4 +59,8 @@ dependencies {
     implementation(project(":protocolo"))
     implementation(libs.activity.compose)
     implementation(libs.core.ktx)
+    implementation(libs.lifecycle.runtime.compose)
+    implementation(libs.lifecycle.viewmodel.compose)
+    implementation(libs.play.services.wearable)
+    implementation(libs.coroutines.play.services)
 }
