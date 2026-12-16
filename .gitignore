@@ -1,0 +1,17 @@
+# Claves y secretos: nunca al repo
+*.keystore
+*.jks
+*.p12
+*.pem
+.env
+keystore.properties
+firma/
+
+# Gradle / Android
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+salida/
