@@ -7,9 +7,17 @@ Orden: 1 y 2 en la PC de TerFlix, 3 en el teléfono, 4 en la Legion (o cualquier
 
 ## 1. En la PC: claves y servidor (una sola vez)
 
-**Lo que hace falta para compilar:** Java 21 y el SDK de Android con `platforms;android-37.2` y `build-tools;37.0.0`
-(con `ANDROID_HOME` apuntando al SDK). Node con Playwright es opcional: sin eso usa los previews que ya están.
+**Lo que hace falta:** Docker y git, los mismos de TerFlix. Java y el SDK de Android no se instalan: la primera vez
+que hacen falta, los scripts arman un contenedor con todo (unos minutos, una sola vez) y lo usan con tope de CPU y
+memoria, porque la PC también es el servidor. No publiques mientras alguien juega en la PC.
 
+0. **Bajar el código** (una vez):
+
+   ```bash
+   git clone -b claude/cool-clarke-t0i4i3 https://github.com/tervaskanto90/Terwatch.git ~/Terwatch
+   ```
+
+   Después, para traer lo nuevo: `cd ~/Terwatch && git pull`.
 1. **Claves de firma.** `scripts/crear-firma.sh` crea las dos claves en `~/.config/terwatch/firma/` (fuera del repo,
    con permisos 600) y escribe `docs/FIRMA.md` con las huellas. Commiteá `docs/FIRMA.md` (las huellas no son secretas).
 2. **Respaldo.** `scripts/respaldar-firma.sh` arma un archivo cifrado con una frase. Guardá el archivo y la frase en

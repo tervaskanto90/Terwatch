@@ -8,7 +8,12 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 DIR=${TERWATCH_FIRMA:-$HOME/.config/terwatch/firma}
-command -v keytool >/dev/null || { echo "Falta keytool (viene con Java 21, el mismo que usa la compilación)."; exit 1; }
+# Sin Java en la PC, corre en el contenedor de scripts/docker.sh, sin red.
+source scripts/docker.sh
+if [ -z "${TERWATCH_EN_DOCKER:-}" ] && ! command -v keytool >/dev/null; then
+  for n in app caras; do [ ! -e "$DIR/$n.p12" ] || { echo "Ya existe $DIR/$n.p12: no la piso."; exit 1; }; done
+  en_docker --sin-red --firma-escribible bash scripts/crear-firma.sh; exit
+fi
 for n in app caras; do
   [ ! -e "$DIR/$n.p12" ] || { echo "Ya existe $DIR/$n.p12: no la piso."; exit 1; }
 done

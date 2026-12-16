@@ -161,3 +161,17 @@
     (todo en INSTALAR.md).
   - Comprobar en el reloj real: cara con la app del reloj cerrada y la autoactualización.
   - Fijar las acciones de GitHub por SHA (hoy van por versión; el workflow es manual y sólo lee).
+
+## 2026-12-16 — los scripts corren con Docker en la PC
+- La PC de TerFlix no tiene Java ni el SDK de Android: todo lo hace con Docker. Ahora `compilar.sh`, `crear-firma.sh`
+  y la revisión de firmas de `publicar.sh` corren solos en un contenedor cuando falta Java 21 o el SDK
+  (`scripts/docker.sh` y `scripts/docker/Dockerfile`: Java 21 de Microsoft fijado por digest, cmdline-tools con
+  SHA-256, plataforma 37.2 y build-tools 37 y 36). Tope de 2 CPU y 6 GB, y Gradle con 2 trabajadores.
+  `crear-firma.sh` corre sin red.
+- **Probado acá** con Docker, como usuario común (no root) y en una copia limpia: armado de la imagen, claves nuevas,
+  compilación sin firma y firmada (caras validadas con su token) y la revisión de la huella.
+- **Descubierto:**
+  - Gradle instala solo build-tools 36 y platform-tools si faltan. Como usuario común no puede, así que van en la
+    imagen.
+  - `grep -m1` después de `docker run` corta la salida y, con `pipefail`, cortaba `publicar.sh`. Ahora se lee con
+    `awk`.

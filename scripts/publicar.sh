@@ -59,13 +59,19 @@ TEL=salida/terwatch-telefono.apk
 REL=salida/terwatch-reloj.apk
 
 # Las dos apps tienen que tener la firma de docs/FIRMA.md: si no, los teléfonos y relojes no las instalarían.
-SDK=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$(sed -n 's/^sdk.dir=//p' local.properties 2>/dev/null)}}
-APKSIGNER=$(ls -d "$SDK"/build-tools/*/apksigner 2>/dev/null | sort -V | tail -1)
-[ -x "$APKSIGNER" ] || { echo "No encuentro apksigner en el SDK ($SDK)."; exit 1; }
+source scripts/docker.sh
+if hace_falta_docker; then
+  certificados() { en_docker --sin-red apksigner verify --print-certs "$1"; }
+else
+  SDK=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$(sed -n 's/^sdk.dir=//p' local.properties 2>/dev/null)}}
+  APKSIGNER=$(ls -d "$SDK"/build-tools/*/apksigner 2>/dev/null | sort -V | tail -1)
+  [ -x "$APKSIGNER" ] || { echo "No encuentro apksigner en el SDK ($SDK)."; exit 1; }
+  certificados() { "$APKSIGNER" verify --print-certs "$1"; }
+fi
 CERT=$(grep -oE '([0-9A-F]{2}:){31}[0-9A-F]{2}' docs/FIRMA.md | head -1 | tr -d ':' | tr 'A-F' 'a-f')
 [ -n "$CERT" ] || { echo "docs/FIRMA.md no tiene la huella de la clave (scripts/crear-firma.sh la anota)."; exit 1; }
 for apk in "$TEL" "$REL"; do
-  h=$("$APKSIGNER" verify --print-certs "$apk" | grep -m1 'SHA-256 digest' | awk '{print $NF}')
+  h=$(certificados "$apk" | awk '/SHA-256 digest/ && !h {h=$NF} END {print h}')
   [ "$h" = "$CERT" ] || { echo "$apk no está firmado con la clave de docs/FIRMA.md ($h): no se publica."; exit 1; }
 done
 echo "Firma comprobada: la de docs/FIRMA.md"

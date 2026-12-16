@@ -16,6 +16,7 @@
 # github.com/google/watchface, y validator-push-cli de Google Maven.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+ARGS=("$@")
 FIRMA=1; VERSION=0.0.0-dev; CODIGO=1
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -26,6 +27,10 @@ while [ $# -gt 0 ]; do
     *) echo "Opción desconocida: $1"; exit 1 ;;
   esac
 done
+
+# Sin Java 21 y el SDK de Android en la PC, todo esto corre en un contenedor (scripts/docker.sh).
+source scripts/docker.sh
+if hace_falta_docker; then en_docker bash scripts/compilar.sh "${ARGS[@]}"; exit; fi
 
 PAQUETE=org.duckdns.terwatch
 HERR=${TERWATCH_HERRAMIENTAS:-$HOME/.cache/terwatch/herramientas}
@@ -51,7 +56,7 @@ else
   echo "Compilación SIN FIRMA (clave de depuración): sirve para probar, no para publicar."
 fi
 # Con --sin-firma, Gradle no usa las claves aunque existan (-Pterwatch.sinFirma).
-GRADLE=(./gradlew --no-daemon -q -Pterwatch.version="$VERSION" -Pterwatch.codigo="$CODIGO")
+GRADLE=(./gradlew --no-daemon -q --max-workers=2 -Pterwatch.version="$VERSION" -Pterwatch.codigo="$CODIGO")
 [ "$FIRMA" = 0 ] && GRADLE+=(-Pterwatch.sinFirma=true)
 
 CARAS=()
