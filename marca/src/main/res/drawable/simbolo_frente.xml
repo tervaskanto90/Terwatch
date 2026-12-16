@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Símbolo de Terwatch (frente del ícono adaptativo, lienzo de 108 con zona segura de 66): la T de TerFlix (barra
+     ámbar #F2A33C, pie crema #F3EFE9) adentro de un aro de 2 color borde #3A3633, que es la esfera del reloj.
+     Mismas medidas que Simbolo() en Componentes.kt. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#3A3633" android:strokeWidth="2"
+        android:pathData="M23,54a31,31 0,1 0,62 0a31,31 0,1 0,-62 0z" />
+    <path android:fillColor="#F2A33C" android:pathData="M38,40.4h32v8.75h-32z" />
+    <path android:fillColor="#F3EFE9" android:pathData="M49.57,49.15h8.86v18.45h-8.86z" />
+</vector>

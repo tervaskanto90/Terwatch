@@ -1,0 +1,25 @@
+# Comprueba que todo compile (caras, reloj y teléfono), SIN firmar: las claves nunca salen de casa. Lo de verdad se
+# arma y firma en la PC con scripts/compilar.sh. Se lanza a mano (Actions › Compilar › Run workflow).
+name: Compilar (sin firmar)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v5
+      - name: SDK de Android 37.2
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" "build-tools;37.0.0" > /dev/null
+      - name: Caras, validadores, reloj y teléfono
+        run: scripts/compilar.sh --sin-firma

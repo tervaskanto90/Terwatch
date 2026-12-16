@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colores de Tokens.kt que necesitan los recursos de Android (ícono, ventana antes de Compose). -->
+<resources>
+    <color name="ter_fondo">#0F0E0D</color>
+    <color name="ter_negro">#000000</color>
+    <color name="ter_texto">#F3EFE9</color>
+    <color name="ter_acento">#F2A33C</color>
+</resources>

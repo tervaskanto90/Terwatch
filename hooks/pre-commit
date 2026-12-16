@@ -1,0 +1,8 @@
+#!/bin/bash
+# Frena commits con claves de firma o cosas que parecen tokens. Se activa con: git config core.hooksPath hooks
+if git diff --cached --name-only | grep -E -i '\.(jks|keystore|p12|pem)$|(^|/)firma/|(^|/)\.env$|app\.properties$|caras\.properties$'; then
+  echo "pre-commit: eso parece una clave de firma o un secreto. No se commitea." >&2; exit 1
+fi
+if git diff --cached -U0 | grep -E '^\+' | grep -v '^+++' | grep -E -i '(api_?key|token|clave|password|secret)["'"'"' ]*[:=]["'"'"' ]*[A-Za-z0-9_-]{16,}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' ; then
+  echo "pre-commit: hay algo que parece un token o una clave. No se commitea." >&2; exit 1
+fi

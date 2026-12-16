@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ventana de Android antes de que dibuje Compose: fondo Ter, sin barra de título. -->
+<resources>
+    <style name="Ter.Ventana" parent="android:Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/ter_fondo</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="Ter.Ventana.Reloj" parent="android:Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/ter_negro</item>
+    </style>
+</resources>
