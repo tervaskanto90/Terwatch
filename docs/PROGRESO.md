@@ -191,3 +191,19 @@
   instaladora). Va en INSTALAR.md.
 - **Pendiente de comprobar:** que se ponga con la app del reloj cerrada y la primera actualización del reloj (en la
   próxima publicación).
+
+## 2026-12-16 — 15 caras nuevas
+- **Hecho:** Clásica, Piloto, Buzo, Cronógrafo, Bauhaus, Anillos, Terminal, Siete Segmentos, Palabras, Binario, Órbita,
+  Radar, Tambor, Colectivo e Hipnosis (tabla en `faces/README.md`). Todas pasan el validador de WFF 4, la prueba de
+  memoria y el validador de Watch Face Push, y en ambiente quedan bajo el 15 % prendido.
+- `previews.cjs` ahora dibuja arcos, degradés, rayas, texto curvo, condiciones, brillo de letras y las funciones de las
+  cuentas, así los previews salen de verdad y no a mano.
+- **Descubierto:**
+  - Las partes piden `x`, `y`, `width` y `height` enteros (las formas de adentro aceptan decimales).
+  - El brillo (`OutGlow`), la sombra y el contorno envuelven al texto; no van sueltos dentro de `Font`.
+  - Los validadores revisan la forma del XML pero no si las cuentas andan: eso se ve recién en el reloj.
+  - El emulador de reloj de este entorno arranca sin aceleración pero no dibuja la pantalla; no sirve para probar
+    caras.
+  - Segmentos, Binario, Terminal y Colectivo arman la hora con `[HOUR_0_23]`: siempre 24 horas.
+- **Pendiente:** verlas en el reloj de verdad (sobre todo las que se mueven: Radar, Tambor, Hipnosis, Colectivo,
+  Palabras) y corregir lo que no ande.
