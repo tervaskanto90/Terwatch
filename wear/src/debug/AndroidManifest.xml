@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sólo en la versión de desarrollo: probar la instalación de caras con adb, sin teléfono (docs/PROGRESO.md). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity android:name=".PruebaSinTelefono" android:exported="true" android:launchMode="singleTop" />
+    </application>
+</manifest>

@@ -1,4 +1,4 @@
-// Autoactualización (como terflix-actualizador): version.json por HTTPS, verificación y PackageInstaller.
+// Autoactualización (como terflix-actualizador): verificar e instalar la versión nueva con PackageInstaller.
 plugins {
     alias(libs.plugins.android.library)
 }
@@ -12,6 +12,5 @@ android {
 dependencies {
     implementation(libs.core.ktx)
     implementation(libs.coroutines.android)
-    implementation(libs.work.runtime)
     testImplementation(libs.junit)
 }

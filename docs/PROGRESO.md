@@ -64,3 +64,38 @@
 - **Pendiente:**
   - Ver las caras en el reloj de verdad. El preview es una aproximación y el centrado vertical del texto puede
     variar unos píxeles.
+
+## 2026-12-16 — etapa 2: app del reloj
+- `protocolo/`: lo que hablan teléfono y reloj (rutas, capacidades y mensajes en JSON). Tiene prueba.
+- `wear/`:
+  - `Oyente`: atiende al teléfono. Pedidos de estado, aplicar y quitar; el APK de la cara llega por canal. Atiende de
+    a una cara por vez, revisa el SHA-256 y le va avisando al teléfono (recibiendo, instalando, lista o error). Todo
+    el trabajo se hace dentro de la llamada del servicio, con el reloj despierto.
+  - `Caras`: Watch Face Push. Terwatch usa un solo lugar. Si la cara de Terwatch está puesta, la nueva la reemplaza
+    en el mismo lugar y sigue puesta. Si no, la deja puesta con `setWatchFaceAsActive` (se puede una sola vez) cuando
+    el permiso está dado. Si no se puede, explica cómo ponerla a mano. Misma lógica que la app de ejemplo de Google
+    (Androidify, `WatchFaceActivationStrategy`).
+  - `Principal`: una sola pantalla, fondo negro puro. Muestra la cara que está en el reloj, el avance y los avisos.
+    El permiso para dejarla puesta se pide la primera vez que se abre la app, así la primera cara ya queda puesta.
+  - `Actualizacion`: recibe del teléfono el APK nuevo de la app del reloj, lo verifica y lo instala solo.
+- `actualizador/`: verificar e instalar la versión nueva de la propia app (SHA-256, mismo paquete, versión más nueva
+  y misma firma, PackageInstaller sin preguntar). Es la parte de TerFlix sin la red; la usan reloj y teléfono.
+- Sólo en la versión de desarrollo: `PruebaSinTelefono` instala una cara con adb, sin teléfono (instrucciones en el
+  archivo).
+- **Probado en un emulador de Wear OS 7 (API 37):**
+  - Al abrir la app sale el permiso "cambiar la cara activa".
+  - Con el permiso dado, Ter Mínima se instaló y **quedó puesta sola**. Se ve bien y la hora es correcta.
+  - Después se aplicó Ter Tipo: **reemplazó a Ter Mínima y siguió puesta**, sin preguntar nada. Se ve bien; la hora
+    sigue el formato del reloj (12 o 24 h).
+- **Descubierto:**
+  - La compilación final borraba la capacidad `terwatch_reloj` (no la usa el código). Se conserva con
+    `res/raw/conservar.xml`.
+  - Las preferencias se guardan al instante (`commit`): si no, Android puede congelar el proceso antes de escribirlas.
+  - **Android no deja que el reloj abra su pantalla solo** cuando llega una cara (bloqueo de actividades en segundo
+    plano). El avance se ve en el teléfono; en el reloj, si la app está abierta.
+  - **Si la instalación sigue después de que el servicio contesta, Android congela o cierra la app a la mitad** (en
+    el emulador quedaron dos caras instaladas). Por eso se hace dentro de la llamada. Verificar en el reloj de verdad
+    que una cara se aplica con la app del reloj cerrada.
+  - El permiso para dejar la cara puesta conviene darlo al abrir la app la primera vez: si no, la primera cara queda
+    instalada pero hay que elegirla a mano.
+  - El emulador sin aceleración tarda minutos en cada paso; el reloj de verdad es mucho más rápido.

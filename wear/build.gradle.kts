@@ -51,6 +51,11 @@ android {
 dependencies {
     implementation(project(":marca"))
     implementation(project(":protocolo"))
+    implementation(project(":actualizador"))
     implementation(libs.activity.compose)
     implementation(libs.core.ktx)
+    implementation(libs.lifecycle.runtime.compose)
+    implementation(libs.play.services.wearable)
+    implementation(libs.coroutines.play.services)
+    implementation(libs.watchface.push)
 }

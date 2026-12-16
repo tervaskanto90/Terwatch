@@ -11,4 +11,5 @@ android {
 
 dependencies {
     testImplementation(libs.junit)
+    testImplementation(libs.org.json) // en las pruebas fuera de Android, org.json real
 }

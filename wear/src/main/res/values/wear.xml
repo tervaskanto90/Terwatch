@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Con esto el teléfono encuentra al reloj que tiene Terwatch. -->
+<resources>
+    <string-array name="android_wear_capabilities" translatable="false">
+        <item>terwatch_reloj</item>
+    </string-array>
+</resources>
