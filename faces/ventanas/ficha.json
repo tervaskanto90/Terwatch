@@ -1,0 +1,11 @@
+{
+  "id": "ventanas",
+  "nombre": "Ventanas",
+  "descripcion": "Hora saltante mecánica: un puente de alpaca cepillada con dos ventanas donde saltan las horas y los minutos, segundero chico y reserva de marcha con la batería. Siempre en 24 horas.",
+  "estilo": "Digital",
+  "acento": "#CFC9B6",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

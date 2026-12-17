@@ -1,0 +1,11 @@
+{
+  "id": "astrolabio",
+  "nombre": "Astrolabio",
+  "descripcion": "Latón grabado: las horas en romanos, el calendario y el zodíaco; una regla marca el día del año, la red calada da una vuelta por día y las agujas son de acero azulado.",
+  "estilo": "Analógica",
+  "acento": "#D9B45C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

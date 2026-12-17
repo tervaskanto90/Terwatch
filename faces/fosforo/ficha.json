@@ -1,0 +1,11 @@
+{
+  "id": "fosforo",
+  "nombre": "Fósforo",
+  "descripcion": "La pantalla fluorescente de un equipo de audio de los 80: cifras verde-celeste con resplandor detrás de su malla, frente de aluminio cepillado, pasos y batería en barras. Siempre en 24 horas.",
+  "estilo": "Digital",
+  "acento": "#5FF0D0",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

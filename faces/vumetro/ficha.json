@@ -1,0 +1,11 @@
+{
+  "id": "vumetro",
+  "nombre": "Vúmetro",
+  "descripcion": "El frente de un amplificador de alta fidelidad: dos medidores retroiluminados en celeste, una aguja para las horas y otra para los minutos, perillas cromadas y la hora chica en verde.",
+  "estilo": "Analógica",
+  "acento": "#63C1F0",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

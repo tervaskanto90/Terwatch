@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fósforo (WFF 4). Pantalla fluorescente (VFD): texto vivo con resplandor, malla y vidrio por delante (segmentos DSEG, licencia OFL).
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="fondo" x="0" y="0" width="450" height="450"><Image resource="fondo"/></PartImage>
+        <PartText name="hora_f" x="72" y="190" width="246" height="70" alpha="15"><Text align="START"><Font family="segmentos" size="70" color="#9DFFE8">88:88</Font></Text></PartText>
+        <PartText name="hora" x="72" y="190" width="246" height="70"><Text align="START"><Font family="segmentos" size="70" color="#9DFFE8"><OutGlow color="#C000E8B8" radius="7"><Template>%02d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></OutGlow></Font></Text></PartText>
+        <PartText name="segundos_f" x="322" y="226" width="58" height="34" alpha="15"><Text align="START"><Font family="segmentos" size="34" color="#9DFFE8">88</Font></Text></PartText>
+        <PartText name="segundos" x="322" y="226" width="58" height="34"><Text align="START"><Font family="segmentos" size="34" color="#9DFFE8"><OutGlow color="#C000E8B8" radius="7"><Template>%02d<Parameter expression="[SECOND]"/></Template></OutGlow></Font></Text></PartText>
+        <PartText name="fecha_f" x="280" y="154" width="100" height="24" alpha="15"><Text align="START"><Font family="segmentos" size="24" color="#9DFFE8">88-88</Font></Text></PartText>
+        <PartText name="fecha" x="280" y="154" width="100" height="24"><Text align="START"><Font family="segmentos" size="24" color="#9DFFE8"><OutGlow color="#C000E8B8" radius="7"><Template>%02d-%02d<Parameter expression="[DAY]"/><Parameter expression="[MONTH]"/></Template></OutGlow></Font></Text></PartText>
+        <PartText name="dia_f" x="72" y="154" width="62" height="24" alpha="15"><Text align="START"><Font family="letras" size="24" color="#9DFFE8">~~~</Font></Text></PartText>
+        <PartText name="dia0" x="72" y="154" width="62" height="24" alpha="0"><Text align="START"><Font family="letras" size="24" color="#9DFFE8"><OutGlow color="#C000E8B8" radius="7">DOM</OutGlow></Font></Text><Transform target="alpha" value="[DAY_OF_WEEK] == 1 ? 255 : 0"/></PartText>
+        <PartText name="dia1" x="72" y="154" width="62" height="24" alpha="0"><Text align="START"><Font family="letras" size="24" color="#9DFFE8"><OutGlow color="#C000E8B8" radius="7">LUN</OutGlow></Font></Text><Transform target="alpha" value="[DAY_OF_WEEK] == 2 ? 255 : 0"/></PartText>
+        <PartText name="dia2" x="72" y="154" width="62" height="24" alpha="0"><Text align="START"><Font family="letras" size="24" color="#9DFFE8"><OutGlow color="#C000E8B8" radius="7">MAR</OutGlow></Font></Text><Transform target="alpha" value="[DAY_OF_WEEK] == 3 ? 255 : 0"/></PartText>
+        <PartText name="dia3" x="72" y="154" width="62" height="24" alpha="0"><Text align="START"><Font family="letras" size="24" color="#9DFFE8"><OutGlow color="#C000E8B8" radius="7">MIE</OutGlow></Font></Text><Transform target="alpha" value="[DAY_OF_WEEK] == 4 ? 255 : 0"/></PartText>
+        <PartText name="dia4" x="72" y="154" width="62" height="24" alpha="0"><Text align="START"><Font family="letras" size="24" color="#9DFFE8"><OutGlow color="#C000E8B8" radius="7">JUE</OutGlow></Font></Text><Transform target="alpha" value="[DAY_OF_WEEK] == 5 ? 255 : 0"/></PartText>
+        <PartText name="dia5" x="72" y="154" width="62" height="24" alpha="0"><Text align="START"><Font family="letras" size="24" color="#9DFFE8"><OutGlow color="#C000E8B8" radius="7">VIE</OutGlow></Font></Text><Transform target="alpha" value="[DAY_OF_WEEK] == 6 ? 255 : 0"/></PartText>
+        <PartText name="dia6" x="72" y="154" width="62" height="24" alpha="0"><Text align="START"><Font family="letras" size="24" color="#9DFFE8"><OutGlow color="#C000E8B8" radius="7">SAB</OutGlow></Font></Text><Transform target="alpha" value="[DAY_OF_WEEK] == 7 ? 255 : 0"/></PartText>
+        <PartDraw name="pasos0" x="106" y="274" width="9" height="11" alpha="24"><Rectangle x="0" y="0" width="9" height="11"><Fill color="#9DFFE8"/></Rectangle><Transform target="alpha" value="[STEP_PERCENT] >= 5 ? 255 : 24"/></PartDraw>
+        <PartDraw name="pasos1" x="117" y="274" width="9" height="11" alpha="24"><Rectangle x="0" y="0" width="9" height="11"><Fill color="#9DFFE8"/></Rectangle><Transform target="alpha" value="[STEP_PERCENT] >= 15 ? 255 : 24"/></PartDraw>
+        <PartDraw name="pasos2" x="128" y="274" width="9" height="11" alpha="24"><Rectangle x="0" y="0" width="9" height="11"><Fill color="#9DFFE8"/></Rectangle><Transform target="alpha" value="[STEP_PERCENT] >= 25 ? 255 : 24"/></PartDraw>
+        <PartDraw name="pasos3" x="139" y="274" width="9" height="11" alpha="24"><Rectangle x="0" y="0" width="9" height="11"><Fill color="#9DFFE8"/></Rectangle><Transform target="alpha" value="[STEP_PERCENT] >= 35 ? 255 : 24"/></PartDraw>
+        <PartDraw name="pasos4" x="150" y="274" width="9" height="11" alpha="24"><Rectangle x="0" y="0" width="9" height="11"><Fill color="#9DFFE8"/></Rectangle><Transform target="alpha" value="[STEP_PERCENT] >= 45 ? 255 : 24"/></PartDraw>
+        <PartDraw name="pasos5" x="161" y="274" width="9" height="11" alpha="24"><Rectangle x="0" y="0" width="9" height="11"><Fill color="#9DFFE8"/></Rectangle><Transform target="alpha" value="[STEP_PERCENT] >= 55 ? 255 : 24"/></PartDraw>
+        <PartDraw name="pasos6" x="172" y="274" width="9" height="11" alpha="24"><Rectangle x="0" y="0" width="9" height="11"><Fill color="#9DFFE8"/></Rectangle><Transform target="alpha" value="[STEP_PERCENT] >= 65 ? 255 : 24"/></PartDraw>
+        <PartDraw name="pasos7" x="183" y="274" width="9" height="11" alpha="24"><Rectangle x="0" y="0" width="9" height="11"><Fill color="#9DFFE8"/></Rectangle><Transform target="alpha" value="[STEP_PERCENT] >= 75 ? 255 : 24"/></PartDraw>
+        <PartDraw name="pasos8" x="194" y="274" width="9" height="11" alpha="24"><Rectangle x="0" y="0" width="9" height="11"><Fill color="#9DFFE8"/></Rectangle><Transform target="alpha" value="[STEP_PERCENT] >= 85 ? 255 : 24"/></PartDraw>
+        <PartDraw name="pasos9" x="205" y="274" width="9" height="11" alpha="24"><Rectangle x="0" y="0" width="9" height="11"><Fill color="#9DFFE8"/></Rectangle><Transform target="alpha" value="[STEP_PERCENT] >= 95 ? 255 : 24"/></PartDraw>
+        <PartDraw name="bateria0" x="256" y="274" width="9" height="11" alpha="24"><Rectangle x="0" y="0" width="9" height="11"><Fill color="#FF8A5C"/></Rectangle><Transform target="alpha" value="[BATTERY_PERCENT] >= 5 ? 255 : 24"/></PartDraw>
+        <PartDraw name="bateria1" x="267" y="274" width="9" height="11" alpha="24"><Rectangle x="0" y="0" width="9" height="11"><Fill color="#FF8A5C"/></Rectangle><Transform target="alpha" value="[BATTERY_PERCENT] >= 15 ? 255 : 24"/></PartDraw>
+        <PartDraw name="bateria2" x="278" y="274" width="9" height="11" alpha="24"><Rectangle x="0" y="0" width="9" height="11"><Fill color="#9DFFE8"/></Rectangle><Transform target="alpha" value="[BATTERY_PERCENT] >= 25 ? 255 : 24"/></PartDraw>
+        <PartDraw name="bateria3" x="289" y="274" width="9" height="11" alpha="24"><Rectangle x="0" y="0" width="9" height="11"><Fill color="#9DFFE8"/></Rectangle><Transform target="alpha" value="[BATTERY_PERCENT] >= 35 ? 255 : 24"/></PartDraw>
+        <PartDraw name="bateria4" x="300" y="274" width="9" height="11" alpha="24"><Rectangle x="0" y="0" width="9" height="11"><Fill color="#9DFFE8"/></Rectangle><Transform target="alpha" value="[BATTERY_PERCENT] >= 45 ? 255 : 24"/></PartDraw>
+        <PartDraw name="bateria5" x="311" y="274" width="9" height="11" alpha="24"><Rectangle x="0" y="0" width="9" height="11"><Fill color="#9DFFE8"/></Rectangle><Transform target="alpha" value="[BATTERY_PERCENT] >= 55 ? 255 : 24"/></PartDraw>
+        <PartDraw name="bateria6" x="322" y="274" width="9" height="11" alpha="24"><Rectangle x="0" y="0" width="9" height="11"><Fill color="#9DFFE8"/></Rectangle><Transform target="alpha" value="[BATTERY_PERCENT] >= 65 ? 255 : 24"/></PartDraw>
+        <PartDraw name="bateria7" x="333" y="274" width="9" height="11" alpha="24"><Rectangle x="0" y="0" width="9" height="11"><Fill color="#9DFFE8"/></Rectangle><Transform target="alpha" value="[BATTERY_PERCENT] >= 75 ? 255 : 24"/></PartDraw>
+        <PartDraw name="bateria8" x="344" y="274" width="9" height="11" alpha="24"><Rectangle x="0" y="0" width="9" height="11"><Fill color="#9DFFE8"/></Rectangle><Transform target="alpha" value="[BATTERY_PERCENT] >= 85 ? 255 : 24"/></PartDraw>
+        <PartDraw name="bateria9" x="355" y="274" width="9" height="11" alpha="24"><Rectangle x="0" y="0" width="9" height="11"><Fill color="#9DFFE8"/></Rectangle><Transform target="alpha" value="[BATTERY_PERCENT] >= 95 ? 255 : 24"/></PartDraw>
+        <PartImage name="malla" x="0" y="0" width="450" height="450"><Image resource="malla"/></PartImage><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartText name="hora_amb" x="104" y="190" width="246" height="70"><Text align="START"><Font family="segmentos" size="70" color="#4FA896"><Template>%02d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+    </Scene>
+</WatchFace>

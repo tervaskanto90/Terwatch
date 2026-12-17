@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ventanas (WFF 4). Hora saltante: números vivos en dos ventanas de un puente de alpaca; segundero chico y reserva (batería).
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="esfera" x="0" y="0" width="450" height="450"><Image resource="esfera"/></PartImage>
+        <PartText name="horas" x="68" y="186" width="110" height="78"><Text align="CENTER"><Font family="numeros" size="64" color="#17171A"><Template>%d<Parameter expression="[HOUR_0_23]"/></Template></Font></Text></PartText>
+        <PartText name="minutos" x="272" y="186" width="110" height="78"><Text align="CENTER"><Font family="numeros" size="64" color="#17171A"><Template>%02d<Parameter expression="[MINUTE]"/></Template></Font></Text></PartText>
+        <PartImage name="res_s" x="171" y="87" width="110" height="110"><Image resource="res_s"/><Transform target="angle" value="-68 + [BATTERY_PERCENT] * 1.36"/></PartImage>
+        <PartImage name="res" x="170" y="85" width="110" height="110"><Image resource="res"/><Transform target="angle" value="-68 + [BATTERY_PERCENT] * 1.36"/></PartImage><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <AnalogClock x="178" y="288" width="96" height="96"><SecondHand resource="seg_s" x="0" y="0" width="96" height="96" pivotX="0.5" pivotY="0.5"><Sweep frequency="15"/></SecondHand><Variant mode="AMBIENT" target="alpha" value="0"/></AnalogClock>
+        <AnalogClock x="177" y="286" width="96" height="96"><SecondHand resource="seg" x="0" y="0" width="96" height="96" pivotX="0.5" pivotY="0.5"><Sweep frequency="15"/></SecondHand><Variant mode="AMBIENT" target="alpha" value="0"/></AnalogClock>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartText name="horas_amb" x="68" y="186" width="110" height="78"><Text align="CENTER"><Font family="numeros" size="64" color="#A5A39B"><Template>%d<Parameter expression="[HOUR_0_23]"/></Template></Font></Text></PartText>
+        <PartText name="minutos_amb" x="272" y="186" width="110" height="78"><Text align="CENTER"><Font family="numeros" size="64" color="#A5A39B"><Template>%02d<Parameter expression="[MINUTE]"/></Template></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+        <Group name="cristal_g" x="0" y="0" width="450" height="450">
+        <PartImage name="cristal" x="0" y="0" width="450" height="450"><Image resource="cristal"/></PartImage><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+    </Scene>
+</WatchFace>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vúmetro (WFF 4). Dos vúmetros: la aguja izquierda marca las horas (0 a 12) y la derecha los minutos (0 a 60), de -45° a +45°.
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="ANALOG"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="fondo" x="0" y="0" width="450" height="450"><Image resource="fondo"/></PartImage>
+        <PartImage name="horas_s" x="13" y="158" width="236" height="236"><Image resource="aguja_s"/><Transform target="angle" value="-45 + [HOUR_0_11_MINUTE] * 7.5"/></PartImage>
+        <PartImage name="horas" x="10" y="154" width="236" height="236"><Image resource="aguja"/><Transform target="angle" value="-45 + [HOUR_0_11_MINUTE] * 7.5"/></PartImage>
+        <PartImage name="minutos_s" x="207" y="158" width="236" height="236"><Image resource="aguja_s"/><Transform target="angle" value="-45 + [MINUTE_SECOND] * 1.5"/></PartImage>
+        <PartImage name="minutos" x="204" y="154" width="236" height="236"><Image resource="aguja"/><Transform target="angle" value="-45 + [MINUTE_SECOND] * 1.5"/></PartImage>
+        <PartImage name="panel" x="0" y="0" width="450" height="450"><Image resource="panel"/></PartImage>
+        <PartText name="hora_f" x="178" y="326" width="94" height="24" alpha="16"><Text align="CENTER"><Font family="segmentos" size="24" color="#9DFFC0">88:88</Font></Text></PartText>
+        <PartText name="hora" x="178" y="326" width="94" height="24"><Text align="CENTER"><Font family="segmentos" size="24" color="#9DFFC0"><OutGlow color="#B020F080" radius="5"><Template>%02d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></OutGlow></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartText name="hora_amb" x="105" y="193" width="240" height="64"><Text align="CENTER"><Font family="segmentos" size="64" color="#4E9A66"><Template>%02d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+    </Scene>
+</WatchFace>
