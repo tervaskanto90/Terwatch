@@ -1,0 +1,11 @@
+{
+  "id": "centinela",
+  "nombre": "Centinela",
+  "descripcion": "El ojo de una computadora de a bordo: un lente con un núcleo rojo que respira despacio, reflejos que se corren al inclinar la muñeca y la hora en su placa azul. Avisa si llueve (y se moja el vidrio), si cumpliste la meta de pasos o si queda poca batería; de noche baja el brillo.",
+  "estilo": "Animada",
+  "acento": "#FF3B1F",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "sables",
+  "nombre": "Sables",
+  "descripcion": "Dos hojas de energía hacen de agujas: azul la de las horas y roja la de los minutos, con un resplandor que zumba y una chispa que da la vuelta con los segundos. Atrás derivan las estrellas sobre el horizonte de un planeta: de día asoma el sol, de noche se ve la luna según su fase. Con lluvia caen rayas, con tormenta relampaguea y con poca batería las hojas titilan.",
+  "estilo": "Animada",
+  "acento": "#4C8CFF",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

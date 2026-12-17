@@ -1,0 +1,11 @@
+{
+  "id": "codigo",
+  "nombre": "Código",
+  "descripcion": "Lluvia de signos verdes que caen en tres planos de profundidad y se corren al inclinar la muñeca, con la hora en cifras de terminal. De noche se atenúa, si llueve cae más código y con poca batería todo se pone ámbar.",
+  "estilo": "Animada",
+  "acento": "#40FF6E",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "condensador",
+  "nombre": "Condensador",
+  "descripcion": "El tablero de una máquina del tiempo: tres renglones de LED (destino: el próximo sábado; presente: ahora; última salida: hace un año), dos puntos que parpadean y pulsos de luz que corren por los tubos. Lee la temperatura de afuera, la batería y los pasos; de noche queda en penumbra y avisa si llueve.",
+  "estilo": "Animada",
+  "acento": "#6BFF7A",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

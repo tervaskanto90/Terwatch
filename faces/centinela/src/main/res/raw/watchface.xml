@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Centinela (WFF 4). Ojo de cámara: núcleo que late con sin([SECOND_MILLISECOND]) en alpha y escala, reflejos con Gyro, estado según clima, pasos y batería. Tipografía Inter (OFL).
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="fondo" x="0" y="0" width="450" height="450"><Image resource="fondo"/></PartImage>
+        <PartImage name="halo" x="75" y="108" width="300" height="300"><Image resource="halo"/><Transform target="alpha" value="(150 + sin(([SECOND_MILLISECOND] / 5 + 0) * 6.283185) * 100) * (0.62 + 0.38 * (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1)))"/></PartImage>
+        <PartImage name="nucleo" x="133" y="166" width="184" height="184"><Image resource="nucleo"/><Transform target="alpha" value="([BATTERY_PERCENT] &lt; 20) ? (floor([SECOND_MILLISECOND]) % 2 == 0 ? 235 : 70) : (185 + sin(([SECOND_MILLISECOND] / 5 + 0) * 6.283185) * 70) * (0.62 + 0.38 * (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1)))"/><Transform target="scaleX" value="1 + sin(([SECOND_MILLISECOND] / 5 + 0) * 6.283185) * 0.07"/><Transform target="scaleY" value="1 + sin(([SECOND_MILLISECOND] / 5 + 0) * 6.283185) * 0.07"/></PartImage>
+        <Group name="mojado" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="gotas" x="125" y="158" width="200" height="200"><Image resource="gotas"/></PartImage><Transform target="alpha" value="([WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 9) ? 255 : 0"/>
+        </Group>
+        <PartImage name="reflejos" x="125" y="158" width="200" height="200"><Image resource="reflejos"/><Gyro x="clamp([ACCELEROMETER_ANGLE_X], -40, 40) * 0.22" y="clamp([ACCELEROMETER_ANGLE_Y], -40, 40) * 0.22"/><Transform target="angle" value="sin(([SECOND_MILLISECOND] / 20 + 0) * 6.283185) * 5"/></PartImage>
+        <PartText name="hora" x="133" y="40" width="184" height="46"><Text align="CENTER"><Font family="placa" size="44" color="#FFFFFF" letterSpacing="0.02"><Template>%02d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText>
+        <PartText name="fecha" x="133" y="86" width="184" height="14"><Text align="CENTER"><Font family="placa" size="10.5" color="#BFD3FF" letterSpacing="0.22"><Upper><Template>%s %d %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/><Parameter expression="[MONTH_S]"/></Template></Upper></Font></Text></PartText>
+        <PartText name="e_ok" x="95" y="388" width="260" height="16" alpha="0"><Text align="CENTER"><Font family="placa" size="11" color="#C9CED4" letterSpacing="0.3">TODO EN ORDEN</Font></Text><Transform target="alpha" value="([BATTERY_PERCENT] &lt; 20) || ([WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 9) || ([STEP_PERCENT] >= 100) ? 0 : 255"/></PartText>
+        <PartText name="e_meta" x="95" y="388" width="260" height="16" alpha="0"><Text align="CENTER"><Font family="placa" size="11" color="#9FE8B0" letterSpacing="0.3">META CUMPLIDA</Font></Text><Transform target="alpha" value="([STEP_PERCENT] >= 100) &amp;&amp; !([BATTERY_PERCENT] &lt; 20) &amp;&amp; !([WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 9) ? 255 : 0"/></PartText>
+        <PartText name="e_llueve" x="95" y="388" width="260" height="16" alpha="0"><Text align="CENTER"><Font family="placa" size="11" color="#9CC4FF" letterSpacing="0.3">LLUEVE AFUERA</Font></Text><Transform target="alpha" value="([WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 9) &amp;&amp; !([BATTERY_PERCENT] &lt; 20) ? 255 : 0"/></PartText>
+        <PartText name="e_baja" x="95" y="388" width="260" height="16" alpha="0"><Text align="CENTER"><Font family="placa" size="11" color="#FF6A5C" letterSpacing="0.3">BATERÍA BAJA</Font></Text><Transform target="alpha" value="([BATTERY_PERCENT] &lt; 20) ? 255 : 0"/></PartText>
+        <PartText name="datos" x="115" y="405" width="220" height="14"><Text align="CENTER"><Font family="placa" size="9.5" color="#7E848B" letterSpacing="0.18"><Template>%d%% · %d PASOS<Parameter expression="[BATTERY_PERCENT]"/><Parameter expression="[STEP_COUNT]"/></Template></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartDraw name="aro_amb" x="133" y="166" width="184" height="184"><Ellipse x="1" y="1" width="182" height="182"><Stroke color="#5A1410" thickness="2"/></Ellipse><Ellipse x="82" y="82" width="20" height="20"><Fill color="#B02A18"/></Ellipse></PartDraw>
+        <PartText name="hora_amb" x="133" y="40" width="184" height="46"><Text align="CENTER"><Font family="placa" size="44" color="#B8BCC2" letterSpacing="0.02"><Template>%02d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+    </Scene>
+</WatchFace>

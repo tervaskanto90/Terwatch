@@ -1,0 +1,11 @@
+{
+  "id": "pelicula",
+  "nombre": "Película",
+  "descripcion": "La cuenta regresiva de un rollo de cine viejo: el barrido gira, el cuadro tiembla, parpadea y se raya, las perforaciones corren a los costados y un arco marca los segundos. La hora va en un número enorme y completa en el cartel. De noche se cierra la viñeta, si llueve se llena de rayas y con poca batería se acaba el rollo.",
+  "estilo": "Animada",
+  "acento": "#D9CFB8",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

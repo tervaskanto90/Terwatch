@@ -1,0 +1,11 @@
+{
+  "id": "hiperespacio",
+  "nombre": "Hiperespacio",
+  "descripcion": "El salto a velocidad luz desde la cabina: las estelas de estrellas salen del centro y pasan de largo, el túnel late y la consola da la hora, el rumbo (tu huso horario) y la distancia (tus pasos). De día el túnel es más blanco; con lluvia o tormenta hay turbulencia y se prende la alarma.",
+  "estilo": "Animada",
+  "acento": "#6FB8FF",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}
