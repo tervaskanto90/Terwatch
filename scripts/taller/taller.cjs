@@ -32,7 +32,8 @@ async function main() {
       }
     }, fuentes);
     await pagina.addScriptTag({ content: fs.readFileSync(path.join(aqui, "lib.js"), "utf8") + "\nwindow.T = T;" });
-    for (const f of archivos) await pagina.addScriptTag({ content: fs.readFileSync(path.join(aqui, "caras", f), "utf8") });
+    // Se cargan las piezas compartidas y sólo la cara pedida: un error en otra cara no frena a ésta.
+    for (const f of archivos.filter((f) => f.startsWith("_") || f === id + ".js")) await pagina.addScriptTag({ content: fs.readFileSync(path.join(aqui, "caras", f), "utf8") });
     pagina.on("pageerror", (e) => console.log(`  [${id}] ERROR ${e.message}`));
     const r = await pagina.evaluate(async (id_) => {
       const c = await T.caras[id_]();

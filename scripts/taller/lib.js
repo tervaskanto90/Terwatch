@@ -180,6 +180,16 @@ T.eje = (g, r, { paradas = T.ACERO, cx = T.C, cy = T.C, punto = true } = {}) => 
   if (punto) { T.disco(g, cx, cy, r * 0.22); g.fillStyle = "rgba(0,0,0,.55)"; g.fill(); }
 };
 
+// Pieza chica que gira sobre su centro (aguja de subesfera, engranaje, jaula): lienzo cuadrado de "tam" píxeles.
+// dibujar(g, c): c es el centro. Devuelve { img, sombra, tam }.
+T.chica = (tam, dibujar, { sombraBlur = 1.6, sombraAlfa = 0.5 } = {}) => {
+  const img = T.lienzo(tam, tam); dibujar(T.g(img), tam / 2);
+  const sombra = T.lienzo(tam, tam), gs = T.g(sombra);
+  gs.filter = `blur(${sombraBlur}px)`; gs.drawImage(img, 0, 0); gs.filter = "none";
+  gs.globalCompositeOperation = "source-in"; gs.fillStyle = `rgba(0,0,0,${sombraAlfa})`; gs.fillRect(0, 0, tam, tam);
+  return { img, sombra, tam };
+};
+
 // Reflejo del cristal: un brillo diagonal muy suave por encima de todo.
 T.cristal = (r = 225, fuerza = 0.07) => {
   const c = T.lienzo(), g = T.g(c);
@@ -207,6 +217,22 @@ T.xml = {
     const t = `<Template>${fmt}${exprs.map((e) => `<Parameter ${T.xml.attrs({ expression: e })}/>`).join("")}</Template>`;
     return mayus ? `<Upper>${t}</Upper>` : t;
   },
+  // Pieza de T.chica centrada en (cx, cy) que gira con una cuenta. Con sombra: va debajo, corrida (dx, dy).
+  // Devuelve una lista de partes (para meter en un grupo).
+  giro: (nombre, recurso, cx, cy, tam, expr, { sombra, dx = 1, dy = 2 } = {}) => {
+    const una = (n, r, ox, oy) => T.xml.imagen(n, r, { x: Math.round(cx - tam / 2 + ox), y: Math.round(cy - tam / 2 + oy), w: tam, h: tam, extra: T.xml.transform("angle", expr) });
+    return [...(sombra ? [una(nombre + "_s", sombra, dx, dy)] : []), una(nombre, recurso, 0, 0)];
+  },
+  // Pieza que da una vuelta por minuto deslizándose (segundero chico, jaula de tourbillon, engranaje): es un
+  // SecondHand con otra forma. Devuelve un texto (va suelto en la escena, no dentro de una lista de partes).
+  vueltaPorMinuto: (recurso, cx, cy, tam, { dx = 0, dy = 0, extra = "" } = {}) =>
+    `<AnalogClock ${T.xml.attrs({ x: Math.round(cx - tam / 2 + dx), y: Math.round(cy - tam / 2 + dy), width: tam, height: tam })}><SecondHand ${T.xml.attrs({ resource: recurso, x: 0, y: 0, width: tam, height: tam, pivotX: 0.5, pivotY: 0.5 })}><Sweep frequency="15"/></SecondHand>${extra}</AnalogClock>`,
+  // Una cifra hecha con imágenes (prefijo0 … prefijo9): se prende la que coincide con la cuenta. Lista de partes.
+  cifra: (nombre, prefijo, x, y, w, h, expr, tope = 9) => Array.from({ length: tope + 1 }, (_, n) =>
+    T.xml.imagen(`${nombre}_${n}`, prefijo + n, { x, y, w, h, alpha: 0, extra: T.xml.transform("alpha", `(${expr}) == ${n} ? 255 : 0`) })),
+  // Reflejo vivo: una imagen (el cristal) que se corre unos píxeles al inclinar la muñeca. Sólo en modo activo.
+  reflejoVivo: (recurso = "cristal", fuerza = 0.25) =>
+    T.xml.grupo("reflejo", [`<PartImage name="reflejo_img" x="0" y="0" width="450" height="450"><Image resource="${recurso}"/><Gyro x="clamp([ACCELEROMETER_ANGLE_X], -40, 40) * ${fuerza}" y="clamp([ACCELEROMETER_ANGLE_Y], -40, 40) * ${fuerza}"/></PartImage>`], { extra: T.xml.ambiente("alpha", 0) }),
   // Agujas de imagen: cada una en su AnalogClock, para fijar el orden de las capas (sombra, aguja, sombra, aguja...).
   // manos: [{ tipo: "Hour"|"Minute"|"Second", recurso, a (lo que devuelve T.aguja), dx, dy, alpha, barrido }]
   agujas: (manos, extra = "") => manos.map((m, i) => {
