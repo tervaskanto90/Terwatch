@@ -236,3 +236,22 @@
 - **Pendiente:** verlas en el reloj. Es la primera vez que se usan agujas de imagen, `Sweep` y `PartImage`; si algo
   sale corrido, se corrige en el `.js` de la cara y se vuelve a dibujar.
 
+
+## 2026-12-17 — segunda tanda premium (24 caras)
+- **Pedido:** "desarrollá al menos 20 más, de lo más premium que puedas armar con el mismo principio".
+- **Hecho:** 24 caras con el taller, en cuatro grupos:
+  - De vestir: Presidente, Gala, Tanque, Regulador, Orfebre, Sector.
+  - Materiales y complicaciones: Meteorito, Malaquita, Selene, Torbellino, Esqueleto, Meridiano.
+  - Deportivos e instrumentos: Panda, Regla, Portilla, Sándwich, Estación, Tablero.
+  - Digitales y rarezas: Solapas, Fósforo, Rubí, Ventanas, Vúmetro, Astrolabio.
+- El taller sumó piezas chicas que giran, cifras de imagen y reflejo con giroscopio, y ahora dibuja cada cara cargando
+  sólo su archivo (se pueden hacer varias a la vez sin pisarse).
+- Ya son 50 caras. Todas pasan el validador de WFF 4, la prueba de memoria y el validador de Watch Face Push.
+- **Sin probar en el reloj** (el preview no lo puede mostrar):
+  - Lo que se mueve con `[SECOND_MILLISECOND]`: volantes de Torbellino y Esqueleto (con `sin`, que se supone en
+    radianes) y el segundero de Estación. Si va a saltos, Estación se pasa a `SecondHand` con `Sweep`.
+  - `[MOON_PHASE_POSITION]` en Selene: se supone en días del mes lunar (0 a 28).
+  - Reflejo con `Gyro` sobre una imagen (Sector, Malaquita).
+  - Texto vivo que tiene que calzar con algo dibujado: odómetro de Tablero, día en arco de Presidente, plaquitas de
+    Solapas, ventanas de Ventanas.
+  - `OutGlow` envolviendo un `Template` (Fósforo, Rubí, Vúmetro).

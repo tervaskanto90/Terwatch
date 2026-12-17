@@ -49,10 +49,35 @@ marcas ni logos: cada una lleva su propio nombre en la esfera.
 | `ulm` | Analógica | Negro mate, números blancos y segundero amarillo. |
 | `cuarzo` | Digital | El digital de resina de los 80: LCD con segmentos apagados de fondo y sombra de cada segmento. |
 | `nixie` | Digital | Válvulas de neón: cada número es una imagen con su resplandor, que se prende con una cuenta. |
+| `presidente` | Analógica | Oro amarillo, bisel estriado, esfera champagne, día entero a las 12 (texto en arco) y fecha con lupa. |
+| `gala` | Analógica | De vestir en oro rosa: bisel de pirámides, esfera opalina, perlitas en los minutos y segundero chico. |
+| `tanque` | Analógica | Caja rectangular de oro con largueros, romanos radiales y agujas espada azuladas. |
+| `regulador` | Analógica | Esmalte blanco: minutos al centro, horas en subesfera a las 12 y segundos a las 6. |
+| `orfebre` | Analógica | Plata con guilloché, romanos, fecha por aguja y reserva de marcha (batería). |
+| `sector` | Analógica | Años 30, esfera de sectores en dos tonos; el reflejo del cristal sigue a la muñeca (`Gyro`). |
+| `meteorito` | Analógica | Esfera de meteorito (bandas cruzadas hechas por cuenta) con oro rosa y fecha. |
+| `malaquita` | Analógica | Piedra verde pulida con bandas, oro amarillo, dos agujas; reflejo con `Gyro`. |
+| `selene` | Analógica | Aventurina con estrellas y fase de luna: un disco que gira con `[MOON_PHASE_POSITION]` debajo de la esfera calada. |
+| `torbellino` | Analógica | Jaula de tourbillon que da una vuelta por minuto (es un `SecondHand`) y volante que late. |
+| `esqueleto` | Analógica | Movimiento a la vista: engranajes que giran con la hora, los minutos y los segundos. |
+| `meridiano` | Analógica | Hora mundial: 24 ciudades fijas (Buenos Aires arriba) y anillo de 24 horas que gira. |
+| `panda` | Analógica | Cronógrafo crema con subesferas negras y taquímetro; pasos, batería y 24 horas. |
+| `regla` | Analógica | Cronógrafo de aviador con regla de cálculo: escalas en 360 · log10(x / 10). |
+| `portilla` | Analógica | Ojo de buey: bisel octogonal redondeado con orejas y esfera azul de estrías horizontales. |
+| `sandwich` | Analógica | Buzo militar: caja cojín, números calados con el lume hundido, segundero chico a las 9. |
+| `estacion` | Analógica | Reloj de andén suizo: el segundero rojo da la vuelta en 58,5 s y espera arriba. |
+| `tablero` | Analógica | Tacómetro de deportivo: odómetro con los pasos y medidor de combustible con la batería. |
+| `solapas` | Digital | Reloj de solapas: cada cifra es la imagen de la chapa entera (`T.xml.cifra`). |
+| `fosforo` | Digital | Pantalla fluorescente de equipo de audio: cifras con resplandor detrás de una malla, barras de pasos y batería. |
+| `rubi` | Digital | LED rojo de los 70 en caja de oro cepillado, detrás de un rubí. |
+| `ventanas` | Digital | Hora saltante: dos ventanas en un puente de alpaca, segundero chico y reserva de marcha. |
+| `vumetro` | Analógica | Dos vúmetros de alta fidelidad: una aguja para las horas y otra para los minutos. |
+| `astrolabio` | Analógica | Latón grabado: una regla marca el día del año y la red gira una vuelta por día. |
 
 Las letras de las caras son de Google Fonts, todas con licencia SIL Open Font License 1.1 (se pueden meter recortadas en
 una app): Cormorant Garamond, Barlow, Saira Condensed, IBM Plex Sans Condensed, Jost, Outfit, VT323, Share Tech Mono,
-Space Mono, JetBrains Mono, Michroma, Bebas Neue, Doto, Silkscreen, Unbounded e Inter. Los segmentos de `cuarzo` son
+Space Mono, JetBrains Mono, Michroma, Bebas Neue, Doto, Silkscreen, Unbounded, Inter, Cinzel, Playfair Display,
+EB Garamond, Oswald, Orbitron, Pinyon Script, Roboto Condensed y Saira Condensed. Los segmentos de `cuarzo` son
 DSEG (de keshikan), también con licencia SIL Open Font License 1.1.
 
 ## Sumar una cara
@@ -91,6 +116,12 @@ node scripts/taller/taller.cjs lunar      # dibuja una
   transparente; así calzan justo con los prendidos.
 - Truco de las válvulas (`nixie`): diez imágenes de números con resplandor; en cada válvula se prende una con
   `<Transform target="alpha" value="([MINUTE] % 10) == 7 ? 255 : 0"/>`.
+- Piezas que giran: `T.chica` dibuja una pieza cuadrada con su sombra; `T.xml.giro` la hace girar con una cuenta
+  (aguja de subesfera, puntero de fecha, engranaje) y `T.xml.vueltaPorMinuto` la hace dar una vuelta por minuto
+  deslizándose (segundero chico, jaula de tourbillon). Para otras velocidades sin saltos, `[SECOND_MILLISECOND]`.
+- Algo que asoma por una abertura (la luna de `selene`, los medidores de `vumetro`): la pieza que se mueve va antes en
+  el XML y la esfera, con el hueco recortado, encima.
+- `T.xml.reflejoVivo`: el cristal se corre unos píxeles al inclinar la muñeca (`sector`, `malaquita`).
 - Los archivos que empiezan con `_` son piezas compartidas (`_buzo.js` arma el buzo que usan `submarino` y `bicolor`).
 
 ## La ficha
