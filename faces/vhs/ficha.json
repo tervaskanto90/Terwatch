@@ -1,0 +1,11 @@
+{
+  "id": "vhs",
+  "nombre": "VHS",
+  "descripcion": "Una cinta en pausa en un televisor de tubo: pantalla azul, la hora con los segundos corriendo, bandas de ruido que bajan, nieve al pie y el borde de color corrido en las letras. Con lluvia o tormenta se llena de lluvia de antena; de día se refleja la ventana y de noche el cuarto queda a oscuras.",
+  "estilo": "Animada",
+  "acento": "#3A5BFF",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vinilo (WFF 4). Giradiscos: etiqueta y marcas que giran con el segundero fino, brazo que avanza con los minutos, brillo con giroscopio y lámpara de noche (Barlow Condensed, licencia OFL).
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="fondo" x="0" y="0" width="450" height="450"><Image resource="fondo"/></PartImage>
+        <PartImage name="estrobo" x="27" y="60" width="356" height="356"><Image resource="estrobo"/><Transform target="angle" value="3 * fract([SECOND_MILLISECOND] / 1 + 0)"/></PartImage>
+        <PartImage name="marcas" x="39" y="72" width="332" height="332"><Image resource="marcas"/><Transform target="angle" value="360 * fract([SECOND_MILLISECOND] / 3 + 0)"/></PartImage>
+        <PartImage name="etiqueta" x="115" y="148" width="180" height="180"><Image resource="etiqueta"/><Transform target="angle" value="360 * fract([SECOND_MILLISECOND] / 3 + 0)"/></PartImage>
+        <PartImage name="brillo" x="39" y="72" width="332" height="332"><Image resource="brillo"/><Gyro angle="clamp([ACCELEROMETER_ANGLE_X], -40, 40) * 0.7"/></PartImage>
+        <PartImage name="peso" x="135" y="168" width="140" height="140"><Image resource="peso"/></PartImage>
+        <PartText name="hora_l" x="144" y="209" width="124" height="60" alpha="190"><Text align="CENTER"><Font family="cifras" size="50" color="#FFFFFF"><Template>%02d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText>
+        <PartText name="hora" x="143" y="208" width="124" height="60"><Text align="CENTER"><Font family="cifras" size="50" color="#17181A"><Template>%02d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText>
+        <PartText name="fecha_l" x="81" y="63" width="72" height="20" alpha="190"><Text align="CENTER"><Font family="chapa" size="13" color="#FFFFFF"><Upper><Template>%s %d<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template></Upper></Font></Text></PartText>
+        <PartText name="fecha" x="80" y="62" width="72" height="20"><Text align="CENTER"><Font family="chapa" size="13" color="#17181A"><Upper><Template>%s %d<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template></Upper></Font></Text></PartText>
+        <PartImage name="lampara" x="0" y="0" width="450" height="450" alpha="0"><Image resource="lampara"/><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/></PartImage>
+        <PartImage name="brazo_s" x="312" y="63" width="110" height="270" pivotX="0.5" pivotY="0.2222"><Image resource="brazo_s"/><Transform target="angle" value="5.5 + [MINUTE_SECOND] / 60 * 16.9"/><Transform target="y" value="63 + sin(([SECOND_MILLISECOND] / 3 + 0) * 6.283185) * 0.7"/></PartImage>
+        <PartImage name="brazo" x="305" y="52" width="110" height="270" pivotX="0.5" pivotY="0.2222"><Image resource="brazo"/><Transform target="angle" value="5.5 + [MINUTE_SECOND] / 60 * 16.9"/><Transform target="y" value="52 + sin(([SECOND_MILLISECOND] / 3 + 0) * 6.283185) * 0.7"/></PartImage>
+        <PartImage name="led" x="296" y="370" width="44" height="44"><Image resource="led"/><Transform target="alpha" value="185 + sin(([SECOND_MILLISECOND] / 4 + 0) * 6.283185) * 70"/></PartImage><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartDraw name="disco_amb" x="37" y="70" width="336" height="336"><Ellipse x="2" y="2" width="332" height="332"><Stroke color="#3A3A40" thickness="2"/></Ellipse></PartDraw>
+        <PartDraw name="etiqueta_amb" x="115" y="148" width="180" height="180"><Ellipse x="2" y="2" width="176" height="176"><Stroke color="#5A3A30" thickness="2"/></Ellipse></PartDraw>
+        <PartDraw name="peso_amb" x="139" y="172" width="132" height="132"><Ellipse x="2" y="2" width="128" height="128"><Stroke color="#4A4C50" thickness="1.5"/></Ellipse></PartDraw>
+        <PartText name="hora_amb" x="143" y="208" width="124" height="60"><Text align="CENTER"><Font family="cifras" size="50" color="#D8DCE0"><Template>%02d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+    </Scene>
+</WatchFace>

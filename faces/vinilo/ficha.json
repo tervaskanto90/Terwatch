@@ -1,0 +1,11 @@
+{
+  "id": "vinilo",
+  "nombre": "Vinilo",
+  "descripcion": "Una bandeja giradiscos desde arriba: el disco gira, los puntos del estroboscopio se arrastran en el borde del plato y el brazo va entrando hacia el centro a medida que pasa la hora. El brillo de los surcos se mueve con la muñeca y de noche queda la luz tibia de una lámpara. La hora, grabada en el peso de aluminio del centro.",
+  "estilo": "Animada",
+  "acento": "#D1432A",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "mascota",
+  "nombre": "Mascota",
+  "descripcion": "Una mascota virtual de los 90: el bicho de píxeles camina y salta en su pantalla, festeja cuando sumás pasos, pide comida si faltan, se enferma con poca batería y duerme de noche. Los corazones son la batería y el ícono de arriba, el clima de verdad.",
+  "estilo": "Animada",
+  "acento": "#8F6BFF",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

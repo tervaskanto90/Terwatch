@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Truco (WFF 4). Mesa de truco: naipes propios por capas (palo según la hora), tantos con fósforos por pasos, vapor y lámpara animados (Permanent Marker, licencia Apache; IM Fell, licencia OFL).
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="mesa" x="0" y="0" width="450" height="450"><Image resource="mesa"/></PartImage>
+        <PartText name="hora" x="124" y="81" width="96" height="62" alpha="235"><Text align="CENTER"><Font family="tiza" size="56" color="#F0EEE2"><Template>%02d<Parameter expression="[HOUR_0_23]"/></Template></Font></Text></PartText>
+        <PartText name="minutos" x="230" y="81" width="96" height="62" alpha="235"><Text align="CENTER"><Font family="tiza" size="56" color="#F0EEE2"><Template>%02d<Parameter expression="[MINUTE]"/></Template></Font></Text></PartText>
+        <PartImage name="carta" x="171" y="147" width="150" height="170"><Image resource="carta"/></PartImage>
+        <PartImage name="oros" x="171" y="147" width="150" height="170" alpha="0"><Image resource="oros"/><Transform target="alpha" value="([HOUR_0_23] >= 6 &amp;&amp; [HOUR_0_23] &lt; 12) ? 255 : 0"/></PartImage>
+        <PartImage name="copas" x="171" y="147" width="150" height="170" alpha="0"><Image resource="copas"/><Transform target="alpha" value="([HOUR_0_23] >= 12 &amp;&amp; [HOUR_0_23] &lt; 19) ? 255 : 0"/></PartImage>
+        <PartImage name="espadas" x="171" y="147" width="150" height="170" alpha="0"><Image resource="espadas"/><Transform target="alpha" value="([HOUR_0_23] >= 19) ? 255 : 0"/></PartImage>
+        <PartImage name="bastos" x="171" y="147" width="150" height="170" alpha="0"><Image resource="bastos"/><Transform target="alpha" value="([HOUR_0_23] &lt; 6) ? 255 : 0"/></PartImage>
+        <PartImage name="n1" x="171" y="147" width="150" height="170" alpha="0"><Image resource="n1"/><Transform target="alpha" value="([HOUR_1_12] == 1) ? 255 : 0"/></PartImage>
+        <PartImage name="n2" x="171" y="147" width="150" height="170" alpha="0"><Image resource="n2"/><Transform target="alpha" value="([HOUR_1_12] == 2) ? 255 : 0"/></PartImage>
+        <PartImage name="n3" x="171" y="147" width="150" height="170" alpha="0"><Image resource="n3"/><Transform target="alpha" value="([HOUR_1_12] == 3) ? 255 : 0"/></PartImage>
+        <PartImage name="n4" x="171" y="147" width="150" height="170" alpha="0"><Image resource="n4"/><Transform target="alpha" value="([HOUR_1_12] == 4) ? 255 : 0"/></PartImage>
+        <PartImage name="n5" x="171" y="147" width="150" height="170" alpha="0"><Image resource="n5"/><Transform target="alpha" value="([HOUR_1_12] == 5) ? 255 : 0"/></PartImage>
+        <PartImage name="n6" x="171" y="147" width="150" height="170" alpha="0"><Image resource="n6"/><Transform target="alpha" value="([HOUR_1_12] == 6) ? 255 : 0"/></PartImage>
+        <PartImage name="n7" x="171" y="147" width="150" height="170" alpha="0"><Image resource="n7"/><Transform target="alpha" value="([HOUR_1_12] == 7) ? 255 : 0"/></PartImage>
+        <PartImage name="n8" x="171" y="147" width="150" height="170" alpha="0"><Image resource="n8"/><Transform target="alpha" value="([HOUR_1_12] == 8) ? 255 : 0"/></PartImage>
+        <PartImage name="n9" x="171" y="147" width="150" height="170" alpha="0"><Image resource="n9"/><Transform target="alpha" value="([HOUR_1_12] == 9) ? 255 : 0"/></PartImage>
+        <PartImage name="n10" x="171" y="147" width="150" height="170" alpha="0"><Image resource="n10"/><Transform target="alpha" value="([HOUR_1_12] == 10) ? 255 : 0"/></PartImage>
+        <PartImage name="n11" x="171" y="147" width="150" height="170" alpha="0"><Image resource="n11"/><Transform target="alpha" value="([HOUR_1_12] == 11) ? 255 : 0"/></PartImage>
+        <PartImage name="n12" x="171" y="147" width="150" height="170" alpha="0"><Image resource="n12"/><Transform target="alpha" value="([HOUR_1_12] == 12) ? 255 : 0"/></PartImage>
+        <PartImage name="tanto1" x="324" y="156" width="40" height="40" alpha="0"><Image resource="f0"/><Transform target="alpha" value="([STEP_PERCENT] * 15 >= 100) ? 255 : 0"/></PartImage>
+        <PartImage name="tanto2" x="324" y="156" width="40" height="40" alpha="0"><Image resource="f1"/><Transform target="alpha" value="([STEP_PERCENT] * 15 >= 200) ? 255 : 0"/></PartImage>
+        <PartImage name="tanto3" x="324" y="156" width="40" height="40" alpha="0"><Image resource="f2"/><Transform target="alpha" value="([STEP_PERCENT] * 15 >= 300) ? 255 : 0"/></PartImage>
+        <PartImage name="tanto4" x="324" y="156" width="40" height="40" alpha="0"><Image resource="f3"/><Transform target="alpha" value="([STEP_PERCENT] * 15 >= 400) ? 255 : 0"/></PartImage>
+        <PartImage name="tanto5" x="324" y="156" width="40" height="40" alpha="0"><Image resource="f4"/><Transform target="alpha" value="([STEP_PERCENT] * 15 >= 500) ? 255 : 0"/></PartImage>
+        <PartImage name="tanto6" x="330" y="202" width="40" height="40" alpha="0"><Image resource="f0"/><Transform target="alpha" value="([STEP_PERCENT] * 15 >= 600) ? 255 : 0"/></PartImage>
+        <PartImage name="tanto7" x="330" y="202" width="40" height="40" alpha="0"><Image resource="f1"/><Transform target="alpha" value="([STEP_PERCENT] * 15 >= 700) ? 255 : 0"/></PartImage>
+        <PartImage name="tanto8" x="330" y="202" width="40" height="40" alpha="0"><Image resource="f2"/><Transform target="alpha" value="([STEP_PERCENT] * 15 >= 800) ? 255 : 0"/></PartImage>
+        <PartImage name="tanto9" x="330" y="202" width="40" height="40" alpha="0"><Image resource="f3"/><Transform target="alpha" value="([STEP_PERCENT] * 15 >= 900) ? 255 : 0"/></PartImage>
+        <PartImage name="tanto10" x="330" y="202" width="40" height="40" alpha="0"><Image resource="f4"/><Transform target="alpha" value="([STEP_PERCENT] * 15 >= 1000) ? 255 : 0"/></PartImage>
+        <PartImage name="tanto11" x="322" y="246" width="40" height="40" alpha="0"><Image resource="f0"/><Transform target="alpha" value="([STEP_PERCENT] * 15 >= 1100) ? 255 : 0"/></PartImage>
+        <PartImage name="tanto12" x="322" y="246" width="40" height="40" alpha="0"><Image resource="f1"/><Transform target="alpha" value="([STEP_PERCENT] * 15 >= 1200) ? 255 : 0"/></PartImage>
+        <PartImage name="tanto13" x="322" y="246" width="40" height="40" alpha="0"><Image resource="f2"/><Transform target="alpha" value="([STEP_PERCENT] * 15 >= 1300) ? 255 : 0"/></PartImage>
+        <PartImage name="tanto14" x="322" y="246" width="40" height="40" alpha="0"><Image resource="f3"/><Transform target="alpha" value="([STEP_PERCENT] * 15 >= 1400) ? 255 : 0"/></PartImage>
+        <PartImage name="tanto15" x="322" y="246" width="40" height="40" alpha="0"><Image resource="f4"/><Transform target="alpha" value="([STEP_PERCENT] * 15 >= 1500) ? 255 : 0"/></PartImage>
+        <PartImage name="frase_envido" x="210" y="302" width="150" height="100" alpha="0"><Image resource="frase_envido"/><Transform target="alpha" value="([BATTERY_PERCENT] > 20 &amp;&amp; [HOUR_0_23] >= 6 &amp;&amp; [HOUR_0_23] &lt; 12) ? 255 : 0"/></PartImage>
+        <PartImage name="frase_truco" x="210" y="302" width="150" height="100" alpha="0"><Image resource="frase_truco"/><Transform target="alpha" value="([BATTERY_PERCENT] > 20 &amp;&amp; [HOUR_0_23] >= 12 &amp;&amp; [HOUR_0_23] &lt; 19) ? 255 : 0"/></PartImage>
+        <PartImage name="frase_retruco" x="210" y="302" width="150" height="100" alpha="0"><Image resource="frase_retruco"/><Transform target="alpha" value="([BATTERY_PERCENT] > 20 &amp;&amp; [HOUR_0_23] >= 19) ? 255 : 0"/></PartImage>
+        <PartImage name="frase_cuatro" x="210" y="302" width="150" height="100" alpha="0"><Image resource="frase_cuatro"/><Transform target="alpha" value="([BATTERY_PERCENT] > 20 &amp;&amp; [HOUR_0_23] &lt; 6) ? 255 : 0"/></PartImage>
+        <PartImage name="frase_mazo" x="210" y="302" width="150" height="100" alpha="0"><Image resource="frase_mazo"/><Transform target="alpha" value="([BATTERY_PERCENT] &lt;= 20) ? 255 : 0"/></PartImage>
+        <PartImage name="vapor0" x="82" y="240" width="70" height="90" alpha="0"><Image resource="vapor0"/><Transform target="y" value="262 - fract([SECOND_MILLISECOND] / 6 + 0) * 46"/><Transform target="alpha" value="sin(fract([SECOND_MILLISECOND] / 6 + 0) * 3.14159) * 190"/></PartImage>
+        <PartImage name="vapor1" x="98" y="240" width="70" height="90" alpha="0"><Image resource="vapor1"/><Transform target="y" value="262 - fract([SECOND_MILLISECOND] / 6 + 0.5) * 46"/><Transform target="alpha" value="sin(fract([SECOND_MILLISECOND] / 6 + 0.5) * 3.14159) * 190"/></PartImage>
+        <PartImage name="luz" x="-45" y="-45" width="540" height="540"><Image resource="luz"/><Transform target="x" value="-45 + sin(([SECOND_MILLISECOND] / 6 + 0) * 6.283185) * 6"/><Transform target="alpha" value="110 + (1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 120 + sin(([SECOND_MILLISECOND] / 3 + 0) * 6.283185) * 14 + sin(([SECOND_MILLISECOND] / 1 + 0.3) * 6.283185) * 8"/></PartImage>
+        <PartImage name="penumbra" x="-45" y="-45" width="540" height="540"><Image resource="penumbra"/><Transform target="x" value="-45 + sin(([SECOND_MILLISECOND] / 6 + 0) * 6.283185) * 6"/><Transform target="alpha" value="130 + (1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 112 + sin(([SECOND_MILLISECOND] / 3 + 0) * 6.283185) * 8 + sin(([SECOND_MILLISECOND] / 1 + 0.3) * 6.283185) * 5"/></PartImage><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartText name="titulo_amb" x="105" y="128" width="240" height="22"><Text align="CENTER"><Font family="tiza" size="16" color="#5E7A60">NOS          ELLOS</Font></Text></PartText>
+        <PartText name="hora_amb" x="75" y="158" width="300" height="96"><Text align="CENTER"><Font family="tiza" size="88" color="#D8D4C4"><Template>%02d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText>
+        <PartDraw name="raya_amb" x="115" y="262" width="220" height="3"><Rectangle x="0" y="0" width="220" height="2"><Fill color="#3E5A40"/></Rectangle></PartDraw><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+    </Scene>
+</WatchFace>

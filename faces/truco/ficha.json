@@ -1,0 +1,11 @@
+{
+  "id": "truco",
+  "nombre": "Truco",
+  "descripcion": "Una mesa de truco desde arriba: en la pizarra, la hora en NOS y los minutos en ELLOS. La carta boca arriba es la de la hora y cambia de palo con el día (oros, copas, espadas, bastos); los fósforos cuentan los pasos de a cinco. El mate humea, la lámpara se mece y titila, y la servilleta canta envido, truco o retruco según la hora (y se va al mazo con poca batería).",
+  "estilo": "Animada",
+  "acento": "#2A8048",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

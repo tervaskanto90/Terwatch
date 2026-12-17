@@ -1,0 +1,11 @@
+{
+  "id": "aventura",
+  "nombre": "Aventura",
+  "descripcion": "Un juego de plataformas de píxeles: el hornero corre y salta a buscar monedas que giran mientras el suelo, las lomas, las sierras y las nubes pasan a distinta velocidad. El cielo sigue la hora (sol, atardecer, noche con luna) y llueve, nieva o truena cuando pasa afuera. Arriba, la hora y los pasos; abajo, la pila.",
+  "estilo": "Animada",
+  "acento": "#FFD23F",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}
