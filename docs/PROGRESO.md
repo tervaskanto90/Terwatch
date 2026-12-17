@@ -270,7 +270,9 @@
 - Dibujos propios, sin marcas, logos ni nombres de películas o personajes.
 - El taller sumó `T.anim`, `T.clima`, `T.luz`, `T.xml.cuadros`, `T.xml.cinta` y `T.xml.gyro`; `previews.cjs` sabe de
   clima y huso horario y saca variantes de prueba (hora, clima, batería, pasos, luna) con variables `TW_*`.
-- Ya son 80 caras.
+- Ya son 80 caras. Todas pasan el validador de WFF 4, la prueba de memoria y el validador de Watch Face Push.
+- La app del teléfono pasó de unos 34 MB a unos 61 MB (las animadas llevan muchas imágenes). Si molesta, lo primero
+  es comprimir los PNG de las caras al escribirlos.
 - **Sin probar en el reloj** (el preview muestra fotos fijas):
   - Que todo lo que usa `[SECOND_MILLISECOND]` se mueva fluido, y cuánta batería gasta.
   - Que el reloj entregue el clima (`[WEATHER.CONDITION]`, `[WEATHER.TEMPERATURE]`, `[WEATHER.CONDITION_NAME]`).
