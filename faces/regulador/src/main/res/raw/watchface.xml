@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Regulador (WFF 4). Regulador de esmalte: minutos al centro, horas a las 12 y segundos a las 6.
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="ANALOG"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="esfera" x="0" y="0" width="450" height="450"><Image resource="esfera"/></PartImage>
+        <PartImage name="horas_s" x="160" y="69" width="132" height="132"><Image resource="horas_s"/><Transform target="angle" value="[HOUR_0_11_MINUTE] * 30"/></PartImage>
+        <PartImage name="horas" x="159" y="67" width="132" height="132"><Image resource="horas"/><Transform target="angle" value="[HOUR_0_11_MINUTE] * 30"/></PartImage><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="esfera_amb" x="0" y="0" width="450" height="450"><Image resource="esfera_amb"/></PartImage>
+        <PartImage name="horas_amb" x="159" y="67" width="132" height="132"><Image resource="horas_amb"/><Transform target="angle" value="[HOUR_0_11_MINUTE] * 30"/></PartImage><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+        <AnalogClock x="163" y="260" width="126" height="126"><SecondHand resource="segs_s" x="0" y="0" width="126" height="126" pivotX="0.5" pivotY="0.5"><Sweep frequency="15"/></SecondHand><Variant mode="AMBIENT" target="alpha" value="0"/></AnalogClock>
+        <AnalogClock x="162" y="258" width="126" height="126"><SecondHand resource="segs" x="0" y="0" width="126" height="126" pivotX="0.5" pivotY="0.5"><Sweep frequency="15"/></SecondHand><Variant mode="AMBIENT" target="alpha" value="0"/></AnalogClock>
+        <AnalogClock x="3" y="5" width="450" height="450"><MinuteHand resource="minuto_s" x="208" y="0" width="34" height="450" pivotX="0.5" pivotY="0.5"></MinuteHand><Variant mode="AMBIENT" target="alpha" value="0"/></AnalogClock>
+        <AnalogClock x="0" y="0" width="450" height="450"><MinuteHand resource="minuto" x="208" y="0" width="34" height="450" pivotX="0.5" pivotY="0.5"></MinuteHand><Variant mode="AMBIENT" target="alpha" value="0"/></AnalogClock>
+        <AnalogClock x="0" y="0" width="450" height="450" alpha="0"><MinuteHand resource="minuto_amb" x="208" y="0" width="34" height="450" pivotX="0.5" pivotY="0.5"></MinuteHand><Variant mode="AMBIENT" target="alpha" value="255"/></AnalogClock>
+        <Group name="cristal_g" x="0" y="0" width="450" height="450">
+        <PartImage name="cristal" x="0" y="0" width="450" height="450"><Image resource="cristal"/></PartImage><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+    </Scene>
+</WatchFace>

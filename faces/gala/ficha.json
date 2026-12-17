@@ -1,0 +1,11 @@
+{
+  "id": "gala",
+  "nombre": "Gala",
+  "descripcion": "De vestir, años 30: bisel de pirámides chiquitas, esfera opalina, índices y agujas facetados de oro rosa, perlitas en los minutos y segundero chico.",
+  "estilo": "Analógica",
+  "acento": "#D49A7C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

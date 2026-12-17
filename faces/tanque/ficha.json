@@ -1,0 +1,11 @@
+{
+  "id": "tanque",
+  "nombre": "Tanque",
+  "descripcion": "El rectangular de 1917: caja de oro con dos largueros, romanos radiales, minutería de ferrocarril, agujas espada azuladas y un zafiro en la corona.",
+  "estilo": "Analógica",
+  "acento": "#3552CC",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

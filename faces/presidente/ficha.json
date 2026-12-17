@@ -1,0 +1,11 @@
+{
+  "id": "presidente",
+  "nombre": "Presidente",
+  "descripcion": "Oro amarillo: bisel estriado que hace saltar la luz, esfera champagne con rayos de sol, el día escrito entero a las 12 y la fecha bajo su lupa.",
+  "estilo": "Analógica",
+  "acento": "#D4A943",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

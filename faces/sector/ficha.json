@@ -1,0 +1,11 @@
+{
+  "id": "sector",
+  "nombre": "Sector",
+  "descripcion": "Años 30: esfera en dos tonos partida en sectores, minutería de ferrocarril, agujas hoja azuladas y un cristal abombado cuyo reflejo sigue a la muñeca.",
+  "estilo": "Analógica",
+  "acento": "#3653CF",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

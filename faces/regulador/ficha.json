@@ -1,0 +1,11 @@
+{
+  "id": "regulador",
+  "nombre": "Regulador",
+  "descripcion": "El reloj patrón de los talleres: esmalte blanco, minutos al centro, horas en su subesfera a las 12 y segundos a las 6, con agujas Breguet azuladas.",
+  "estilo": "Analógica",
+  "acento": "#2F4BC4",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}
