@@ -1,0 +1,11 @@
+{
+  "id": "horizonte",
+  "nombre": "Horizonte",
+  "descripcion": "La pampa con su cielo enorme: el sol y la luna cruzan según la hora, gira la rueda del molino (más rápido con viento), se mece el pasto, pasan pájaros de día y de noche salen los bichitos de luz. Con el clima de tu zona llegan nubes, lluvia, nieve, niebla y relámpagos.",
+  "estilo": "Animada",
+  "acento": "#7FC0F5",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

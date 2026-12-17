@@ -1,0 +1,11 @@
+{
+  "id": "bola",
+  "nombre": "Bola de nieve",
+  "descripcion": "Una bola de nieve con su cabaña entre pinos: los copos caen en tres capas y se corren al inclinar la muñeca, sale humo de la chimenea y de noche se prende la ventana bajo la aurora. Sigue el clima de tu zona: nevada cerrada, lluvia, niebla o relámpagos.",
+  "estilo": "Animada",
+  "acento": "#BFE0F5",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

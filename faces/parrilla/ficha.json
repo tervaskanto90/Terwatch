@@ -1,0 +1,11 @@
+{
+  "id": "parrilla",
+  "nombre": "Parrilla",
+  "descripcion": "Una parrilla vista desde arriba: laten las brasas bajo los fierros (más pasos, más brasas), el humo se va de costado y la hora está marcada a fuego en la tabla. De noche las cifras quedan al rojo vivo, y si llueve o nieva las gotas chisporrotean.",
+  "estilo": "Animada",
+  "acento": "#FF7A1C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

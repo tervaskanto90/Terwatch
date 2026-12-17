@@ -1,0 +1,11 @@
+{
+  "id": "ventana",
+  "nombre": "Ventana",
+  "descripcion": "Una ventana de madera con un gato en el alféizar que mueve la cola. Afuera el cielo cambia con la hora (el sol y la luna cruzan de lado a lado) y con el clima de tu zona: nubes, lluvia en el vidrio, nieve, niebla y relámpagos.",
+  "estilo": "Animada",
+  "acento": "#F5C76B",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

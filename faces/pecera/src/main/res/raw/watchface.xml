@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pecera (WFF 4). Pecera: peces y burbujas con [SECOND_MILLISECOND], nivel del agua con [BATTERY_PERCENT], cofre con [STEP_PERCENT], noche con T.luz.
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="fondo" x="0" y="0" width="450" height="450"><Image resource="fondo"/></PartImage>
+        <PartImage name="rayos_a" x="0" y="0" width="450" height="450"><Image resource="rayos_a"/><Transform target="alpha" value="(clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1)) * (150 + sin(([SECOND_MILLISECOND] / 10 + 0) * 6.283185) * 90)"/><Transform target="x" value="sin(([SECOND_MILLISECOND] / 20 + 0) * 6.283185) * 12"/></PartImage>
+        <PartImage name="rayos_b" x="0" y="0" width="450" height="450"><Image resource="rayos_b"/><Transform target="alpha" value="(clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1)) * (150 - sin(([SECOND_MILLISECOND] / 10 + 0) * 6.283185) * 90)"/><Transform target="x" value="0 - sin(([SECOND_MILLISECOND] / 20 + 0.25) * 6.283185) * 12"/></PartImage>
+        <Group name="lejanos_g" x="460" y="0" width="220" height="90">
+        <PartImage name="lejanos" x="0" y="0" width="220" height="90"><Image resource="lejanos"/></PartImage><Transform target="x" value="460 + (fract([SECOND_MILLISECOND] / 60 + 0.4)) * -690"/><Transform target="y" value="(58 + (100 - [BATTERY_PERCENT]) * 1.2) + 70 + sin(([SECOND_MILLISECOND] / 12 + 0.4) * 6.283185) * 6"/>
+        </Group>
+        <PartImage name="planta_b" x="318" y="176" width="90" height="220" pivotX="0.5" pivotY="1"><Image resource="planta_b"/><Transform target="angle" value="sin(([SECOND_MILLISECOND] / 6 + 0.2) * 6.283185) * 3.2"/></PartImage>
+        <PartImage name="planta_a" x="36" y="180" width="90" height="220" pivotX="0.5" pivotY="1"><Image resource="planta_a"/><Transform target="angle" value="sin(([SECOND_MILLISECOND] / 5 + 0) * 6.283185) * 2.6"/></PartImage>
+        <PartImage name="arena" x="0" y="0" width="450" height="450"><Image resource="arena"/></PartImage>
+        <PartImage name="tesoro" x="242" y="286" width="120" height="90" alpha="0"><Image resource="tesoro"/><Transform target="alpha" value="clamp([STEP_PERCENT], 0, 100) * (2 + sin(([SECOND_MILLISECOND] / 3 + 0) * 6.283185) * 0.4)"/></PartImage>
+        <PartImage name="tapa" x="198" y="280" width="140" height="140"><Image resource="tapa"/><Transform target="angle" value="0 - clamp([STEP_PERCENT], 0, 100) * 0.62"/></PartImage>
+        <PartImage name="planta_c" x="132" y="196" width="90" height="220" pivotX="0.5" pivotY="1"><Image resource="planta_c"/><Transform target="angle" value="sin(([SECOND_MILLISECOND] / 4 + 0.5) * 6.283185) * 3.6"/></PartImage>
+        <PartImage name="noche" x="0" y="0" width="450" height="450" alpha="0"><Image resource="noche"/><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/></PartImage>
+        <PartImage name="burbujas_a" x="292" y="0" width="80" height="900"><Image resource="burbujas_a"/><Transform target="y" value="0 - (fract([SECOND_MILLISECOND] / 10 + 0)) * 450"/><Transform target="x" value="292 + sin(([SECOND_MILLISECOND] / 3 + 0) * 6.283185) * 4"/></PartImage>
+        <PartImage name="burbujas_b" x="76" y="0" width="80" height="900"><Image resource="burbujas_b"/><Transform target="y" value="0 - (fract([SECOND_MILLISECOND] / 15 + 0.3)) * 450"/><Transform target="x" value="76 + sin(([SECOND_MILLISECOND] / 3 + 0.3) * 6.283185) * 5"/></PartImage>
+        <Group name="cardumen_g" x="-170" y="0" width="150" height="70">
+        <PartImage name="cardumen_brillo" x="0" y="0" width="150" height="70" alpha="0"><Image resource="cardumen_brillo"/><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/></PartImage>
+        <PartImage name="cardumen" x="0" y="0" width="150" height="70"><Image resource="cardumen"/></PartImage><Transform target="x" value="-170 + (fract([SECOND_MILLISECOND] / 12 + 0.5)) * 640"/><Transform target="y" value="(58 + (100 - [BATTERY_PERCENT]) * 1.2) + 26 + sin(([SECOND_MILLISECOND] / 4 + 0.5) * 6.283185) * 8"/>
+        </Group>
+        <Group name="angel_g" x="470" y="0" width="96" height="110">
+        <PartImage name="angel" x="0" y="0" width="96" height="110"><Image resource="angel"/></PartImage><Transform target="x" value="470 + (fract([SECOND_MILLISECOND] / 30 + 0.1)) * -590"/><Transform target="y" value="238 + sin(([SECOND_MILLISECOND] / 10 + 0.1) * 6.283185) * 12"/>
+        </Group>
+        <Group name="dorado_g" x="-180" y="0" width="170" height="110">
+        <PartImage name="dorado_brillo" x="0" y="0" width="170" height="110" alpha="0"><Image resource="dorado_brillo"/><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/></PartImage>
+        <PartImage name="dorado_0" x="27" y="23" width="116" height="64" alpha="255"><Image resource="dorado0"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 4) % 4) == 0 ? 255 : 0"/></PartImage>
+        <PartImage name="dorado_1" x="27" y="23" width="116" height="64" alpha="0"><Image resource="dorado1"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 4) % 4) == 1 ? 255 : 0"/></PartImage>
+        <PartImage name="dorado_2" x="27" y="23" width="116" height="64" alpha="0"><Image resource="dorado2"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 4) % 4) == 2 ? 255 : 0"/></PartImage>
+        <PartImage name="dorado_3" x="27" y="23" width="116" height="64" alpha="0"><Image resource="dorado3"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 4) % 4) == 3 ? 255 : 0"/></PartImage><Transform target="x" value="-180 + (fract([SECOND_MILLISECOND] / 20 + 0.62)) * 640"/><Transform target="y" value="245 + sin(([SECOND_MILLISECOND] / 5 + 0.62) * 6.283185) * 10"/>
+        </Group>
+        <PartImage name="aire" x="-20" y="-214" width="490" height="280"><Image resource="aire"/><Transform target="y" value="(58 + (100 - [BATTERY_PERCENT]) * 1.2) - 272"/><Transform target="x" value="-20 + sin(([SECOND_MILLISECOND] / 4 + 0) * 6.283185) * 7"/></PartImage>
+        <PartImage name="pato" x="300" y="30" width="44" height="40" pivotX="0.5" pivotY="0.7"><Image resource="pato"/><Transform target="y" value="(58 + (100 - [BATTERY_PERCENT]) * 1.2) - 31 + sin(([SECOND_MILLISECOND] / 3 + 0) * 6.283185) * 2"/><Transform target="x" value="292 + sin(([SECOND_MILLISECOND] / 30 + 0) * 6.283185) * 44"/><Transform target="angle" value="sin(([SECOND_MILLISECOND] / 3 + 0.25) * 6.283185) * 5"/></PartImage>
+        <PartImage name="vidrio" x="0" y="0" width="450" height="450"><Image resource="vidrio"/><Gyro x="clamp([ACCELEROMETER_ANGLE_X], -40, 40) * 0.2" y="clamp([ACCELEROMETER_ANGLE_Y], -40, 40) * 0.2"/></PartImage>
+        <PartText name="hora_s" x="65" y="152" width="320" height="100" alpha="150"><Text align="CENTER"><Font family="letra" size="96" color="#052A5A"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText>
+        <PartText name="hora" x="65" y="148" width="320" height="100"><Text align="CENTER"><Font family="letra" size="96" color="#FFFFFF"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText>
+        <PartText name="pasos_s" x="232" y="393" width="140" height="20" alpha="170"><Text align="CENTER"><Font family="letra" size="14" color="#3A2408"><Template>PASOS %d%%<Parameter expression="[STEP_PERCENT]"/></Template></Font></Text></PartText>
+        <PartText name="pasos" x="232" y="392" width="140" height="20"><Text align="CENTER"><Font family="letra" size="14" color="#FFF3D0"><Template>PASOS %d%%<Parameter expression="[STEP_PERCENT]"/></Template></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="amb" x="0" y="0" width="450" height="450"><Image resource="amb"/></PartImage>
+        <PartText name="hora_amb" x="65" y="148" width="320" height="100"><Text align="CENTER"><Font family="letra" size="96" color="#A9DCEA"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+    </Scene>
+</WatchFace>

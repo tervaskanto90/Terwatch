@@ -1,0 +1,11 @@
+{
+  "id": "carpincho",
+  "nombre": "Carpincho",
+  "descripcion": "Un carpincho tomando mate a la orilla de la laguna: respira, parpadea y sale vapor del mate. Con sol se pone anteojos, si llueve abre el paraguas y con frío o nieve se abriga con gorro y bufanda. De noche duerme bajo la luna.",
+  "estilo": "Animada",
+  "acento": "#C98F56",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

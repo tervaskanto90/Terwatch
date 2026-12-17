@@ -1,0 +1,11 @@
+{
+  "id": "pecera",
+  "nombre": "Pecera",
+  "descripcion": "Una pecera redonda: los peces cruzan cada uno a su ritmo (uno a contramano), suben burbujas, se mecen las plantas y bajan rayos de luz. El agua baja con la batería (con su patito flotando), el cofre se abre con tus pasos y de noche queda la lámpara azul con los peces brillando.",
+  "estilo": "Animada",
+  "acento": "#35C8E0",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}
