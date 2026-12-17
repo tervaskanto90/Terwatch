@@ -34,7 +34,8 @@ async function dibujar(xmlTexto, fuentes, ambiente, fecha, imagenesB64) {
   const avisos = new Set();
   const meta = {};
   for (const m of raiz.querySelectorAll(":scope > Metadata")) meta[m.getAttribute("key")] = m.getAttribute("value");
-  const [hh, mm, ss] = (meta.PREVIEW_TIME || "10:08:32").split(":").map(Number);
+  const pr = fecha.prueba || {};
+  const [hh, mm, ss] = (pr.hora || meta.PREVIEW_TIME || "10:08:32").split(":").map(Number).concat([0, 0]).slice(0, 3);
   const diasS = ["dom.", "lun.", "mar.", "mié.", "jue.", "vie.", "sáb."];
   const diasF = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
   const mesesS = ["ene.", "feb.", "mar.", "abr.", "may.", "jun.", "jul.", "ago.", "sept.", "oct.", "nov.", "dic."];
@@ -48,8 +49,21 @@ async function dibujar(xmlTexto, fuentes, ambiente, fecha, imagenesB64) {
     DAY: fecha.dia, DAY_OF_WEEK: fecha.semana + 1, DAY_OF_WEEK_S: q(diasS[fecha.semana]), DAY_OF_WEEK_F: q(diasF[fecha.semana]),
     MONTH: fecha.mes, MONTH_S: q(mesesS[fecha.mes - 1]), MONTH_F: q(mesesF[fecha.mes - 1]), YEAR: fecha.anio,
     DAY_OF_YEAR: fecha.diaDelAnio, WEEK_IN_YEAR: 51, IS_AMBIENT: ambiente ? 1 : 0, IS_DAY: hh >= 7 && hh < 20 ? 1 : 0,
-    BATTERY_PERCENT: 72, BATTERY_CHARGING_STATUS: 0, STEP_COUNT: 6420, STEP_GOAL: 10000, STEP_PERCENT: 64,
-    MOON_PHASE_POSITION: 25, MOON_PHASE_TYPE: 4,
+    BATTERY_PERCENT: pr.bateria ?? 72, BATTERY_CHARGING_STATUS: 0, BATTERY_IS_LOW: (pr.bateria ?? 72) <= 15 ? 1 : 0,
+    STEP_COUNT: Math.round((pr.pasos ?? 64.2) * 100), STEP_GOAL: 10000, STEP_PERCENT: Math.min(100, Math.floor(pr.pasos ?? 64)),
+    MOON_PHASE_POSITION: pr.luna ?? 25, MOON_PHASE_TYPE: Math.floor(((pr.luna ?? 25) / 29.53) * 8 + 0.5) % 8,
+    MILLISECOND: 0, SECOND_TENS_DIGIT: Math.floor(ss / 10), SECOND_UNITS_DIGIT: ss % 10, MINUTE_TENS_DIGIT: Math.floor(mm / 10),
+    MINUTE_UNITS_DIGIT: mm % 10, HOUR_TENS_DIGIT: Math.floor(hh / 10), HOUR_UNITS_DIGIT: hh % 10, DAYS_IN_MONTH: 31, YEAR_S: fecha.anio % 100,
+    HEART_RATE: 72, UNREAD_NOTIFICATION_COUNT: 2, ACCELEROMETER_ANGLE_X: 0, ACCELEROMETER_ANGLE_Y: 0, ACCELEROMETER_ANGLE_Z: 0,
+    TIMEZONE_ABB: q("ART"), TIMEZONE_ID: q("America/Argentina/Buenos_Aires"), TIMEZONE_OFFSET: -3, TIMEZONE_OFFSET_DST: -3,
+    TIMEZONE_OFFSET_MINUTES: -180, IS_DAYLIGHT_SAVING_TIME: 0,
+    // Clima de prueba: código de [WEATHER.CONDITION] (1 despejado, 2 nublado, 3 niebla, 4 lluvia fuerte, 5 nevada fuerte,
+    // 6 lluvia, 7 nieve, 8 soleado, 9 tormenta, 10 aguanieve, 11 nieve leve, 12 llovizna, 13 neblina, 14 parcial, 15 viento).
+    "WEATHER.IS_AVAILABLE": 1, "WEATHER.IS_ERROR": 0, "WEATHER.CONDITION": pr.clima ?? 14,
+    "WEATHER.CONDITION_NAME": q(["", "Despejado", "Nublado", "Niebla", "Lluvia fuerte", "Nevada fuerte", "Lluvia", "Nieve", "Soleado", "Tormenta", "Aguanieve", "Nieve leve", "Llovizna", "Neblina", "Parcialmente nublado", "Ventoso"][pr.clima ?? 14] || ""),
+    "WEATHER.IS_DAY": hh >= 6 && hh < 20 ? 1 : 0, "WEATHER.TEMPERATURE": pr.temp ?? 24, "WEATHER.TEMPERATURE_UNIT": 1,
+    "WEATHER.DAY_TEMPERATURE_LOW": (pr.temp ?? 24) - 6, "WEATHER.DAY_TEMPERATURE_HIGH": (pr.temp ?? 24) + 4,
+    "WEATHER.CHANCE_OF_PRECIPITATION": [4, 6, 9, 10, 12].includes(pr.clima ?? 14) ? 80 : 10, "WEATHER.UV_INDEX": 6,
   };
   const funciones = {
     abs: Math.abs, acos: Math.acos, asin: Math.asin, atan: Math.atan, cbrt: Math.cbrt, ceil: Math.ceil, cos: Math.cos,
@@ -62,7 +76,7 @@ async function dibujar(xmlTexto, fuentes, ambiente, fecha, imagenesB64) {
   const valor = (expr) => {
     const js = String(expr).replace(/\[([A-Za-z0-9_.]+)\]/g, (_, n) => {
       if (!(n in fuentesDatos)) { avisos.add("fuente de datos " + n); return 0; }
-      return fuentesDatos[n];
+      return typeof fuentesDatos[n] === "number" ? "(" + fuentesDatos[n] + ")" : fuentesDatos[n];
     });
     try { return Function(...Object.keys(funciones), '"use strict"; return (' + js + ")")(...Object.values(funciones)); }
     catch (e) { avisos.add("expresión " + expr); return 0; }
@@ -322,6 +336,17 @@ async function main() {
     await pagina.evaluate((nombres) => { window.__familias = Object.fromEntries(nombres.map((n) => [n, 1])); }, Object.keys(fuentes));
     // miércoles 16 de diciembre de 2026 (sólo para el preview)
     const fecha = { dia: 16, semana: 3, mes: 12, anio: 2026, diaDelAnio: 350 };
+    // Variantes de prueba (no tocan los previews de la cara): TW_SALIDA=/ruta.png con TW_HORA=22:15:00, TW_CLIMA=6,
+    // TW_TEMP=8, TW_BATERIA=10, TW_PASOS=95 (porcentaje), TW_LUNA=14.
+    const e = process.env, num = (v) => (v === undefined || v === "" ? undefined : Number(v));
+    fecha.prueba = { hora: e.TW_HORA, clima: num(e.TW_CLIMA), temp: num(e.TW_TEMP), bateria: num(e.TW_BATERIA), pasos: num(e.TW_PASOS), luna: num(e.TW_LUNA) };
+    if (e.TW_SALIDA) {
+      const r = await pagina.evaluate(([x, f, a, d, im]) => dibujar(x, f, a, d, im), [xml, fuentes, e.TW_AMBIENTE === "1", fecha, imagenes]);
+      fs.writeFileSync(e.TW_SALIDA, Buffer.from(r.png.split(",")[1], "base64"));
+      if (r.avisos.length) console.log(`  OJO: el preview no sabe dibujar: ${r.avisos.join(", ")}.`);
+      await pagina.close(); continue;
+    }
+    fecha.prueba = {};
     for (const ambiente of [false, true]) {
       const r = await pagina.evaluate(([x, f, a, d, im]) => dibujar(x, f, a, d, im), [xml, fuentes, ambiente, fecha, imagenes]);
       const png = Buffer.from(r.png.split(",")[1], "base64");

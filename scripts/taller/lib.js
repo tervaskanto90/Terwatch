@@ -233,6 +233,15 @@ T.xml = {
   // Reflejo vivo: una imagen (el cristal) que se corre unos píxeles al inclinar la muñeca. Sólo en modo activo.
   reflejoVivo: (recurso = "cristal", fuerza = 0.25) =>
     T.xml.grupo("reflejo", [`<PartImage name="reflejo_img" x="0" y="0" width="450" height="450"><Image resource="${recurso}"/><Gyro x="clamp([ACCELEROMETER_ANGLE_X], -40, 40) * ${fuerza}" y="clamp([ACCELEROMETER_ANGLE_Y], -40, 40) * ${fuerza}"/></PartImage>`], { extra: T.xml.ambiente("alpha", 0) }),
+  // Animación por cuadros: n imágenes (prefijo0 … prefijo{n-1}) en el mismo lugar; se ve una por vez. Lista de partes.
+  cuadros: (nombre, prefijo, n, x, y, w, h, fps, { cuenta } = {}) => Array.from({ length: n }, (_, k) =>
+    T.xml.imagen(`${nombre}_${k}`, prefijo + k, { x, y, w, h, alpha: k ? 0 : 255, extra: T.xml.transform("alpha", `(${cuenta || T.anim.cuadro(n, fps)}) == ${k} ? 255 : 0`) })),
+  // Cinta: una imagen que se desplaza (dx, dy) píxeles por ciclo y vuelve a empezar (lluvia, nubes, código que cae).
+  // La imagen tiene que repetirse cada (dx, dy) para que no se note el salto. ciclo: cuenta de 0 a 1 (T.anim.ciclo).
+  cinta: (nombre, recurso, { x = 0, y = 0, w = 450, h = 450, dx = 0, dy = 0, ciclo, ...mas } = {}) =>
+    T.xml.imagen(nombre, recurso, { x, y, w, h, ...mas, extra: (dx ? T.xml.transform("x", `${x} + (${ciclo}) * ${dx}`) : "") + (dy ? T.xml.transform("y", `${y} + (${ciclo}) * ${dy}`) : "") }),
+  // Paralaje: la pieza se corre al inclinar la muñeca. Va como "extra" de una imagen o un grupo.
+  gyro: (fx = 0.2, fy = fx) => `<Gyro x="clamp([ACCELEROMETER_ANGLE_X], -40, 40) * ${fx}" y="clamp([ACCELEROMETER_ANGLE_Y], -40, 40) * ${fy}"/>`,
   // Agujas de imagen: cada una en su AnalogClock, para fijar el orden de las capas (sombra, aguja, sombra, aguja...).
   // manos: [{ tipo: "Hour"|"Minute"|"Second", recurso, a (lo que devuelve T.aguja), dx, dy, alpha, barrido }]
   agujas: (manos, extra = "") => manos.map((m, i) => {
@@ -241,6 +250,42 @@ T.xml = {
     return `<AnalogClock ${T.xml.attrs({ x: m.dx || 0, y: m.dy || 0, width: 450, height: 450, alpha: m.alpha })}>${mano}${m.extra || ""}${extra}</AnalogClock>`;
   }).join(""),
 };
+// --- animación, clima y día/noche ---------------------------------------------------------------------------------
+// Todo esto devuelve cuentas de WFF (texto) para usar en T.xml.transform(...). Las animaciones salen de
+// [SECOND_MILLISECOND], que vuelve a 0 cada minuto: usar periodos que dividan 60 (1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30).
+T.anim = {
+  // 0 → 1 que se repite cada "periodo" segundos.
+  ciclo: (periodo, fase = 0) => `fract([SECOND_MILLISECOND] / ${periodo} + ${fase})`,
+  // 0 → 1 lento, cada "minutos" (que dividan 60).
+  cicloLento: (minutos, fase = 0) => `fract(([MINUTE_SECOND] + [MILLISECOND] / 60000) / ${minutos} + ${fase})`,
+  // -1 … 1 que va y viene cada "periodo" segundos (sin recibe radianes).
+  onda: (periodo, fase = 0) => `sin(([SECOND_MILLISECOND] / ${periodo} + ${fase}) * 6.283185)`,
+  // Cuadro actual (0 … n-1) a "fps" cuadros por segundo. n / fps tiene que dividir 60.
+  cuadro: (n, fps) => `floor([SECOND_MILLISECOND] * ${fps}) % ${n}`,
+};
+// Clima: códigos de [WEATHER.CONDITION]. Sin dato de clima vale 0 y no se prende ninguna capa: la cara base tiene
+// que ser la de cielo despejado.
+T.clima = {
+  DESPEJADO: [1, 8], NUBLADO: [2, 14, 15], NIEBLA: [3, 13], LLUVIA: [4, 6, 10, 12], NIEVE: [5, 7, 11], TORMENTA: [9], VIENTO: [15],
+  es: (...grupos) => "(" + grupos.flat(Infinity).map((c) => `[WEATHER.CONDITION] == ${c}`).join(" || ") + ")",
+  alfa: (grupos, a = 255) => `${T.clima.es(grupos)} ? ${a} : 0`,
+  // Grupo que sólo se ve con ese clima (va dentro de un grupo de modo activo).
+  capa: (nombre, grupos, hijos, a = 255) => T.xml.grupo(nombre, hijos, { alpha: 0, extra: T.xml.transform("alpha", T.clima.alfa(grupos, a)) }),
+};
+// Día y noche por la hora (no depende del clima): amanece de 6 a 7 y anochece de 19 a 20.
+T.luz = {
+  DIA: "(clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))",   // 1 de día, 0 de noche
+  CREPUSCULO: "(clamp(1 - abs([HOUR_0_23_MINUTE] - 6.5), 0, 1) + clamp(1 - abs([HOUR_0_23_MINUTE] - 19.5), 0, 1))", // 1 al amanecer y al atardecer
+  SOL: "clamp(([HOUR_0_23_MINUTE] - 6.5) / 13, 0, 1)",                                    // 0 al salir (6:30) … 1 al ponerse (19:30)
+  LUNA: "clamp(fract(([HOUR_0_23_MINUTE] + 4.5) / 24) * 2.1818, 0, 1)",                    // 0 a las 19:30 … 1 a las 6:30
+  dia: (a = 255) => `${T.luz.DIA} * ${a}`,
+  noche: (a = 255) => `(1 - ${T.luz.DIA}) * ${a}`,
+  crepusculo: (a = 255) => `${T.luz.CREPUSCULO} * ${a}`,
+  // Grupo que aparece de noche (o de día) fundiéndose en el amanecer y el atardecer.
+  capaNoche: (nombre, hijos, a = 255) => T.xml.grupo(nombre, hijos, { alpha: 0, extra: T.xml.transform("alpha", T.luz.noche(a)) }),
+  capaDia: (nombre, hijos, a = 255) => T.xml.grupo(nombre, hijos, { extra: T.xml.transform("alpha", T.luz.dia(a)) }),
+};
+
 // Juego completo de agujas con sus sombras. def: { hora, minuto, segundo } (cada uno de T.aguja).
 // La sombra se aleja más cuanto más alta está la aguja.
 T.juegoDeAgujas = (imagenes, def, { prefijo = "", sombras = true, extra = "" } = {}) => {
