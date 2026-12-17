@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Torbellino (WFF 4). Tourbillon: la jaula es un SecondHand con Sweep; el volante oscila con sin([SECOND_MILLISECOND]).
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="ANALOG"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="pozo_g" x="0" y="0" width="450" height="450">
+        <PartImage name="pozo" x="158" y="244" width="134" height="134"><Image resource="pozo"/></PartImage>
+        <PartImage name="volante_s" x="176" y="263" width="100" height="100"><Image resource="volante_s"/><Transform target="angle" value="sin([SECOND_MILLISECOND] * 18.85) * 110"/></PartImage>
+        <PartImage name="volante" x="175" y="261" width="100" height="100"><Image resource="volante"/><Transform target="angle" value="sin([SECOND_MILLISECOND] * 18.85) * 110"/></PartImage><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <AnalogClock x="160" y="248" width="132" height="132"><SecondHand resource="jaula_s" x="0" y="0" width="132" height="132" pivotX="0.5" pivotY="0.5"><Sweep frequency="15"/></SecondHand><Variant mode="AMBIENT" target="alpha" value="0"/></AnalogClock>
+        <AnalogClock x="159" y="245" width="132" height="132"><SecondHand resource="jaula" x="0" y="0" width="132" height="132" pivotX="0.5" pivotY="0.5"><Sweep frequency="15"/></SecondHand><Variant mode="AMBIENT" target="alpha" value="0"/></AnalogClock>
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="esfera" x="0" y="0" width="450" height="450"><Image resource="esfera"/></PartImage><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="esfera_amb" x="0" y="0" width="450" height="450"><Image resource="esfera_amb"/></PartImage><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+        <AnalogClock x="2" y="3" width="450" height="450"><HourHand resource="hora_s" x="206" y="0" width="38" height="450" pivotX="0.5" pivotY="0.5"></HourHand><Variant mode="AMBIENT" target="alpha" value="0"/></AnalogClock>
+        <AnalogClock x="0" y="0" width="450" height="450"><HourHand resource="hora" x="206" y="0" width="38" height="450" pivotX="0.5" pivotY="0.5"></HourHand></AnalogClock>
+        <AnalogClock x="3" y="5" width="450" height="450"><MinuteHand resource="minuto_s" x="208" y="0" width="34" height="450" pivotX="0.5" pivotY="0.5"></MinuteHand><Variant mode="AMBIENT" target="alpha" value="0"/></AnalogClock>
+        <AnalogClock x="0" y="0" width="450" height="450"><MinuteHand resource="minuto" x="208" y="0" width="34" height="450" pivotX="0.5" pivotY="0.5"></MinuteHand></AnalogClock>
+        <Group name="cristal_g" x="0" y="0" width="450" height="450">
+        <PartImage name="cristal" x="0" y="0" width="450" height="450"><Image resource="cristal"/></PartImage><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+    </Scene>
+</WatchFace>

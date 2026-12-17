@@ -1,0 +1,11 @@
+{
+  "id": "esqueleto",
+  "nombre": "Esqueleto",
+  "descripcion": "El movimiento a la vista: platina perlada, puentes anglados, rubíes y tornillos azulados. Los engranajes giran de verdad y el volante late.",
+  "estilo": "Analógica",
+  "acento": "#D9244A",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

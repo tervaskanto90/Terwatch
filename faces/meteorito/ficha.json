@@ -1,0 +1,11 @@
+{
+  "id": "meteorito",
+  "nombre": "Meteorito",
+  "descripcion": "Esfera cortada de un meteorito de hierro, con sus bandas cruzadas de 4.500 millones de años. Caja, índices y agujas de oro rosa, fecha a las 3.",
+  "estilo": "Analógica",
+  "acento": "#E2AB90",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

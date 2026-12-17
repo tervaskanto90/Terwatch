@@ -1,0 +1,11 @@
+{
+  "id": "malaquita",
+  "nombre": "Malaquita",
+  "descripcion": "Esfera de piedra verde pulida a espejo, con sus bandas concéntricas. Oro amarillo, cuatro puntos y dos agujas: nada más. El reflejo del cristal se mueve con la muñeca.",
+  "estilo": "Analógica",
+  "acento": "#1E986E",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

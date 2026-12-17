@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Esqueleto (WFF 4). Movimiento calado: cada rueda es una imagen que gira con su cuenta; la de segundos es un SecondHand con Sweep.
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="ANALOG"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="movimiento" x="0" y="0" width="450" height="450">
+        <PartImage name="fondo" x="0" y="0" width="450" height="450"><Image resource="fondo"/></PartImage>
+        <PartImage name="barrilete" x="101" y="93" width="124" height="124"><Image resource="barrilete"/><Transform target="angle" value="[HOUR_0_11_MINUTE] * 30"/></PartImage>
+        <PartImage name="tercera" x="255" y="129" width="96" height="96"><Image resource="tercera"/><Transform target="angle" value="[MINUTE_SECOND] * -48"/></PartImage>
+        <PartImage name="centro" x="175" y="175" width="100" height="100"><Image resource="centro"/><Transform target="angle" value="[MINUTE_SECOND] * 6"/></PartImage>
+        <PartImage name="escape" x="212" y="308" width="38" height="38"><Image resource="escape"/><Transform target="angle" value="[SECOND_MILLISECOND] * -36"/></PartImage>
+        <PartImage name="volante_s" x="104" y="256" width="100" height="100"><Image resource="volante_s"/><Transform target="angle" value="sin([SECOND_MILLISECOND] * 18.85) * 120"/></PartImage>
+        <PartImage name="volante" x="103" y="253" width="100" height="100"><Image resource="volante"/><Transform target="angle" value="sin([SECOND_MILLISECOND] * 18.85) * 120"/></PartImage><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <AnalogClock x="257" y="249" width="76" height="76"><SecondHand resource="cuarta" x="0" y="0" width="76" height="76" pivotX="0.5" pivotY="0.5"><Sweep frequency="15"/></SecondHand><Variant mode="AMBIENT" target="alpha" value="0"/></AnalogClock>
+        <Group name="puentes_g" x="0" y="0" width="450" height="450">
+        <PartImage name="puentes" x="0" y="0" width="450" height="450"><Image resource="puentes"/></PartImage><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="esfera_amb" x="0" y="0" width="450" height="450"><Image resource="esfera_amb"/></PartImage><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+        <AnalogClock x="2" y="3" width="450" height="450"><HourHand resource="hora_s" x="206" y="0" width="38" height="450" pivotX="0.5" pivotY="0.5"></HourHand><Variant mode="AMBIENT" target="alpha" value="0"/></AnalogClock>
+        <AnalogClock x="0" y="0" width="450" height="450"><HourHand resource="hora" x="206" y="0" width="38" height="450" pivotX="0.5" pivotY="0.5"></HourHand></AnalogClock>
+        <AnalogClock x="3" y="5" width="450" height="450"><MinuteHand resource="minuto_s" x="209" y="0" width="32" height="450" pivotX="0.5" pivotY="0.5"></MinuteHand><Variant mode="AMBIENT" target="alpha" value="0"/></AnalogClock>
+        <AnalogClock x="0" y="0" width="450" height="450"><MinuteHand resource="minuto" x="209" y="0" width="32" height="450" pivotX="0.5" pivotY="0.5"></MinuteHand></AnalogClock>
+        <Group name="cristal_g" x="0" y="0" width="450" height="450">
+        <PartImage name="cristal" x="0" y="0" width="450" height="450"><Image resource="cristal"/></PartImage><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+    </Scene>
+</WatchFace>

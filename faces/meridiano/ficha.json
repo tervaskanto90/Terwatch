@@ -1,0 +1,11 @@
+{
+  "id": "meridiano",
+  "nombre": "Meridiano",
+  "descripcion": "Hora mundial: 24 ciudades alrededor y un anillo de 24 horas que gira. La hora de cada ciudad se lee en el número que tiene al lado; Buenos Aires va arriba. Centro de esmalte azul.",
+  "estilo": "Analógica",
+  "acento": "#2C55B8",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}
