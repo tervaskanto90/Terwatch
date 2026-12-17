@@ -255,3 +255,30 @@
   - Texto vivo que tiene que calzar con algo dibujado: odómetro de Tablero, día en arco de Presidente, plaquitas de
     Solapas, ventanas de Ventanas.
   - `OutGlow` envolviendo un `Template` (Fósforo, Rubí, Vúmetro).
+
+## 2026-12-17 — 30 caras animadas
+- **Pedido:** otras 30, animadas, que reaccionen al clima, al día y la noche y a la ubicación, de memes, fantasía y
+  cultura pop: caras que se salgan de la norma.
+- **Lo que deja el formato:** clima sí (`[WEATHER.*]`, WFF 2 en adelante). Ubicación y salida del sol, no: no hay
+  ninguna fuente. Lo que sigue al lugar es el clima y el huso horario; el día y la noche se calculan con la hora.
+- **Hecho:** 30 caras con el taller, en cinco grupos:
+  - Fantasía: Anillo, Comarca, Ojo, Viaje, Puerta, Almenaras.
+  - Clima, cielo y bichos: Ventana, Horizonte, Carpincho, Bola de nieve, Pecera, Parrilla.
+  - Memes: Todo bien, Guau, Pasitos, Pantallazo, Cargando el finde, Michi.
+  - Cine y ciencia ficción: Código, Hiperespacio, Condensador, Centinela, Sables, Película.
+  - Retro, juegos y Argentina: Mascota, Aventura, VHS, Vinilo, Truco, Albiceleste.
+- Dibujos propios, sin marcas, logos ni nombres de películas o personajes.
+- El taller sumó `T.anim`, `T.clima`, `T.luz`, `T.xml.cuadros`, `T.xml.cinta` y `T.xml.gyro`; `previews.cjs` sabe de
+  clima y huso horario y saca variantes de prueba (hora, clima, batería, pasos, luna) con variables `TW_*`.
+- Ya son 80 caras.
+- **Sin probar en el reloj** (el preview muestra fotos fijas):
+  - Que todo lo que usa `[SECOND_MILLISECOND]` se mueva fluido, y cuánta batería gasta.
+  - Que el reloj entregue el clima (`[WEATHER.CONDITION]`, `[WEATHER.TEMPERATURE]`, `[WEATHER.CONDITION_NAME]`).
+  - `Transform` sobre `scaleX` / `scaleY`, sobre `x` / `y` de un grupo, sobre el ancho de un rectángulo, sobre el
+    `endAngle` de un arco y sobre el `alpha` de un grupo que envuelve un `AnalogClock`.
+  - `Gyro` dentro de un grupo, junto con un `Transform` de `x` en la misma parte, y con `angle` (Vinilo).
+  - `[DAYS_IN_MONTH]` (Condensador), `[TIMEZONE_ABB]` (Hiperespacio), `[MOON_PHASE_POSITION]` (Puerta, Michi, Sables).
+  - Imágenes guardadas a un tercio del tamaño y estiradas por el reloj (penumbras, brillos).
+  - Texto vivo que tiene que calzar con algo dibujado (pantalla de Mascota, carteles, placas).
+  - `Outline`, `Shadow` y `OutGlow` envolviendo un `Template`; `PartText` girado (Guau).
+  - Rendimiento de Almenaras (unas 75 cuentas por cuadro).

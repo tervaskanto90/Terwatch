@@ -73,11 +73,43 @@ marcas ni logos: cada una lleva su propio nombre en la esfera.
 | `ventanas` | Digital | Hora saltante: dos ventanas en un puente de alpaca, segundero chico y reserva de marcha. |
 | `vumetro` | Analógica | Dos vúmetros de alta fidelidad: una aguja para las horas y otra para los minutos. |
 | `astrolabio` | Analógica | Latón grabado: una regla marca el día del año y la red gira una vuelta por día. |
+| `anillo` | Animada | Anillo de oro con runas que laten como brasas; una ola de fuego le da la vuelta. |
+| `comarca` | Animada | Puerta redonda en la loma: humo, sol y luna que cruzan, farol de noche, lluvia y nieve. |
+| `ojo` | Animada | Ojo de fuego: llamas por cuadros y pupila que sigue la muñeca. |
+| `viaje` | Animada | Mapa a tinta: un banderín recorre el sendero a lo largo del día. |
+| `puerta` | Animada | Arco de plata en la roca que sólo brilla de noche, más con luna llena. |
+| `almenaras` | Animada | Doce hogueras en las cumbres: se enciende una por hora. |
+| `ventana` | Animada | Ventana con gato: afuera, la hora y el clima de verdad. |
+| `horizonte` | Animada | La pampa con molino que gira, ombú y cielo según la hora y el clima. |
+| `carpincho` | Animada | Carpincho con mate: anteojos con sol, paraguas con lluvia, bufanda con frío, duerme de noche. |
+| `bola` | Animada | Bola de nieve: los copos se corren al inclinar la muñeca. |
+| `pecera` | Animada | Peces, burbujas y plantas; el agua baja con la batería y el cofre se abre con los pasos. |
+| `parrilla` | Animada | Parrilla desde arriba con brasas que laten y humo; la hora marcada a fuego. |
+| `todobien` | Animada | Perro con café en un cuarto en llamas: el fuego crece cuando baja la batería. |
+| `guau` | Animada | Perro que mira de reojo entre frases hechas con los datos del día. |
+| `pasitos` | Animada | Pantalla de bolsa: los pasos cotizan en verde o en rojo, con cinta que corre. |
+| `pantallazo` | Animada | Pantalla azul de error con el avance del día y un código por día de la semana. |
+| `cargando` | Animada | Ventana de los 90 que instala el fin de semana con el avance real de la semana. |
+| `michi` | Animada | Reloj de pared con forma de gato: ojos que van y vienen y cola de péndulo. |
+| `codigo` | Animada | Lluvia de signos verdes en tres planos. |
+| `hiperespacio` | Animada | Estelas de estrellas desde la cabina; muestra el huso horario. |
+| `condensador` | Animada | Tablero de máquina del tiempo: tres renglones de LED con fechas calculadas. |
+| `centinela` | Animada | Lente con núcleo rojo que respira y avisa de la lluvia, los pasos y la batería. |
+| `sables` | Animada | Dos hojas de energía hacen de agujas, con resplandor que zumba. |
+| `pelicula` | Animada | Cuenta regresiva de rollo de cine: barrido, rayas, temblor y perforaciones. |
+| `mascota` | Animada | Mascota virtual de los 90: el bicho cambia de ánimo con los pasos, la batería y la hora. |
+| `aventura` | Animada | Juego de plataformas de píxeles con fondo que corre, cielo por hora y clima. |
+| `vhs` | Animada | Cinta en pausa en un televisor de tubo, con bandas de ruido. |
+| `vinilo` | Animada | Bandeja giradiscos: el disco gira y el brazo entra con los minutos. |
+| `truco` | Animada | Mesa de truco: la carta de la hora, fósforos por pasos y la servilleta que canta. |
+| `albiceleste` | Animada | Camiseta celeste y blanca con la hora de número y papelitos que caen. |
 
 Las letras de las caras son de Google Fonts, todas con licencia SIL Open Font License 1.1 (se pueden meter recortadas en
 una app): Cormorant Garamond, Barlow, Saira Condensed, IBM Plex Sans Condensed, Jost, Outfit, VT323, Share Tech Mono,
 Space Mono, JetBrains Mono, Michroma, Bebas Neue, Doto, Silkscreen, Unbounded, Inter, Cinzel, Playfair Display,
-EB Garamond, Oswald, Orbitron, Pinyon Script, Roboto Condensed y Saira Condensed. Los segmentos de `cuarzo` son
+EB Garamond, Oswald, Orbitron, Pinyon Script, Roboto Condensed, Saira Condensed, Comic Neue, Press Start 2P, Noto Sans Runic, Uncial Antiqua, Bangers, Anton,
+MedievalSharp, Permanent Marker (Apache 2.0), Caveat, Special Elite (Apache 2.0), Pixelify Sans, IM Fell English,
+Fredoka y Nunito. Los segmentos de `cuarzo` son
 DSEG (de keshikan), también con licencia SIL Open Font License 1.1.
 
 ## Sumar una cara
@@ -123,6 +155,30 @@ node scripts/taller/taller.cjs lunar      # dibuja una
   el XML y la esfera, con el hueco recortado, encima.
 - `T.xml.reflejoVivo`: el cristal se corre unos píxeles al inclinar la muñeca (`sector`, `malaquita`).
 - Los archivos que empiezan con `_` son piezas compartidas (`_buzo.js` arma el buzo que usan `submarino` y `bicolor`).
+
+### Caras animadas
+
+Las animadas son escenas, no relojes: se mueven solas y cambian con el clima, la hora, la luna, la batería, los pasos y
+la inclinación de la muñeca. Todo sale de cuentas del formato (no hay video ni código).
+
+- **Movimiento:** `T.anim.ciclo(periodo)` da un valor de 0 a 1 que se repite, `T.anim.onda(periodo)` va y viene entre
+  -1 y 1, y `T.anim.cuadro(n, fps)` da el número de cuadro. Salen de `[SECOND_MILLISECOND]`, que vuelve a cero cada
+  minuto: los periodos tienen que dividir 60 (1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30) o la animación pega un salto.
+- **Cuadro a cuadro:** `T.xml.cuadros` pone n imágenes chicas en el mismo lugar y prende una por vez (llamas, el bicho
+  de `mascota`, el hornero de `aventura`). Conviene recortar los cuadros a la zona que se mueve.
+- **Cosas que pasan:** `T.xml.cinta` corre una imagen que se repite (lluvia, nubes, humo, la cinta de `pasitos`). La
+  imagen se dibuja dos veces seguidas para que el empalme no se note.
+- **Clima:** `T.clima.capa(nombre, [T.clima.LLUVIA, T.clima.TORMENTA], hijos)` muestra un grupo sólo con ese clima.
+  Sin dato de clima no se prende ninguna capa, así que la cara base es siempre la de cielo despejado.
+- **Día y noche:** `T.luz.capaNoche` y `T.luz.capaDia` funden una capa al amanecer (6 a 7) y al atardecer (19 a 20);
+  `T.luz.SOL` y `T.luz.LUNA` valen de 0 a 1 para mover el sol y la luna por el cielo. Se calcula con la hora: el
+  formato no da ni la ubicación ni la salida del sol. Lo que sí sigue al lugar es el clima y el huso horario.
+- **Muñeca:** `T.xml.gyro()` corre una parte unos píxeles con la inclinación (pupilas, copos, reflejos).
+- **Ambiente:** nada que use segundos; una silueta en línea fina y la hora.
+- **Probar variantes sin tocar los previews:**
+  `TW_SALIDA=/tmp/x.png TW_HORA=22:15:10 TW_CLIMA=6 TW_BATERIA=10 node scripts/previews.cjs faces/ventana`
+  (también `TW_TEMP`, `TW_PASOS`, `TW_LUNA` y `TW_AMBIENTE=1`). Los códigos de clima están en `T.clima`.
+- Las animadas gastan más batería que una cara quieta mientras la pantalla está prendida.
 
 ## La ficha
 
