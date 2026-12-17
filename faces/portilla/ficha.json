@@ -1,0 +1,11 @@
+{
+  "id": "portilla",
+  "nombre": "Portilla",
+  "descripcion": "Deportivo de lujo de los 70 con forma de ojo de buey: bisel octogonal redondeado, orejas a los costados y esfera azul con estrías en relieve que se va a negro.",
+  "estilo": "Analógica",
+  "acento": "#3F77C2",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

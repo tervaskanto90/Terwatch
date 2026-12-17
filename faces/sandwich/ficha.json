@@ -1,0 +1,11 @@
+{
+  "id": "sandwich",
+  "nombre": "Sándwich",
+  "descripcion": "Buzo militar italiano: caja cojín pulida y esfera negra de dos capas, con los números calados y el material luminoso hundido debajo. Segundero chico a las 9.",
+  "estilo": "Analógica",
+  "acento": "#E0BC62",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

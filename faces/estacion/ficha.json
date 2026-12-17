@@ -1,0 +1,11 @@
+{
+  "id": "estacion",
+  "nombre": "Estación",
+  "descripcion": "El reloj de andén suizo: esfera blanca, bloques negros y el segundero rojo con disco, que da la vuelta en 58 segundos y medio y espera arriba al minuto siguiente.",
+  "estilo": "Analógica",
+  "acento": "#E2001A",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

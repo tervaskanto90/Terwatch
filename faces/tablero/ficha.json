@@ -1,0 +1,11 @@
+{
+  "id": "tablero",
+  "nombre": "Tablero",
+  "descripcion": "El tacómetro de un deportivo: fibra de carbono, aro cromado, zona roja y agujas naranjas encendidas. El odómetro cuenta los pasos y el medidor de combustible es la batería.",
+  "estilo": "Analógica",
+  "acento": "#FF5A1F",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

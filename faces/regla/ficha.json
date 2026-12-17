@@ -1,0 +1,11 @@
+{
+  "id": "regla",
+  "nombre": "Regla",
+  "descripcion": "Cronógrafo de aviador con regla de cálculo: dos escalas logarítmicas exactas, bisel de perlitas y subesferas blancas con pasos, batería y 24 horas.",
+  "estilo": "Analógica",
+  "acento": "#D2261F",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

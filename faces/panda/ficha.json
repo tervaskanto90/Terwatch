@@ -1,0 +1,11 @@
+{
+  "id": "panda",
+  "nombre": "Panda",
+  "descripcion": "Cronógrafo de carreras: esfera crema con tres subesferas negras, bisel de cerámica con taquímetro y detalles rojos. Marca pasos, batería y 24 horas.",
+  "estilo": "Analógica",
+  "acento": "#C8201C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}
