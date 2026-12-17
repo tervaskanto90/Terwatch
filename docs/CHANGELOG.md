@@ -19,3 +19,9 @@
 - Nueve caras nuevas con aspecto premium
 - Inspiradas en relojes famosos: buzo, cronógrafo, Bauhaus y más
 - Dos digitales nuevas: pantalla de cuarzo y válvulas Nixie
+
+## 1.3.0 (26121701) — 2026-12-17
+- 24 caras nuevas con aspecto premium: ya son 50
+- De vestir en oro y plata, piedras, fase de luna y hora mundial
+- Mecanismos a la vista con engranajes que giran
+- Digitales nuevas: solapas, pantalla fluorescente y LED rojo
