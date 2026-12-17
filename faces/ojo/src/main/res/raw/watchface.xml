@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ojo (WFF 4). Ojo de fuego: llamas en 8 cuadros a media resolución, pupila con Gyro, brasas en cinta que sube, arcos de batería y pasos. Letra: Cinzel (OFL).
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="cielo" x="0" y="0" width="450" height="450"><Image resource="cielo"/></PartImage>
+        <Group name="dia_g" x="0" y="0" width="450" height="450">
+        <PartImage name="dia" x="0" y="0" width="450" height="450"><Image resource="dia"/></PartImage><Transform target="alpha" value="(clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1)) * 255"/>
+        </Group>
+        <PartImage name="halo" x="25" y="-24" width="400" height="400"><Image resource="halo"/><Transform target="alpha" value="clamp(170 + 70 * sin(([SECOND_MILLISECOND] / 4 + 0) * 6.283185), 0, 255)"/></PartImage>
+        <PartImage name="brasas_lejos" x="-60" y="0" width="450" height="900" alpha="130"><Image resource="brasas"/><Transform target="y" value="0 + (fract([SECOND_MILLISECOND] / 20 + 0.3)) * -450"/></PartImage>
+        <PartImage name="torre" x="0" y="0" width="450" height="450"><Image resource="torre"/></PartImage>
+        <Group name="fuego" x="0" y="0" width="450" height="450">
+        <PartImage name="llama_0" x="45" y="46" width="360" height="260" alpha="255"><Image resource="llama0"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 8) % 8) == 0 ? 255 : 0"/></PartImage>
+        <PartImage name="llama_1" x="45" y="46" width="360" height="260" alpha="0"><Image resource="llama1"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 8) % 8) == 1 ? 255 : 0"/></PartImage>
+        <PartImage name="llama_2" x="45" y="46" width="360" height="260" alpha="0"><Image resource="llama2"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 8) % 8) == 2 ? 255 : 0"/></PartImage>
+        <PartImage name="llama_3" x="45" y="46" width="360" height="260" alpha="0"><Image resource="llama3"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 8) % 8) == 3 ? 255 : 0"/></PartImage>
+        <PartImage name="llama_4" x="45" y="46" width="360" height="260" alpha="0"><Image resource="llama4"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 8) % 8) == 4 ? 255 : 0"/></PartImage>
+        <PartImage name="llama_5" x="45" y="46" width="360" height="260" alpha="0"><Image resource="llama5"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 8) % 8) == 5 ? 255 : 0"/></PartImage>
+        <PartImage name="llama_6" x="45" y="46" width="360" height="260" alpha="0"><Image resource="llama6"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 8) % 8) == 6 ? 255 : 0"/></PartImage>
+        <PartImage name="llama_7" x="45" y="46" width="360" height="260" alpha="0"><Image resource="llama7"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 8) % 8) == 7 ? 255 : 0"/></PartImage><Transform target="alpha" value="clamp(120 + [BATTERY_PERCENT] * 3, 0, 255)"/>
+        </Group>
+        <PartImage name="ojo" x="80" y="84" width="290" height="184"><Image resource="ojo"/></PartImage>
+        <PartImage name="pupila" x="193" y="114" width="64" height="124"><Image resource="pupila"/><Gyro x="clamp([ACCELEROMETER_ANGLE_X], -40, 40) * 0.55" y="clamp([ACCELEROMETER_ANGLE_Y], -40, 40) * 0.15"/><Transform target="x" value="193 + 9 * sin(([SECOND_MILLISECOND] / 12 + 0) * 6.283185)"/><Transform target="scaleX" value="1 + 0.2 * sin(([SECOND_MILLISECOND] / 6 + 0.2) * 6.283185)"/></PartImage>
+        <PartImage name="brasas" x="0" y="0" width="450" height="900"><Image resource="brasas"/><Transform target="y" value="0 + (fract([SECOND_MILLISECOND] / 10 + 0)) * -450"/></PartImage>
+        <Group name="llueve" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="lluvia" x="0" y="-450" width="450" height="900"><Image resource="tm_lluvia"/><Transform target="y" value="-450 + (fract([SECOND_MILLISECOND] / 1 + 0)) * 450"/></PartImage><Transform target="alpha" value="([WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 9) ? 255 : 0"/>
+        </Group>
+        <Group name="nieva" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="nieve_a" x="0" y="-450" width="450" height="900"><Image resource="tm_nieve"/><Transform target="y" value="-450 + (fract([SECOND_MILLISECOND] / 6 + 0)) * 450"/></PartImage>
+        <PartImage name="nieve_b" x="-120" y="-450" width="450" height="900" alpha="170"><Image resource="tm_nieve"/><Transform target="y" value="-450 + (fract([SECOND_MILLISECOND] / 10 + 0.4)) * 450"/></PartImage><Transform target="alpha" value="([WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11) ? 255 : 0"/>
+        </Group>
+        <Group name="tormenta_g" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="relampago" x="0" y="0" width="450" height="450" alpha="0"><Image resource="dia"/><Transform target="alpha" value="clamp(1 - abs(fract([SECOND_MILLISECOND] / 10 + 0) - 0.40) * 70, 0, 1) * 255 + clamp(1 - abs(fract([SECOND_MILLISECOND] / 10 + 0) - 0.45) * 90, 0, 1) * 160"/></PartImage><Transform target="alpha" value="([WEATHER.CONDITION] == 9) ? 255 : 0"/>
+        </Group>
+        <PartImage name="rotulos" x="44" y="310" width="358" height="50"><Image resource="rotulos"/></PartImage>
+        <PartDraw name="bat_f" x="0" y="0" width="450" height="450"><Arc centerX="225" centerY="225" width="424" height="424" startAngle="205" endAngle="265"><Stroke color="#38FF5A00" thickness="4" cap="ROUND"/></Arc></PartDraw>
+        <PartDraw name="bat" x="0" y="0" width="450" height="450"><Arc centerX="225" centerY="225" width="424" height="424" startAngle="205" endAngle="205"><Stroke color="#FF8A28" thickness="4" cap="ROUND"/><Transform target="endAngle" value="205 + clamp([BATTERY_PERCENT], 1, 100) * 0.6"/></Arc></PartDraw>
+        <PartDraw name="pasos_f" x="0" y="0" width="450" height="450"><Arc centerX="225" centerY="225" width="424" height="424" startAngle="95" endAngle="155"><Stroke color="#38FF5A00" thickness="4" cap="ROUND"/></Arc></PartDraw>
+        <PartDraw name="pasos" x="0" y="0" width="450" height="450"><Arc centerX="225" centerY="225" width="424" height="424" startAngle="155" endAngle="155"><Stroke color="#FF8A28" thickness="4" cap="ROUND"/><Transform target="startAngle" value="155 - clamp([STEP_PERCENT], 1, 100) * 0.6"/></Arc></PartDraw>
+        <PartText name="hora" x="105" y="318" width="240" height="76"><Text align="CENTER"><Font family="letra" size="68" color="#FFC85A"><OutGlow color="#D0FF3A00" radius="9"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></OutGlow></Font></Text></PartText>
+        <PartText name="fecha" x="145" y="394" width="160" height="22"><Text align="CENTER"><Font family="letra" size="15" color="#D0682A" letterSpacing="0.1"><Upper><Template>%s %d<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template></Upper></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="amb" x="101" y="111" width="248" height="130"><Image resource="amb"/></PartImage>
+        <PartText name="hora_amb" x="105" y="318" width="240" height="76"><Text align="CENTER"><Font family="letra" size="68" color="#C0602A"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+    </Scene>
+</WatchFace>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Comarca (WFF 4). Paisaje ilustrado por capas: cielo de día/noche por la hora, sol y luna con recorrido, humo y luciérnagas por cuenta, y capas de clima (nublado, lluvia, nieve, niebla). Letra: MedievalSharp (OFL).
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="cielo" x="0" y="0" width="450" height="450"><Image resource="cielo"/></PartImage>
+        <Group name="noche_cielo" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="cielo_n" x="0" y="0" width="450" height="450"><Image resource="cielo_n"/></PartImage>
+        <PartImage name="titilan" x="0" y="0" width="450" height="450"><Image resource="titilan"/><Transform target="alpha" value="clamp(140 + 115 * sin(([SECOND_MILLISECOND] / 4 + 0) * 6.283185), 0, 255)"/></PartImage><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/>
+        </Group>
+        <PartImage name="crepusculo" x="0" y="0" width="450" height="450" alpha="0"><Image resource="crepusculo"/><Transform target="alpha" value="(clamp(1 - abs([HOUR_0_23_MINUTE] - 6.5), 0, 1) + clamp(1 - abs([HOUR_0_23_MINUTE] - 19.5), 0, 1)) * 230"/></PartImage>
+        <PartImage name="sol" x="0" y="0" width="110" height="110"><Image resource="sol"/><Transform target="x" value="-5 + clamp(([HOUR_0_23_MINUTE] - 6.5) / 13, 0, 1) * 350"/><Transform target="y" value="120 - 135 * sin(clamp(([HOUR_0_23_MINUTE] - 6.5) / 13, 0, 1) * 3.14159)"/><Transform target="alpha" value="(clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1)) * 255"/></PartImage>
+        <PartImage name="luna" x="0" y="0" width="90" height="90" alpha="0"><Image resource="luna"/><Transform target="x" value="5 + clamp(fract(([HOUR_0_23_MINUTE] + 4.5) / 24) * 2.1818, 0, 1) * 350"/><Transform target="y" value="125 - 125 * sin(clamp(fract(([HOUR_0_23_MINUTE] + 4.5) / 24) * 2.1818, 0, 1) * 3.14159)"/><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/></PartImage>
+        <Group name="nubes_g" x="0" y="0" width="450" height="450">
+        <PartImage name="nubes" x="-450" y="0" width="900" height="200"><Image resource="nubes"/><Transform target="x" value="-450 + (fract([SECOND_MILLISECOND] / 60 + 0)) * 450"/></PartImage><Transform target="alpha" value="(clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1)) * 255"/>
+        </Group>
+        <Group name="encapotado_g" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="encapotado" x="0" y="0" width="450" height="450"><Image resource="encapotado"/></PartImage>
+        <PartImage name="nubarrones" x="-450" y="0" width="900" height="200"><Image resource="nubarrones"/><Transform target="x" value="-450 + (fract([SECOND_MILLISECOND] / 30 + 0)) * 450"/></PartImage><Transform target="alpha" value="([WEATHER.CONDITION] == 2 || [WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 9 || [WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11 || [WEATHER.CONDITION] == 3 || [WEATHER.CONDITION] == 13) ? 235 : 0"/>
+        </Group>
+        <Group name="parcial_g" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="nubes_grises" x="-450" y="0" width="900" height="200"><Image resource="nubarrones"/><Transform target="x" value="-450 + (fract([SECOND_MILLISECOND] / 30 + 0)) * 450"/></PartImage><Transform target="alpha" value="([WEATHER.CONDITION] == 14 || [WEATHER.CONDITION] == 15) ? 150 : 0"/>
+        </Group>
+        <PartImage name="humo0" x="100" y="52" width="44" height="44" alpha="0"><Image resource="humo"/><Transform target="y" value="60 - (fract([SECOND_MILLISECOND] / 6 + 0)) * 74"/><Transform target="x" value="100 + (fract([SECOND_MILLISECOND] / 6 + 0)) * 26 + 5 * sin(([SECOND_MILLISECOND] / 3 + 0) * 6.283185)"/><Transform target="alpha" value="sin((fract([SECOND_MILLISECOND] / 6 + 0)) * 3.14159) * 215"/><Transform target="scaleX" value="0.45 + (fract([SECOND_MILLISECOND] / 6 + 0)) * 0.95"/><Transform target="scaleY" value="0.45 + (fract([SECOND_MILLISECOND] / 6 + 0)) * 0.95"/></PartImage>
+        <PartImage name="humo1" x="100" y="52" width="44" height="44" alpha="0"><Image resource="humo"/><Transform target="y" value="60 - (fract([SECOND_MILLISECOND] / 6 + 0.3333333333333333)) * 74"/><Transform target="x" value="100 + (fract([SECOND_MILLISECOND] / 6 + 0.3333333333333333)) * 26 + 5 * sin(([SECOND_MILLISECOND] / 3 + 0.3333333333333333) * 6.283185)"/><Transform target="alpha" value="sin((fract([SECOND_MILLISECOND] / 6 + 0.3333333333333333)) * 3.14159) * 215"/><Transform target="scaleX" value="0.45 + (fract([SECOND_MILLISECOND] / 6 + 0.3333333333333333)) * 0.95"/><Transform target="scaleY" value="0.45 + (fract([SECOND_MILLISECOND] / 6 + 0.3333333333333333)) * 0.95"/></PartImage>
+        <PartImage name="humo2" x="100" y="52" width="44" height="44" alpha="0"><Image resource="humo"/><Transform target="y" value="60 - (fract([SECOND_MILLISECOND] / 6 + 0.6666666666666666)) * 74"/><Transform target="x" value="100 + (fract([SECOND_MILLISECOND] / 6 + 0.6666666666666666)) * 26 + 5 * sin(([SECOND_MILLISECOND] / 3 + 0.6666666666666666) * 6.283185)"/><Transform target="alpha" value="sin((fract([SECOND_MILLISECOND] / 6 + 0.6666666666666666)) * 3.14159) * 215"/><Transform target="scaleX" value="0.45 + (fract([SECOND_MILLISECOND] / 6 + 0.6666666666666666)) * 0.95"/><Transform target="scaleY" value="0.45 + (fract([SECOND_MILLISECOND] / 6 + 0.6666666666666666)) * 0.95"/></PartImage>
+        <PartImage name="loma" x="0" y="0" width="450" height="450"><Image resource="loma"/></PartImage>
+        <Group name="noche_loma" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="loma_n" x="0" y="0" width="450" height="450"><Image resource="loma_n"/></PartImage>
+        <PartImage name="halo" x="58" y="174" width="120" height="120"><Image resource="halo"/><Transform target="alpha" value="clamp(205 + 30 * sin(([SECOND_MILLISECOND] / 1 + 0) * 6.283185) + 20 * sin(([SECOND_MILLISECOND] / 3 + 0.2) * 6.283185), 0, 255)"/></PartImage>
+        <PartImage name="bicho0" x="60" y="250" width="16" height="16"><Image resource="bicho"/><Transform target="x" value="60 + 16 * sin(([SECOND_MILLISECOND] / 10 + 0) * 6.283185)"/><Transform target="y" value="250 + 9 * sin(([SECOND_MILLISECOND] / 6 + 0) * 6.283185)"/><Transform target="alpha" value="clamp(110 + 150 * sin(([SECOND_MILLISECOND] / 3 + 0) * 6.283185), 0, 255)"/></PartImage>
+        <PartImage name="bicho1" x="300" y="310" width="16" height="16"><Image resource="bicho"/><Transform target="x" value="300 + 16 * sin(([SECOND_MILLISECOND] / 10 + 0.23) * 6.283185)"/><Transform target="y" value="310 + 9 * sin(([SECOND_MILLISECOND] / 6 + 0.37) * 6.283185)"/><Transform target="alpha" value="clamp(110 + 150 * sin(([SECOND_MILLISECOND] / 3 + 0.31) * 6.283185), 0, 255)"/></PartImage>
+        <PartImage name="bicho2" x="384" y="200" width="16" height="16"><Image resource="bicho"/><Transform target="x" value="384 + 16 * sin(([SECOND_MILLISECOND] / 10 + 0.46) * 6.283185)"/><Transform target="y" value="200 + 9 * sin(([SECOND_MILLISECOND] / 6 + 0.74) * 6.283185)"/><Transform target="alpha" value="clamp(110 + 150 * sin(([SECOND_MILLISECOND] / 3 + 0.62) * 6.283185), 0, 255)"/></PartImage>
+        <PartImage name="bicho3" x="170" y="150" width="16" height="16"><Image resource="bicho"/><Transform target="x" value="170 + 16 * sin(([SECOND_MILLISECOND] / 10 + 0.6900000000000001) * 6.283185)"/><Transform target="y" value="150 + 9 * sin(([SECOND_MILLISECOND] / 6 + 1.1099999999999999) * 6.283185)"/><Transform target="alpha" value="clamp(110 + 150 * sin(([SECOND_MILLISECOND] / 3 + 0.9299999999999999) * 6.283185), 0, 255)"/></PartImage>
+        <PartImage name="bicho4" x="40" y="330" width="16" height="16"><Image resource="bicho"/><Transform target="x" value="40 + 16 * sin(([SECOND_MILLISECOND] / 10 + 0.92) * 6.283185)"/><Transform target="y" value="330 + 9 * sin(([SECOND_MILLISECOND] / 6 + 1.48) * 6.283185)"/><Transform target="alpha" value="clamp(110 + 150 * sin(([SECOND_MILLISECOND] / 3 + 1.24) * 6.283185), 0, 255)"/></PartImage><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/>
+        </Group>
+        <Group name="nevado_g" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="nevado" x="0" y="0" width="450" height="450"><Image resource="nevado"/></PartImage><Transform target="alpha" value="([WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11) ? 255 : 0"/>
+        </Group>
+        <Group name="gris_g" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="gris" x="0" y="0" width="450" height="450"><Image resource="gris"/></PartImage><Transform target="alpha" value="([WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 9 || [WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11) ? 255 : 0"/>
+        </Group>
+        <Group name="niebla_g" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="niebla" x="0" y="0" width="450" height="450"><Image resource="niebla"/></PartImage><Transform target="alpha" value="([WEATHER.CONDITION] == 3 || [WEATHER.CONDITION] == 13) ? 255 : 0"/>
+        </Group>
+        <Group name="llueve" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="lluvia" x="0" y="-450" width="450" height="900"><Image resource="tm_lluvia"/><Transform target="y" value="-450 + (fract([SECOND_MILLISECOND] / 1 + 0)) * 450"/></PartImage><Transform target="alpha" value="([WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 9) ? 255 : 0"/>
+        </Group>
+        <Group name="nieva" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="nieve_a" x="0" y="-450" width="450" height="900"><Image resource="tm_nieve"/><Transform target="y" value="-450 + (fract([SECOND_MILLISECOND] / 6 + 0)) * 450"/></PartImage>
+        <PartImage name="nieve_b" x="-120" y="-450" width="450" height="900" alpha="170"><Image resource="tm_nieve"/><Transform target="y" value="-450 + (fract([SECOND_MILLISECOND] / 10 + 0.4)) * 450"/></PartImage><Transform target="alpha" value="([WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11) ? 255 : 0"/>
+        </Group>
+        <Group name="tormenta_g" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="rayo" x="0" y="0" width="450" height="450" alpha="0"><Image resource="rayo"/><Transform target="alpha" value="clamp(1 - abs(fract([SECOND_MILLISECOND] / 10 + 0) - 0.40) * 70, 0, 1) * 190 + clamp(1 - abs(fract([SECOND_MILLISECOND] / 10 + 0) - 0.44) * 90, 0, 1) * 120"/></PartImage><Transform target="alpha" value="([WEATHER.CONDITION] == 9) ? 255 : 0"/>
+        </Group>
+        <PartText name="hora" x="110" y="331" width="230" height="54"><Text align="CENTER"><Font family="letra" size="48" color="#FFF1C8"><Shadow color="#B0000000" offsetX="2" offsetY="2" radius="3"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Shadow></Font></Text></PartText>
+        <PartText name="fecha" x="124" y="385" width="110" height="20"><Text align="START"><Font family="letra" size="14" color="#E8C98A"><Upper><Template>%s %d<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template></Upper></Font></Text></PartText>
+        <PartText name="temp" x="216" y="385" width="110" height="20"><Text align="END"><Font family="letra" size="14" color="#E8C98A"><Template>%d°<Parameter expression="[WEATHER.TEMPERATURE]"/></Template></Font></Text><Transform target="alpha" value="[WEATHER.IS_AVAILABLE] ? 255 : 0"/></PartText><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="amb" x="0" y="0" width="450" height="450"><Image resource="amb"/></PartImage>
+        <PartText name="hora_amb" x="110" y="331" width="230" height="54"><Text align="CENTER"><Font family="letra" size="48" color="#C9B88A"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+    </Scene>
+</WatchFace>

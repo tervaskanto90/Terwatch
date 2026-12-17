@@ -1,0 +1,11 @@
+{
+  "id": "ojo",
+  "nombre": "Ojo",
+  "descripcion": "Un gran ojo de fuego entre los cuernos de una torre oscura. Las llamas se mueven, suben brasas y la pupila sigue la inclinación de tu muñeca. De día el cielo es ceniza y de noche, negro y rojo; con la batería baja el fuego se achica. Batería y pasos en dos arcos de brasa.",
+  "estilo": "Animada",
+  "acento": "#FF5A00",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

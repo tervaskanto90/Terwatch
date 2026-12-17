@@ -1,0 +1,11 @@
+{
+  "id": "puerta",
+  "nombre": "Puerta",
+  "descripcion": "Una puerta de piedra con un arco, dos árboles y una estrella incrustados en plata. De día el dibujo apenas se adivina en la roca; de noche brilla en blanco azulado, y más cuanto más llena está la luna. Titila, destella y pasa niebla al pie. Abajo dice en qué fase está la luna.",
+  "estilo": "Animada",
+  "acento": "#8FC8FF",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

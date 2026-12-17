@@ -1,0 +1,11 @@
+{
+  "id": "viaje",
+  "nombre": "Viaje",
+  "descripcion": "Un mapa a tinta sobre pergamino. Un banderín rojo recorre el sendero a lo largo del día, la rosa de los vientos gira con tu muñeca y de noche el mapa se lee a la luz de una vela que tiembla. Con mal tiempo pasan nubes y llueve sobre el mapa; el clima queda anotado al pie.",
+  "estilo": "Animada",
+  "acento": "#C9654A",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

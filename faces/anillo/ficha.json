@@ -1,0 +1,11 @@
+{
+  "id": "anillo",
+  "nombre": "Anillo",
+  "descripcion": "Un anillo de oro sobre piedra caliente. Las runas grabadas brillan como brasas y una ola de fuego les da la vuelta; una chispa recorre el anillo cada minuto, el reflejo del oro se mueve al girar la muñeca y de noche las runas arden más.",
+  "estilo": "Animada",
+  "acento": "#FF8A1E",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

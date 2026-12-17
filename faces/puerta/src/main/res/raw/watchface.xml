@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Puerta (WFF 4). Dibujo de líneas en dos capas (grabado y encendido): la encendida depende de la hora y de [MOON_PHASE_POSITION]. Destellos y niebla por cuenta. Runas: frase propia (Noto Sans Runic, OFL). Letra: Jost (OFL).
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="roca" x="0" y="0" width="450" height="450"><Image resource="roca"/></PartImage>
+        <Group name="plata_g" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="banio" x="0" y="0" width="450" height="450"><Image resource="banio"/></PartImage>
+        <PartImage name="plata" x="0" y="0" width="450" height="450"><Image resource="plata"/></PartImage>
+        <PartImage name="destello0" x="210" y="100" width="30" height="30" alpha="0"><Image resource="destello"/><Transform target="alpha" value="clamp(sin(([SECOND_MILLISECOND] / 5 + 0) * 6.283185) * 900 - 640, 0, 255)"/></PartImage>
+        <PartImage name="destello1" x="271" y="137" width="30" height="30" alpha="0"><Image resource="destello"/><Transform target="alpha" value="clamp(sin(([SECOND_MILLISECOND] / 4 + 0.3) * 6.283185) * 900 - 640, 0, 255)"/></PartImage>
+        <PartImage name="destello2" x="149" y="137" width="30" height="30" alpha="0"><Image resource="destello"/><Transform target="alpha" value="clamp(sin(([SECOND_MILLISECOND] / 6 + 0.55) * 6.283185) * 900 - 640, 0, 255)"/></PartImage>
+        <PartImage name="destello3" x="285" y="103" width="30" height="30" alpha="0"><Image resource="destello"/><Transform target="alpha" value="clamp(sin(([SECOND_MILLISECOND] / 3 + 0.8) * 6.283185) * 900 - 640, 0, 255)"/></PartImage>
+        <PartImage name="destello4" x="135" y="103" width="30" height="30" alpha="0"><Image resource="destello"/><Transform target="alpha" value="clamp(sin(([SECOND_MILLISECOND] / 5 + 0.15) * 6.283185) * 900 - 640, 0, 255)"/></PartImage>
+        <PartImage name="destello5" x="210" y="38" width="30" height="30" alpha="0"><Image resource="destello"/><Transform target="alpha" value="clamp(sin(([SECOND_MILLISECOND] / 10 + 0.6) * 6.283185) * 900 - 640, 0, 255)"/></PartImage>
+        <PartImage name="destello6" x="335" y="318" width="30" height="30" alpha="0"><Image resource="destello"/><Transform target="alpha" value="clamp(sin(([SECOND_MILLISECOND] / 4 + 0.4) * 6.283185) * 900 - 640, 0, 255)"/></PartImage>
+        <PartImage name="destello7" x="85" y="163" width="30" height="30" alpha="0"><Image resource="destello"/><Transform target="alpha" value="clamp(sin(([SECOND_MILLISECOND] / 6 + 0.9) * 6.283185) * 900 - 640, 0, 255)"/></PartImage><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * (0.34 + 0.66 * clamp(1 - abs([MOON_PHASE_POSITION] - 14) / 14, 0, 1)) * (228 + 27 * sin(([SECOND_MILLISECOND] / 6 + 0) * 6.283185))"/>
+        </Group>
+        <PartImage name="niebla" x="-450" y="312" width="900" height="160"><Image resource="niebla"/><Transform target="x" value="-450 + (fract([SECOND_MILLISECOND] / 30 + 0)) * 450"/></PartImage>
+        <PartImage name="niebla2" x="-450" y="340" width="900" height="160" alpha="150"><Image resource="niebla"/><Transform target="x" value="-450 + (fract([SECOND_MILLISECOND] / 20 + 0.5)) * 450"/></PartImage>
+        <Group name="bruma_g" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="bruma" x="0" y="0" width="450" height="450"><Image resource="bruma"/></PartImage><Transform target="alpha" value="([WEATHER.CONDITION] == 3 || [WEATHER.CONDITION] == 13 || [WEATHER.CONDITION] == 2) ? 140 : 0"/>
+        </Group>
+        <Group name="llueve" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="lluvia" x="0" y="-450" width="450" height="900"><Image resource="tm_lluvia"/><Transform target="y" value="-450 + (fract([SECOND_MILLISECOND] / 1 + 0)) * 450"/></PartImage><Transform target="alpha" value="([WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 9) ? 255 : 0"/>
+        </Group>
+        <Group name="nieva" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="nieve_a" x="0" y="-450" width="450" height="900"><Image resource="tm_nieve"/><Transform target="y" value="-450 + (fract([SECOND_MILLISECOND] / 6 + 0)) * 450"/></PartImage>
+        <PartImage name="nieve_b" x="-120" y="-450" width="450" height="900" alpha="170"><Image resource="tm_nieve"/><Transform target="y" value="-450 + (fract([SECOND_MILLISECOND] / 10 + 0.4)) * 450"/></PartImage><Transform target="alpha" value="([WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11) ? 255 : 0"/>
+        </Group>
+        <PartText name="hora_d" x="135" y="226" width="180" height="64"><Text align="CENTER"><Font family="fina" size="60" color="#CBD6E2"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text><Transform target="alpha" value="(clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1)) * 255"/></PartText>
+        <PartText name="hora_n" x="135" y="226" width="180" height="64" alpha="0"><Text align="CENTER"><Font family="fina" size="60" color="#EAF6FF"><OutGlow color="#C03F9CFF" radius="8"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></OutGlow></Font></Text><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/></PartText>
+        <PartText name="fecha" x="145" y="294" width="160" height="20"><Text align="CENTER"><Font family="fina" size="15" color="#8FA2B6" letterSpacing="0.18"><Upper><Template>%s %d<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template></Upper></Font></Text></PartText>
+        <PartText name="fase0" x="115" y="382" width="220" height="16" alpha="0"><Text align="CENTER"><Font family="fina" size="12.5" color="#A9BDD2" letterSpacing="0.3">LUNA NUEVA</Font></Text><Transform target="alpha" value="[MOON_PHASE_TYPE] == 0 ? 255 : 0"/></PartText>
+        <PartText name="fase1" x="115" y="382" width="220" height="16" alpha="0"><Text align="CENTER"><Font family="fina" size="12.5" color="#A9BDD2" letterSpacing="0.3">LUNA CRECIENTE</Font></Text><Transform target="alpha" value="[MOON_PHASE_TYPE] == 1 ? 255 : 0"/></PartText>
+        <PartText name="fase2" x="115" y="382" width="220" height="16" alpha="0"><Text align="CENTER"><Font family="fina" size="12.5" color="#A9BDD2" letterSpacing="0.3">CUARTO CRECIENTE</Font></Text><Transform target="alpha" value="[MOON_PHASE_TYPE] == 2 ? 255 : 0"/></PartText>
+        <PartText name="fase3" x="115" y="382" width="220" height="16" alpha="0"><Text align="CENTER"><Font family="fina" size="12.5" color="#A9BDD2" letterSpacing="0.3">GIBOSA CRECIENTE</Font></Text><Transform target="alpha" value="[MOON_PHASE_TYPE] == 3 ? 255 : 0"/></PartText>
+        <PartText name="fase4" x="115" y="382" width="220" height="16" alpha="0"><Text align="CENTER"><Font family="fina" size="12.5" color="#A9BDD2" letterSpacing="0.3">LUNA LLENA</Font></Text><Transform target="alpha" value="[MOON_PHASE_TYPE] == 4 ? 255 : 0"/></PartText>
+        <PartText name="fase5" x="115" y="382" width="220" height="16" alpha="0"><Text align="CENTER"><Font family="fina" size="12.5" color="#A9BDD2" letterSpacing="0.3">GIBOSA MENGUANTE</Font></Text><Transform target="alpha" value="[MOON_PHASE_TYPE] == 5 ? 255 : 0"/></PartText>
+        <PartText name="fase6" x="115" y="382" width="220" height="16" alpha="0"><Text align="CENTER"><Font family="fina" size="12.5" color="#A9BDD2" letterSpacing="0.3">CUARTO MENGUANTE</Font></Text><Transform target="alpha" value="[MOON_PHASE_TYPE] == 6 ? 255 : 0"/></PartText>
+        <PartText name="fase7" x="115" y="382" width="220" height="16" alpha="0"><Text align="CENTER"><Font family="fina" size="12.5" color="#A9BDD2" letterSpacing="0.3">LUNA MENGUANTE</Font></Text><Transform target="alpha" value="[MOON_PHASE_TYPE] == 7 ? 255 : 0"/></PartText><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="amb" x="0" y="0" width="450" height="450"><Image resource="amb"/></PartImage>
+        <PartText name="hora_amb" x="135" y="226" width="180" height="64"><Text align="CENTER"><Font family="fina" size="60" color="#A9C2DA"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+    </Scene>
+</WatchFace>

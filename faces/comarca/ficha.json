@@ -1,0 +1,11 @@
+{
+  "id": "comarca",
+  "nombre": "Comarca",
+  "descripcion": "Una casita bajo la loma con su puerta redonda verde. El sol y la luna cruzan el cielo según la hora, sale humo de la chimenea y pasan nubes; de noche se prenden el farol y la ventana y vuelan luciérnagas. Si llueve, llueve; si nieva, la loma amanece blanca.",
+  "estilo": "Animada",
+  "acento": "#4FAE5C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

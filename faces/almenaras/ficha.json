@@ -1,0 +1,11 @@
+{
+  "id": "almenaras",
+  "nombre": "Almenaras",
+  "descripcion": "Doce picos nevados rodean la esfera, cada uno con su hoguera de aviso. Se enciende una por hora, la de la hora en curso arde más fuerte y una chispa mensajera recorre las cumbres cada minuto. El cielo pasa del día a la noche con estrellas que titilan; nieva y llueve con el clima.",
+  "estilo": "Animada",
+  "acento": "#FF9A3C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}
