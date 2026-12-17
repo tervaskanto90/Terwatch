@@ -1,0 +1,11 @@
+{
+  "id": "todobien",
+  "nombre": "Todo bien",
+  "descripcion": "Un cuarto en llamas y un perro de sombrero que toma su café como si nada. Las llamas bailan y crecen a medida que baja la batería, el humo corre por el techo, el café humea y por la ventana se ve si afuera es de día, de noche, llueve o nieva.",
+  "estilo": "Animada",
+  "acento": "#FF8A1A",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

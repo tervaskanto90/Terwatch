@@ -1,0 +1,11 @@
+{
+  "id": "guau",
+  "nombre": "Guau",
+  "descripcion": "Un perro de orejas en punta que mira de reojo, rodeado de frases de colores hechas con tus datos: mucho paso, muy batería, cuánto clima. Las frases aparecen, se van y flotan, los ojos siguen la muñeca, llueve o nieva si afuera también, y de noche se pone el gorro de dormir.",
+  "estilo": "Animada",
+  "acento": "#F0209A",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

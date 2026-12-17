@@ -1,0 +1,11 @@
+{
+  "id": "michi",
+  "nombre": "Michi",
+  "descripcion": "Un reloj de pared con forma de gato, de los de cocina de los años 50: los ojos van y vienen, la cola hace de péndulo y la hora se lee en la panza. De día entra el sol por la ventana; de noche entra la luna, más fuerte cuanto más llena, y los ojos brillan verdes. Con tormenta, relámpagos.",
+  "estilo": "Animada",
+  "acento": "#1F8E8C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

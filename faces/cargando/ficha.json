@@ -1,0 +1,11 @@
+{
+  "id": "cargando",
+  "nombre": "Cargando el finde",
+  "descripcion": "Un escritorio de computadora de los 90 con una ventana que instala el fin de semana: la barra avanza de verdad de lunes a viernes a las 18 y dice cuánto falta. Los papeles vuelan de la semana al finde, el puntero se mueve con la muñeca, la bandeja muestra el clima y de noche todo pasa a tema oscuro.",
+  "estilo": "Animada",
+  "acento": "#16A09C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Todo bien (WFF 4). Homenaje al formato de meme, con dibujo propio. Llamas cuadro a cuadro en tres alturas según [BATTERY_PERCENT]; humo en cinta; ventana con clima y día/noche.
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="cielo" x="322" y="148" width="80" height="84"><Image resource="cielo"/></PartImage>
+        <Group name="cielo_noche" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="cielo_n" x="322" y="148" width="80" height="84"><Image resource="cielo_n"/></PartImage><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/>
+        </Group>
+        <Group name="cielo_tapado" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="cielo_gris" x="322" y="148" width="80" height="84"><Image resource="cielo_gris"/></PartImage><Transform target="alpha" value="([WEATHER.CONDITION] == 2 || [WEATHER.CONDITION] == 14 || [WEATHER.CONDITION] == 15 || [WEATHER.CONDITION] == 3 || [WEATHER.CONDITION] == 13 || [WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11 || [WEATHER.CONDITION] == 9) ? 235 : 0"/>
+        </Group>
+        <Group name="llueve" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="lluvia" x="322" y="64" width="80" height="168"><Image resource="lluvia"/><Transform target="y" value="64 + (fract([SECOND_MILLISECOND] / 0.5 + 0)) * 84"/></PartImage><Transform target="alpha" value="([WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 9) ? 255 : 0"/>
+        </Group>
+        <Group name="nieva" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="nieve" x="322" y="64" width="80" height="168"><Image resource="nieve"/><Transform target="y" value="64 + (fract([SECOND_MILLISECOND] / 3 + 0)) * 84"/></PartImage><Transform target="alpha" value="([WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11) ? 255 : 0"/>
+        </Group>
+        <PartImage name="cuarto" x="0" y="0" width="450" height="450"><Image resource="cuarto"/></PartImage>
+        <Group name="noche" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="noche_img" x="0" y="0" width="450" height="450"><Image resource="noche"/></PartImage><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/>
+        </Group>
+        <Group name="fuego_bajo" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="fa_a_0" x="0" y="200" width="450" height="132" alpha="255"><Image resource="fa0"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 5) % 5) == 0 ? 255 : 0"/></PartImage>
+        <PartImage name="fa_a_1" x="0" y="200" width="450" height="132" alpha="0"><Image resource="fa1"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 5) % 5) == 1 ? 255 : 0"/></PartImage>
+        <PartImage name="fa_a_2" x="0" y="200" width="450" height="132" alpha="0"><Image resource="fa2"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 5) % 5) == 2 ? 255 : 0"/></PartImage>
+        <PartImage name="fa_a_3" x="0" y="200" width="450" height="132" alpha="0"><Image resource="fa3"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 5) % 5) == 3 ? 255 : 0"/></PartImage>
+        <PartImage name="fa_a_4" x="0" y="200" width="450" height="132" alpha="0"><Image resource="fa4"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 5) % 5) == 4 ? 255 : 0"/></PartImage><Transform target="alpha" value="[BATTERY_PERCENT] > 50 ? 255 : 0"/>
+        </Group>
+        <Group name="fuego_medio" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="fa_b_0" x="0" y="102" width="450" height="230" alpha="255"><Image resource="fa0"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 5) % 5) == 0 ? 255 : 0"/></PartImage>
+        <PartImage name="fa_b_1" x="0" y="102" width="450" height="230" alpha="0"><Image resource="fa1"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 5) % 5) == 1 ? 255 : 0"/></PartImage>
+        <PartImage name="fa_b_2" x="0" y="102" width="450" height="230" alpha="0"><Image resource="fa2"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 5) % 5) == 2 ? 255 : 0"/></PartImage>
+        <PartImage name="fa_b_3" x="0" y="102" width="450" height="230" alpha="0"><Image resource="fa3"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 5) % 5) == 3 ? 255 : 0"/></PartImage>
+        <PartImage name="fa_b_4" x="0" y="102" width="450" height="230" alpha="0"><Image resource="fa4"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 5) % 5) == 4 ? 255 : 0"/></PartImage><Transform target="alpha" value="([BATTERY_PERCENT] &lt;= 50 &amp;&amp; [BATTERY_PERCENT] > 20) ? 255 : 0"/>
+        </Group>
+        <Group name="fuego_alto" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="fa_c_0" x="0" y="22" width="450" height="310" alpha="255"><Image resource="fa0"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 5) % 5) == 0 ? 255 : 0"/></PartImage>
+        <PartImage name="fa_c_1" x="0" y="22" width="450" height="310" alpha="0"><Image resource="fa1"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 5) % 5) == 1 ? 255 : 0"/></PartImage>
+        <PartImage name="fa_c_2" x="0" y="22" width="450" height="310" alpha="0"><Image resource="fa2"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 5) % 5) == 2 ? 255 : 0"/></PartImage>
+        <PartImage name="fa_c_3" x="0" y="22" width="450" height="310" alpha="0"><Image resource="fa3"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 5) % 5) == 3 ? 255 : 0"/></PartImage>
+        <PartImage name="fa_c_4" x="0" y="22" width="450" height="310" alpha="0"><Image resource="fa4"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 5) % 5) == 4 ? 255 : 0"/></PartImage><Transform target="alpha" value="[BATTERY_PERCENT] &lt;= 20 ? 255 : 0"/>
+        </Group>
+        <PartImage name="perro" x="0" y="0" width="450" height="450"><Image resource="perro"/></PartImage>
+        <PartImage name="vapor0" x="319" y="244" width="30" height="44" alpha="0"><Image resource="vapor"/><Transform target="y" value="256 - fract([SECOND_MILLISECOND] / 3 + 0) * 22"/><Transform target="alpha" value="sin(fract([SECOND_MILLISECOND] / 3 + 0) * 3.14159) * 210"/></PartImage>
+        <PartImage name="vapor1" x="319" y="244" width="30" height="44" alpha="0"><Image resource="vapor"/><Transform target="y" value="256 - fract([SECOND_MILLISECOND] / 3 + 0.5) * 22"/><Transform target="alpha" value="sin(fract([SECOND_MILLISECOND] / 3 + 0.5) * 3.14159) * 210"/></PartImage>
+        <Group name="frente_bajo" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="ff_a_0" x="0" y="392" width="450" height="70" alpha="255"><Image resource="ff0"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 4) % 4) == 0 ? 255 : 0"/></PartImage>
+        <PartImage name="ff_a_1" x="0" y="392" width="450" height="70" alpha="0"><Image resource="ff1"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 4) % 4) == 1 ? 255 : 0"/></PartImage>
+        <PartImage name="ff_a_2" x="0" y="392" width="450" height="70" alpha="0"><Image resource="ff2"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 4) % 4) == 2 ? 255 : 0"/></PartImage>
+        <PartImage name="ff_a_3" x="0" y="392" width="450" height="70" alpha="0"><Image resource="ff3"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 4) % 4) == 3 ? 255 : 0"/></PartImage><Transform target="alpha" value="[BATTERY_PERCENT] > 50 ? 255 : 0"/>
+        </Group>
+        <Group name="frente_medio" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="ff_b_0" x="0" y="352" width="450" height="110" alpha="255"><Image resource="ff0"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 4) % 4) == 0 ? 255 : 0"/></PartImage>
+        <PartImage name="ff_b_1" x="0" y="352" width="450" height="110" alpha="0"><Image resource="ff1"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 4) % 4) == 1 ? 255 : 0"/></PartImage>
+        <PartImage name="ff_b_2" x="0" y="352" width="450" height="110" alpha="0"><Image resource="ff2"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 4) % 4) == 2 ? 255 : 0"/></PartImage>
+        <PartImage name="ff_b_3" x="0" y="352" width="450" height="110" alpha="0"><Image resource="ff3"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 4) % 4) == 3 ? 255 : 0"/></PartImage><Transform target="alpha" value="([BATTERY_PERCENT] &lt;= 50 &amp;&amp; [BATTERY_PERCENT] > 20) ? 255 : 0"/>
+        </Group>
+        <Group name="frente_alto" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="ff_c_0" x="0" y="300" width="450" height="160" alpha="255"><Image resource="ff0"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 4) % 4) == 0 ? 255 : 0"/></PartImage>
+        <PartImage name="ff_c_1" x="0" y="300" width="450" height="160" alpha="0"><Image resource="ff1"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 4) % 4) == 1 ? 255 : 0"/></PartImage>
+        <PartImage name="ff_c_2" x="0" y="300" width="450" height="160" alpha="0"><Image resource="ff2"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 4) % 4) == 2 ? 255 : 0"/></PartImage>
+        <PartImage name="ff_c_3" x="0" y="300" width="450" height="160" alpha="0"><Image resource="ff3"/><Transform target="alpha" value="(floor([SECOND_MILLISECOND] * 4) % 4) == 3 ? 255 : 0"/></PartImage><Transform target="alpha" value="[BATTERY_PERCENT] &lt;= 20 ? 255 : 0"/>
+        </Group>
+        <PartImage name="resplandor" x="0" y="0" width="450" height="450" alpha="90"><Image resource="resplandor"/><Transform target="alpha" value="95 + sin(([SECOND_MILLISECOND] / 2 + 0) * 6.283185) * 30 + sin(([SECOND_MILLISECOND] / 0.5 + 0) * 6.283185) * 12 + clamp(50 - [BATTERY_PERCENT], 0, 50) * 2"/></PartImage>
+        <PartImage name="humo" x="-450" y="-6" width="900" height="130" alpha="170"><Image resource="humo"/><Transform target="x" value="-450 + fract([SECOND_MILLISECOND] / 20 + 0) * 450"/><Transform target="alpha" value="150 + clamp(60 - [BATTERY_PERCENT], 0, 50) * 2.1"/></PartImage>
+        <PartImage name="globo" x="44" y="168" width="170" height="86"><Image resource="globo"/><Transform target="y" value="168 + sin(([SECOND_MILLISECOND] / 4 + 0) * 6.283185) * 2.5"/></PartImage>
+        <PartText name="hora" x="85" y="38" width="280" height="92"><Text align="CENTER"><Font family="comic" size="88" color="#FFE45C"><Outline color="#2a1408" width="3"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Outline></Font></Text></PartText>
+        <PartText name="fecha" x="125" y="124" width="200" height="26"><Text align="CENTER"><Font family="comic" size="21" color="#FFF3D0" letterSpacing="0.04"><Outline color="#2a1408" width="2"><Upper><Template>%s %d · %d %%<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/><Parameter expression="[BATTERY_PERCENT]"/></Template></Upper></Outline></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="perro_amb" x="110" y="214" width="260" height="190"><Image resource="perro_amb"/></PartImage>
+        <PartText name="hora_amb" x="85" y="84" width="280" height="84"><Text align="CENTER"><Font family="comic" size="78" color="#D9A63C"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText>
+        <PartText name="lema_amb" x="125" y="170" width="200" height="26"><Text align="CENTER"><Font family="comic" size="20" color="#8A6A2C" letterSpacing="0.06">TODO BIEN.</Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+    </Scene>
+</WatchFace>

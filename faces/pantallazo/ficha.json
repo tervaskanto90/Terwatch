@@ -1,0 +1,11 @@
+{
+  "id": "pantallazo",
+  "nombre": "Pantallazo",
+  "descripcion": "La pantalla azul de error, pero la que falló es tu jornada: carita triste, la hora bien grande, cuánto del día va completado y un código de detención distinto para cada día de la semana. El cursor parpadea, los puntitos giran, de noche baja el brillo y con la batería por morir se pone roja.",
+  "estilo": "Animada",
+  "acento": "#2A7AF0",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

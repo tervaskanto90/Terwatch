@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Guau (WFF 4). Homenaje al formato de meme, con dibujo propio. Frases vivas que se funden con el segundero fino; pupilas con Gyro; noche por la hora; lluvia y nieve por el clima.
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="fondo" x="0" y="0" width="450" height="450"><Image resource="fondo"/></PartImage>
+        <Group name="noche" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="fondo_n" x="0" y="0" width="450" height="450"><Image resource="fondo_n"/></PartImage><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/>
+        </Group>
+        <Group name="llueve" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="lluvia" x="0" y="-450" width="450" height="900"><Image resource="lluvia"/><Transform target="y" value="-450 + (fract([SECOND_MILLISECOND] / 1 + 0)) * 450"/></PartImage><Transform target="alpha" value="([WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 9) ? 255 : 0"/>
+        </Group>
+        <Group name="nieva" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="nieve" x="0" y="-450" width="450" height="900"><Image resource="nieve"/><Transform target="y" value="-450 + (fract([SECOND_MILLISECOND] / 6 + 0)) * 450"/></PartImage><Transform target="alpha" value="([WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11) ? 255 : 0"/>
+        </Group>
+        <PartText name="f_pasos" x="12" y="116" width="214" height="38" angle="-8"><Text align="CENTER"><Font family="comica" size="25" color="#12963A"><Outline color="#FFFFFF" width="2"><Template>mucho paso %d<Parameter expression="[STEP_COUNT]"/></Template></Outline></Font></Text><Transform target="alpha" value="clamp(170 + sin(([SECOND_MILLISECOND] / 12 + 0.58) * 6.283185) * 240, 0, 255)"/><Transform target="y" value="116 + sin(([SECOND_MILLISECOND] / 4 + 0.9859999999999999) * 6.283185) * 3"/></PartText>
+        <PartText name="f_bateria" x="224" y="120" width="204" height="36" angle="8"><Text align="CENTER"><Font family="comica" size="24" color="#1F62D8"><Outline color="#FFFFFF" width="2"><Template>muy batería %d %%<Parameter expression="[BATTERY_PERCENT]"/></Template></Outline></Font></Text><Transform target="alpha" value="clamp(170 + sin(([SECOND_MILLISECOND] / 15 + 0.2) * 6.283185) * 240, 0, 255)"/><Transform target="y" value="120 + sin(([SECOND_MILLISECOND] / 4 + 0.34) * 6.283185) * 3"/></PartText>
+        <PartText name="f_clima" x="6" y="166" width="192" height="33" angle="5"><Text align="CENTER"><Font family="comica" size="22" color="#E8480E"><Outline color="#FFFFFF" width="2"><Template>cuánto clima %d°<Parameter expression="[WEATHER.TEMPERATURE]"/></Template></Outline></Font></Text><Transform target="alpha" value="clamp(170 + sin(([SECOND_MILLISECOND] / 10 + 0.1) * 6.283185) * 240, 0, 255) * ([WEATHER.IS_AVAILABLE] ? 1 : 0)"/><Transform target="y" value="166 + sin(([SECOND_MILLISECOND] / 4 + 0.17) * 6.283185) * 3"/></PartText>
+        <PartText name="f_dia" x="258" y="168" width="182" height="33" angle="-7"><Text align="CENTER"><Font family="comica" size="22" color="#7A2FF0"><Outline color="#FFFFFF" width="2"><Template>tan %s<Parameter expression="[DAY_OF_WEEK_F]"/></Template></Outline></Font></Text><Transform target="alpha" value="clamp(170 + sin(([SECOND_MILLISECOND] / 12 + 0.6) * 6.283185) * 240, 0, 255)"/><Transform target="y" value="168 + sin(([SECOND_MILLISECOND] / 4 + 1.02) * 6.283185) * 3"/></PartText>
+        <PartText name="f_guau" x="336" y="232" width="104" height="45" angle="12"><Text align="CENTER"><Font family="comica" size="30" color="#E0007A"><Outline color="#FFFFFF" width="2">guau</Outline></Font></Text><Transform target="alpha" value="clamp(170 + sin(([SECOND_MILLISECOND] / 6 + 0) * 6.283185) * 240, 0, 255)"/><Transform target="y" value="232 + sin(([SECOND_MILLISECOND] / 4 + 0) * 6.283185) * 3"/></PartText>
+        <PartText name="f_hora" x="6" y="232" width="118" height="35" angle="-12"><Text align="CENTER"><Font family="comica" size="23" color="#C25E00"><Outline color="#FFFFFF" width="2">tan hora</Outline></Font></Text><Transform target="alpha" value="clamp(170 + sin(([SECOND_MILLISECOND] / 10 + 0.3) * 6.283185) * 240, 0, 255)"/><Transform target="y" value="232 + sin(([SECOND_MILLISECOND] / 4 + 0.51) * 6.283185) * 3"/></PartText>
+        <Group name="f_lluvia" x="0" y="0" width="450" height="450" alpha="0">
+        <PartText name="f_mojado" x="314" y="292" width="126" height="30" angle="9"><Text align="CENTER"><Font family="comica" size="20" color="#1F62D8"><Outline color="#FFFFFF" width="2">muy mojado</Outline></Font></Text><Transform target="alpha" value="clamp(170 + sin(([SECOND_MILLISECOND] / 6 + 0.5) * 6.283185) * 240, 0, 255)"/><Transform target="y" value="292 + sin(([SECOND_MILLISECOND] / 4 + 0.85) * 6.283185) * 3"/></PartText><Transform target="alpha" value="([WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 9) ? 255 : 0"/>
+        </Group>
+        <Group name="f_nieve" x="0" y="0" width="450" height="450" alpha="0">
+        <PartText name="f_frio" x="314" y="292" width="126" height="32" angle="9"><Text align="CENTER"><Font family="comica" size="21" color="#1A98B8"><Outline color="#FFFFFF" width="2">tan frío</Outline></Font></Text><Transform target="alpha" value="clamp(170 + sin(([SECOND_MILLISECOND] / 6 + 0.5) * 6.283185) * 240, 0, 255)"/><Transform target="y" value="292 + sin(([SECOND_MILLISECOND] / 4 + 0.85) * 6.283185) * 3"/></PartText><Transform target="alpha" value="([WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11) ? 255 : 0"/>
+        </Group>
+        <Group name="f_sol" x="0" y="0" width="450" height="450" alpha="0">
+        <PartText name="f_solcito" x="314" y="292" width="126" height="32" angle="9"><Text align="CENTER"><Font family="comica" size="21" color="#E8480E"><Outline color="#FFFFFF" width="2">mucho sol</Outline></Font></Text><Transform target="alpha" value="clamp(170 + sin(([SECOND_MILLISECOND] / 6 + 0.5) * 6.283185) * 240, 0, 255) * ((clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1)))"/><Transform target="y" value="292 + sin(([SECOND_MILLISECOND] / 4 + 0.85) * 6.283185) * 3"/></PartText><Transform target="alpha" value="([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8) ? 255 : 0"/>
+        </Group>
+        <PartImage name="cabeza" x="0" y="0" width="450" height="450"><Image resource="cabeza"/></PartImage>
+        <PartImage name="pupilas" x="150" y="300" width="152" height="58"><Image resource="pupilas"/><Gyro x="clamp([ACCELEROMETER_ANGLE_X], -40, 40) * 0.13" y="clamp([ACCELEROMETER_ANGLE_Y], -40, 40) * 0.07"/></PartImage>
+        <PartImage name="mascara" x="150" y="300" width="152" height="58"><Image resource="mascara"/></PartImage>
+        <Group name="dormido" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="sueno" x="150" y="300" width="152" height="58"><Image resource="sueno"/></PartImage>
+        <PartImage name="gorro" x="104" y="172" width="226" height="138"><Image resource="gorro"/></PartImage><Transform target="alpha" value="([HOUR_0_23] >= 21 || [HOUR_0_23] &lt; 7) ? 255 : 0"/>
+        </Group>
+        <PartText name="hora" x="75" y="28" width="300" height="84"><Text align="CENTER"><Font family="comica" size="74" color="#FFFFFF"><Outline color="#5B1F8A" width="3"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Outline></Font></Text><Transform target="y" value="28 + sin(([SECOND_MILLISECOND] / 6 + 0) * 6.283185) * 2"/></PartText><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="perro_amb" x="105" y="205" width="240" height="230"><Image resource="perro_amb"/></PartImage>
+        <PartText name="hora_amb" x="75" y="60" width="300" height="84"><Text align="CENTER"><Font family="comica" size="74" color="#C9A46A"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText>
+        <PartText name="guau_amb" x="150" y="142" width="150" height="28"><Text align="CENTER"><Font family="comica" size="20" color="#7A5A9A">guau</Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+    </Scene>
+</WatchFace>
