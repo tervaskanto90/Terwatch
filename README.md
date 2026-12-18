@@ -13,8 +13,9 @@ sin ADB y sin la app de Google. Se actualiza sola desde `https://terwatch.duckdn
 2. En el teléfono elegís una y tocás **Aplicar al reloj**. El teléfono le manda la cara al reloj por Bluetooth.
 3. La app del reloj la instala con Watch Face Push (la forma oficial de Wear OS 6 en adelante) y la pone.
    Hay un solo lugar: la cara nueva reemplaza a la anterior y queda puesta.
-4. Cuando publicás una versión, el teléfono se actualiza, le pasa al reloj su app nueva y vuelve a aplicar la cara
-   puesta si cambió.
+4. Cuando sale una versión, el teléfono se actualiza, le pasa al reloj su app nueva y vuelve a aplicar la cara
+   puesta si cambió. La PC las publica sola (`scripts/autopublicar.sh`): las notas de la próxima van en
+   `docs/NOVEDADES.txt`.
 
 ## Partes
 
@@ -46,6 +47,8 @@ el teléfono la vuelve a aplicar sola. Más detalles en [`faces/README.md`](face
 | `scripts/crear-firma.sh` | Crear las claves definitivas (una vez). |
 | `scripts/respaldar-firma.sh` | Respaldo cifrado de las claves. |
 | `scripts/publicar.sh <versión> "notas"` | Publicar una versión (`--ensayo` para probar sin publicar). |
+| `scripts/instalar-autopublicar.sh` | Que la PC publique sola cada vez que hay novedades (una vez). |
+| `scripts/autopublicar.sh --mirar` | Ver qué publicaría la PC ahora (`--ya` publica en el momento). |
 | `scripts/instalar-reloj.sh` | Primera instalación en el reloj por Wi-Fi. |
 
 Las claves de firma nunca entran al repo: viven en `~/.config/terwatch/firma/`. El gancho `hooks/pre-commit`

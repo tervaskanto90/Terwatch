@@ -64,9 +64,22 @@ memoria, porque la PC también es el servidor. No publiques mientras alguien jue
 
 ## 2. Cada versión nueva
 
-Lo mismo del paso 5 con un número más alto y notas de 3 a 6 líneas cortas, sin palabras técnicas. Los teléfonos la
-toman solos: al abrir la app, cada 6 horas con la app abierta y cada 15 minutos en segundo plano. El teléfono le pasa
-al reloj su app nueva y vuelve a aplicar la cara puesta si cambió.
+**Sola (recomendado).** Una vez:
+
+```bash
+scripts/instalar-autopublicar.sh
+```
+
+Desde ahí la PC se fija cada 20 minutos si hay algo nuevo en GitHub (lo de cada sesión con Claude), lo junta en `main`
+cuando lleva 45 minutos quieto y publica si hay notas escritas en `docs/NOVEDADES.txt`, 10 caras nuevas, cambios en la
+app o caras esperando hace 2 días. Lo que hace queda en `~/.local/state/terwatch/autopublicar.log`.
+`scripts/autopublicar.sh --mirar` dice qué haría; `--ya` publica en el momento. Para apagarlo:
+`scripts/instalar-autopublicar.sh --quitar`.
+
+**A mano.** Lo mismo del paso 5 con un número más alto y notas de 3 a 6 líneas cortas, sin palabras técnicas.
+
+Los teléfonos la toman solos: al abrir la app, cada 6 horas con la app abierta y cada 15 minutos en segundo plano. El
+teléfono le pasa al reloj su app nueva y vuelve a aplicar la cara puesta si cambió.
 
 ## 3. En el teléfono (S25 FE)
 

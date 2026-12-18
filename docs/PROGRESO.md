@@ -25,7 +25,7 @@
 - Archivo 400/600/700/800 estáticas, recortadas a latín (unos 31 KB cada una). Las genera `scripts/fuentes.sh` desde
   la variable de TerFlix. Licencia OFL en `marca/fuente/`.
 - Íconos: `scripts/iconos.sh` genera `Lucide.kt` desde lucide-static 1.93.0.
-- Ícono adaptativo (también monocromo): la T en el aro de 2 color borde.
+- Ícono adaptativo (también monocromo): la T en el aro de 2 color borde (reemplazado el 2026-12-18 por un reloj).
 - `hooks/pre-commit` frena claves y tokens (`git config core.hooksPath hooks`). Workflow de GitHub a mano, sin firmar.
 - **Descubierto:**
   - Maven Central devuelve 429 si se baja mucho en paralelo desde esta sesión; en la PC no pasa.
@@ -284,3 +284,27 @@
   - Texto vivo que tiene que calzar con algo dibujado (pantalla de Mascota, carteles, placas).
   - `Outline`, `Shadow` y `OutGlow` envolviendo un `Template`; `PartText` girado (Guau).
   - Rendimiento de Almenaras (unas 75 cuentas por cuadro).
+
+## 2026-12-18 — publicación automática, app más fluida y logo propio
+- **Pedido:** que se publique solo cuando hay caras nuevas (al menos cada 10), que la app del teléfono sea más
+  fluida y con mejores botones, y un logo propio (era el de TerFlix).
+- **Publicación automática** (`scripts/autopublicar.sh`, instalada con `scripts/instalar-autopublicar.sh` en cron cada
+  20 minutos). Tiene que correr en la PC: ahí están las claves de firma y la carpeta que sirve Caddy.
+  - Junta en `main` las ramas `claude/*` (cada sesión con Claude trabaja en una rama distinta) cuando llevan 45 minutos
+    sin cambios. Publica desde `main` y lo sube a GitHub, así las sesiones nuevas arrancan con todo.
+  - Publica si hay notas en `docs/NOVEDADES.txt`, 10 caras nuevas, cambios en la app, o caras esperando hace 2 días.
+    Sin notas, las arma con los nombres de las caras nuevas. `publicar.sh` vacía las notas al usarlas.
+  - Si falla, lo anota y no lo reintenta hasta que cambie algo. Si una rama choca con `main`, la deja para hacer a mano.
+  - Probado con una copia del repo y un `publicar.sh` de mentira: junta, espera, publica, vacía las notas, sube, y no
+    reintenta lo que falló. Falta la primera corrida de verdad en la PC.
+- **App del teléfono:**
+  - Los previews se leían en el momento de dibujar la lista (80 imágenes): ahora se leen aparte, de a tres, y quedan en
+    una caché del tamaño de un sexto de la memoria de la app; los primeros diez se leen al abrir.
+  - La lista guarda dónde estabas al volver de una cara (antes volvía arriba de todo).
+  - Transiciones entre pantallas, y el preview viaja de la lista a la ficha y a Aplicando.
+  - Botones y tarjetas se hunden al tocarlos aunque el toque sea muy corto (en una lista Android avisa del apretado
+    recién al soltar, así que el cambio de color de antes no llegaba a verse) y vibran apenas. Aplicar vibra con
+    confirmación, y al terminar vibra distinto si salió o si falló.
+  - Filtros por estilo arriba de Mis caras.
+  - Sin probar en el teléfono: acá no hay emulador que ande. Compila y arma el APK.
+- **Logo:** un reloj con malla ámbar, aro crema y agujas a las 10:10 (ícono normal, monocromo y `Simbolo()`).
