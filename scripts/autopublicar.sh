@@ -52,9 +52,19 @@ main() {
   if ! git fetch -q --prune --tags origin 2>"$ESTADO/git.err"; then
     avisar "No pude bajar de GitHub: $(tail -1 "$ESTADO/git.err")"; return 0
   fi
-  if [ "$(git branch --show-current)" != "$RAMA" ]; then
+  # Se publica desde main. Si la PC estaba en otra rama, esa rama pasa entera a main (es lo que la PC ya tenía, con
+  # este mismo script adentro).
+  local antes
+  antes=$(git branch --show-current)
+  if [ "$antes" != "$RAMA" ]; then
+    local previa
+    previa=$(git rev-parse HEAD)
     git switch -q "$RAMA" 2>/dev/null || git switch -q -c "$RAMA" --track "origin/$RAMA" || { avisar "No pude pasar a $RAMA."; return 0; }
-    anotar "Paso a la rama $RAMA (desde acá se publica)."
+    if ! git merge -q --no-edit -m "Junta $antes" "$previa" >/dev/null 2>&1; then
+      git merge --abort 2>/dev/null; git switch -q "$antes"
+      avisar "No pude pasar lo de $antes a $RAMA: hay que mirarlo a mano."; return 0
+    fi
+    anotar "Paso a la rama $RAMA (desde acá se publica) con todo lo de $antes."
   fi
   if ! git merge -q --no-edit "origin/$RAMA" >/dev/null 2>&1; then
     git merge --abort 2>/dev/null
