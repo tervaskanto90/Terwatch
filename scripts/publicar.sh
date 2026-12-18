@@ -119,6 +119,11 @@ echo "Publicado en $DESTINO: version.json, terwatch-telefono-$CODIGO.apk y terwa
 if [ -f docs/CHANGELOG.md ]; then cat docs/CHANGELOG.md.nuevo >> docs/CHANGELOG.md; rm docs/CHANGELOG.md.nuevo
 else mv docs/CHANGELOG.md.nuevo docs/CHANGELOG.md; fi
 git add docs/CHANGELOG.md
+# Las notas escritas en docs/NOVEDADES.txt ya se usaron: quedan sólo sus instrucciones (las líneas con #).
+if [ -f docs/NOVEDADES.txt ]; then
+  { grep '^#' docs/NOVEDADES.txt || true; } > docs/NOVEDADES.txt.tmp && mv docs/NOVEDADES.txt.tmp docs/NOVEDADES.txt
+  git add docs/NOVEDADES.txt
+fi
 git commit -q -m "Publicada Terwatch $NOMBRE ($CODIGO)"
 git tag -a -m "Terwatch $NOMBRE ($CODIGO)" "v$NOMBRE-$CODIGO"
 echo "Anotada en docs/CHANGELOG.md (commit y etiqueta v$NOMBRE-$CODIGO). Subilos con: git push --follow-tags"

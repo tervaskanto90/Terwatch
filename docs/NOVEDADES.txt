@@ -1,0 +1,8 @@
+# Notas de la próxima versión: de 3 a 6 líneas cortas para quien usa la app, sin palabras técnicas.
+# Con las notas escritas, la PC publica sola (scripts/autopublicar.sh) cuando lo último lleve 45 minutos quieto.
+# Al publicar pasan a docs/CHANGELOG.md y acá quedan sólo estas líneas con #.
+30 caras animadas: ya son 80
+Cambian con el clima de tu zona, el día y la noche
+Memes, fantasía, cine, juegos retro y Argentina
+App más fluida: los botones responden al toque y la lista no vuelve arriba
+Filtros por estilo en Mis caras y logo nuevo
