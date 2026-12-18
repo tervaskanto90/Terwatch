@@ -23,6 +23,7 @@ main() {
   set -uo pipefail
   cd "$(dirname "$0")/.." || exit 1
   local modo=sola
+  MODO=sola
   case "${1:-}" in
     "") ;;
     --mirar) modo=mirar ;;
@@ -30,6 +31,7 @@ main() {
     -h|--help) sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'; return 0 ;;
     *) echo "Opción desconocida: $1 (ver --help)"; return 1 ;;
   esac
+  MODO=$modo
 
   local RAMA=${TERWATCH_RAMA:-main} UMBRAL=${TERWATCH_UMBRAL:-10} QUIETA=${TERWATCH_QUIETA:-45} DIAS=${TERWATCH_DIAS:-2}
   local ESTADO=${XDG_STATE_HOME:-$HOME/.local/state}/terwatch
@@ -98,7 +100,7 @@ main() {
   base=$(git log -1 --format=%H --grep='^Publicada Terwatch' HEAD)
   [ -n "$base" ] || base=$(git rev-list --max-parents=0 HEAD | tail -1)
   nuevas=$(git diff --name-only --diff-filter=A "$base" HEAD -- 'faces/*/ficha.json' | cut -d/ -f2 | grep -v '^_' | sort -u)
-  retocadas=$(git diff --name-only --diff-filter=M "$base" HEAD -- faces | cut -d/ -f2 | grep -v '^_' | sort -u | grep -vxF -f <(printf '%s\n' "$nuevas") || true)
+  retocadas=$(git diff --name-only --diff-filter=M "$base" HEAD -- faces | grep -E '^faces/[^/]+/' | cut -d/ -f2 | grep -v '^_' | sort -u | grep -vxF -f <(printf '%s\n' "$nuevas") || true)
   git diff --quiet "$base" HEAD -- phone wear marca protocolo actualizador || app=1
   notas=$(leer_notas)
   total=$(ls -d faces/*/ficha.json 2>/dev/null | grep -vc '^faces/_')
@@ -171,14 +173,16 @@ main() {
   subir "$RAMA"
 }
 
-anotar() { local l; l="$(date '+%F %T') $*"; echo "$l" >> "$LOG"; [ -t 1 ] && echo "$*"; rm -f "$AVISO"; return 0; }
+# A mano (o con --mirar / --ya) se ve en pantalla; sola, sólo en el registro.
+en_pantalla() { [ -t 1 ] || [ "${MODO:-sola}" != sola ]; }
+anotar() { echo "$(date '+%F %T') $*" >> "$LOG"; if en_pantalla; then echo "$*"; fi; rm -f "$AVISO"; return 0; }
 # Avisos que se repetirían en cada corrida: se anotan sólo la primera vez.
 avisar() {
-  [ -t 1 ] && echo "$*"
+  if en_pantalla; then echo "$*"; fi
   [ -f "$AVISO" ] && [ "$(cat "$AVISO")" = "$*" ] && return 0
   echo "$*" > "$AVISO"; echo "$(date '+%F %T') $*" >> "$LOG"
 }
-decir() { if [ -t 1 ]; then echo "$*"; else avisar "$*"; fi; }
+decir() { if [ "$MODO" != sola ]; then echo "$*"; else avisar "$*"; fi; }
 contar() { [ -z "$1" ] && echo 0 || printf '%s\n' "$1" | wc -l; }
 
 subir() {
