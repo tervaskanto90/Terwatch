@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Símbolo de Terwatch (frente del ícono adaptativo, lienzo de 108 con zona segura de 66): la T de TerFlix (barra
-     ámbar #F2A33C, pie crema #F3EFE9) adentro de un aro de 2 color borde #3A3633, que es la esfera del reloj.
-     Mismas medidas que Simbolo() en Componentes.kt. -->
+<!-- Símbolo de Terwatch (frente del ícono adaptativo, lienzo de 108 con zona segura de 66): un reloj de malla ámbar
+     #F2A33C, caja con aro crema #F3EFE9, índice de las 12 en #7D756D y agujas a las 10:10 (horas crema, minutos
+     ámbar). Mismas medidas que Simbolo() en Componentes.kt. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:strokeColor="#3A3633" android:strokeWidth="2"
-        android:pathData="M23,54a31,31 0,1 0,62 0a31,31 0,1 0,-62 0z" />
-    <path android:fillColor="#F2A33C" android:pathData="M38,40.4h32v8.75h-32z" />
-    <path android:fillColor="#F3EFE9" android:pathData="M49.57,49.15h8.86v18.45h-8.86z" />
+    <path android:fillColor="#F2A33C" android:pathData="M43,20h22a2,2 0,0 1,2,2v14a2,2 0,0 1,-2,2h-22a2,2 0,0 1,-2,-2v-14a2,2 0,0 1,2,-2zM43,70h22a2,2 0,0 1,2,2v14a2,2 0,0 1,-2,2h-22a2,2 0,0 1,-2,-2v-14a2,2 0,0 1,2,-2z" />
+    <path android:fillColor="#F3EFE9" android:pathData="M80,50h3a1,1 0,0 1,1,1v6a1,1 0,0 1,-1,1h-3a1,1 0,0 1,-1,-1v-6a1,1 0,0 1,1,-1z" />
+    <path android:fillColor="#0F0E0D" android:strokeColor="#F3EFE9" android:strokeWidth="5" android:pathData="M30,54a24,24 0,1 0,48,0a24,24 0,1 0,-48,0z" />
+    <path android:fillColor="#7D756D" android:pathData="M52.5,35h3v5h-3z" />
+    <path android:strokeColor="#F3EFE9" android:strokeWidth="4.5" android:strokeLineCap="square" android:pathData="M54,54L44.67,48.17" />
+    <path android:strokeColor="#F2A33C" android:strokeWidth="4.5" android:strokeLineCap="square" android:pathData="M54,54L68.29,45.75" />
+    <path android:fillColor="#F2A33C" android:pathData="M50.6,54a3.4,3.4 0,1 0,6.8,0a3.4,3.4 0,1 0,-6.8,0z" />
 </vector>
