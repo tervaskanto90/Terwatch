@@ -9,7 +9,22 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.unit.IntOffset
+import org.duckdns.terwatch.marca.TerCurva
+import org.duckdns.terwatch.marca.TerDuracion
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -51,6 +66,7 @@ class Principal : ComponentActivity() {
     }
 }
 
+@OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 private fun App(modelo: Modelo) {
     val conexion by modelo.conexion.collectAsStateWithLifecycle()
@@ -86,29 +102,66 @@ private fun App(modelo: Modelo) {
         aviso?.let { Toast.makeText(ctx, it, Toast.LENGTH_LONG).show(); modelo.olvidarAviso() }
     }
 
+    // Se guardan acá (y no en Mis caras) para que al volver de una ficha la lista siga donde estaba.
+    val grilla = rememberLazyGridState()
+    var filtro by rememberSaveable { mutableStateOf<String?>(null) }
+
+    val a = aplicacion
+    val cara = ruta?.let { modelo.catalogo.cara(it) }
+    val destino: Destino = when {
+        a != null -> Destino.Aplicando(a)
+        ruta == "ajustes" -> Destino.Ajustes
+        cara != null -> Destino.Ficha(cara)
+        else -> Destino.Inicio
+    }
+    when (destino) {
+        is Destino.Aplicando -> BackHandler { modelo.cerrarAplicacion() }
+        Destino.Inicio -> Unit
+        else -> BackHandler { ruta = null }
+    }
+
     Box(Modifier.fillMaxSize().background(TerColor.fondo).windowInsetsPadding(WindowInsets.safeDrawing)) {
-        val a = aplicacion
-        val cara = ruta?.let { modelo.catalogo.cara(it) }
-        when {
-            a != null -> {
-                BackHandler { modelo.cerrarAplicacion() }
-                Aplicando(a, modelo.catalogo, reintentar = { modelo.aplicar(a.cara) }, cerrar = {
-                    if (a.paso is Paso.Listo) ruta = null
-                    modelo.cerrarAplicacion()
-                })
+        SharedTransitionLayout {
+            AnimatedContent(
+                destino,
+                contentKey = { it.clave },
+                transitionSpec = {
+                    val adelante = targetState.nivel >= initialState.nivel
+                    val curva = tween<IntOffset>(TerDuracion.lenta, easing = TerCurva)
+                    val entra = fadeIn(tween(TerDuracion.media, delayMillis = 60, easing = TerCurva)) +
+                        slideInHorizontally(curva) { if (adelante) it / 10 else -it / 10 }
+                    val sale = fadeOut(tween(TerDuracion.rapida, easing = TerCurva)) +
+                        slideOutHorizontally(curva) { if (adelante) -it / 16 else it / 16 }
+                    (entra togetherWith sale).using(SizeTransform(clip = false))
+                },
+                label = "pantalla",
+            ) { d ->
+                CompositionLocalProvider(LocalTransicion provides this@SharedTransitionLayout, LocalEscena provides this) {
+                    when (d) {
+                        is Destino.Aplicando -> Aplicando(d.a, modelo.catalogo, reintentar = { modelo.aplicar(d.a.cara) }, cerrar = {
+                            if (d.a.paso is Paso.Listo) ruta = null
+                            modelo.cerrarAplicacion()
+                        })
+                        Destino.Ajustes -> Ajustes(modelo, conexion, volver = { ruta = null })
+                        is Destino.Ficha -> Ficha(d.cara, modelo.catalogo, conexion, aplicar = { modelo.aplicar(d.cara) }, volver = { ruta = null })
+                        Destino.Inicio -> MisCaras(
+                            modelo.catalogo, conexion, novedad, grilla, filtro, filtrar = { filtro = it },
+                            instalar = modelo::instalarNovedad, abrir = { ruta = it.id }, ajustes = { ruta = "ajustes" },
+                        )
+                    }
+                }
             }
-            ruta == "ajustes" -> {
-                BackHandler { ruta = null }
-                Ajustes(modelo, conexion, volver = { ruta = null })
-            }
-            cara != null -> {
-                BackHandler { ruta = null }
-                Ficha(cara, modelo.catalogo, conexion, aplicar = { modelo.aplicar(cara) }, volver = { ruta = null })
-            }
-            else -> MisCaras(
-                modelo.catalogo, conexion, novedad, instalar = modelo::instalarNovedad,
-                abrir = { ruta = it.id }, ajustes = { ruta = "ajustes" },
-            )
         }
     }
+}
+
+/** Qué pantalla se ve. [nivel] dice si se va hacia adentro o hacia afuera (para el lado de la transición). */
+private sealed interface Destino {
+    val nivel: Int
+    val clave: String
+
+    data object Inicio : Destino { override val nivel = 0; override val clave = "inicio" }
+    data object Ajustes : Destino { override val nivel = 1; override val clave = "ajustes" }
+    data class Ficha(val cara: Cara) : Destino { override val nivel = 1; override val clave = "ficha:${cara.id}" }
+    data class Aplicando(val a: Aplicacion) : Destino { override val nivel = 2; override val clave = "aplicando" }
 }

@@ -3,6 +3,21 @@
 package org.duckdns.terwatch.marca
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.interaction.InteractionSource
+import androidx.compose.foundation.interaction.PressInteraction
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -17,7 +32,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -103,8 +117,59 @@ fun Icono(trazos: List<String>, modifier: Modifier = Modifier, tamano: Dp = 24.d
 enum class Variante { Primario, Secundario, Fantasma }
 
 /**
- * Botón Ter. Primario usa el acento de la pantalla ([ConAcento]). Estados: hover y apretado cambian el fondo en 120 ms;
- * deshabilitado al 40 %. El área tocable es de 48 aunque el dibujo sea más chico.
+ * Cuánto está hundido un control (0 suelto, 1 apretado). Baja en 80 ms al apoyar el dedo y vuelve con un rebote al
+ * soltar; aunque el toque sea muy corto (en una lista Android avisa del apretado recién al soltar) se ve igual.
+ */
+@Composable
+fun rememberHundido(interaccion: InteractionSource): Animatable<Float, AnimationVector1D> {
+    val h = remember { Animatable(0f) }
+    LaunchedEffect(interaccion) {
+        var bajada: Job? = null
+        interaccion.interactions.collect { i ->
+            when (i) {
+                is PressInteraction.Press -> bajada = launch { h.animateTo(1f, tween(80, easing = TerCurva)) }
+                is PressInteraction.Release, is PressInteraction.Cancel -> {
+                    val b = bajada
+                    launch {
+                        b?.join()
+                        h.animateTo(0f, spring(dampingRatio = 0.5f, stiffness = Spring.StiffnessMediumLow))
+                    }
+                }
+            }
+        }
+    }
+    return h
+}
+
+/**
+ * Algo que se toca (una tarjeta, un preview): se achica un poco mientras está apretado, vibra apenas al tocarlo y
+ * Talkback lo lee como botón.
+ */
+@Composable
+fun Modifier.tocable(
+    etiqueta: String? = null,
+    habilitado: Boolean = true,
+    escala: Float = 0.96f,
+    vibracion: HapticFeedbackType? = HapticFeedbackType.VirtualKey,
+    alTocar: () -> Unit,
+): Modifier {
+    val interaccion = remember { MutableInteractionSource() }
+    val h = rememberHundido(interaccion)
+    val vibrar = LocalHapticFeedback.current
+    return this
+        .graphicsLayer {
+            val e = 1f - (1f - escala) * h.value
+            scaleX = e; scaleY = e
+        }
+        .clickable(interaccion, null, enabled = habilitado, role = Role.Button, onClickLabel = etiqueta) {
+            vibracion?.let { vibrar.performHapticFeedback(it) }
+            alTocar()
+        }
+}
+
+/**
+ * Botón Ter. Primario usa el acento de la pantalla ([ConAcento]). Al apretarlo se hunde (se achica un 4 % y oscurece)
+ * y vibra apenas; deshabilitado al 40 %. El área tocable es de 48 aunque el dibujo sea más chico.
  */
 @Composable
 fun Boton(
@@ -118,6 +183,8 @@ fun Boton(
     descripcion: String? = texto,
     /** Que el botón dibujado ocupe todo el ancho (además de pasar `Modifier.fillMaxWidth()`). */
     lleno: Boolean = false,
+    /** Vibración al tocar (null: ninguna). La acción principal de una pantalla puede usar Confirm. */
+    vibracion: HapticFeedbackType? = HapticFeedbackType.VirtualKey,
 ) {
     val v = when (variante) {
         Variante.Primario -> Ter.acento.variante
@@ -125,13 +192,14 @@ fun Boton(
         Variante.Fantasma -> TerEstado.fantasma
     }
     val interaccion = remember { MutableInteractionSource() }
-    val apretado by interaccion.collectIsPressedAsState()
+    val h = rememberHundido(interaccion)
     val encima by interaccion.collectIsHoveredAsState()
-    val animar = tween<Color>(TerDuracion.rapida, easing = TerCurva)
-    val fondo by animateColorAsState(
-        when { !habilitado -> v.fondo; apretado -> v.apretado; encima -> v.hover; else -> v.fondo }, animar, label = "fondo",
+    val base by animateColorAsState(
+        if (habilitado && encima) v.hover else v.fondo, tween(TerDuracion.rapida, easing = TerCurva), label = "fondo",
     )
-    val tinta by animateColorAsState(if (habilitado && (apretado || encima)) v.textoHover else v.texto, animar, label = "tinta")
+    val hundido = h.value.coerceIn(0f, 1f)
+    val tinta = if (habilitado && encima) v.textoHover else lerp(v.texto, v.textoHover, hundido)
+    val vibrar = LocalHapticFeedback.current
     val soloIcono = texto == null
     Box(
         modifier
@@ -143,16 +211,22 @@ fun Boton(
                 enabled = habilitado,
                 role = Role.Button,
                 onClickLabel = descripcion,
-                onClick = alTocar,
-            ),
+            ) {
+                vibracion?.let { vibrar.performHapticFeedback(it) }
+                alTocar()
+            },
         contentAlignment = Alignment.Center,
     ) {
         Row(
             Modifier
                 .then(if (soloIcono) Modifier.size(tamano.alto) else Modifier.heightIn(min = tamano.alto))
                 .then(if (lleno) Modifier.fillMaxWidth() else Modifier)
-                .clip(RoundedCornerShape(TerRadio.r1))
-                .background(fondo)
+                .graphicsLayer {
+                    val e = 1f - 0.04f * h.value
+                    scaleX = e; scaleY = e
+                    shape = RoundedCornerShape(TerRadio.r1); clip = true
+                }
+                .drawBehind { drawRect(lerp(base, v.apretado, h.value.coerceIn(0f, 1f))) }
                 .padding(horizontal = if (soloIcono) 0.dp else tamano.relleno),
             horizontalArrangement = Arrangement.spacedBy(TerEspacio.e2, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically,
@@ -201,36 +275,45 @@ fun PreviewRedondo(
     modifier: Modifier = Modifier,
     aro: Color = TerColor.borde,
 ) {
+    val colorAro by animateColorAsState(aro, tween(TerDuracion.media, easing = TerCurva), label = "aro")
     Box(
         modifier
             .clip(CircleShape)
             .background(TerColor.negro)
-            .border(TerRegla, aro, CircleShape)
+            .border(TerRegla, colorAro, CircleShape)
             .padding(TerRegla),
         contentAlignment = Alignment.Center,
     ) {
-        if (imagen != null) {
-            Image(
-                imagen, descripcion,
-                modifier = Modifier.fillMaxSize().clip(CircleShape),
-                contentScale = ContentScale.Crop,
-            )
+        // Fundido al llegar la imagen (se carga aparte) y al cambiar entre modo normal y ambiente.
+        Crossfade(imagen, animationSpec = tween(TerDuracion.media, easing = TerCurva), label = "preview") { img ->
+            if (img != null) {
+                Image(img, descripcion, modifier = Modifier.fillMaxSize().clip(CircleShape), contentScale = ContentScale.Crop)
+            } else {
+                Box(Modifier.fillMaxSize())
+            }
         }
     }
 }
 
 /**
- * Símbolo de Terwatch: la T de TerFlix (barra ámbar, pie crema) adentro de un aro de 2 dp color borde, que es la
- * esfera del reloj. Mismas proporciones que res/drawable/simbolo_frente.xml (lienzo de 108).
+ * Símbolo de Terwatch: un reloj de malla ámbar con el aro crema y las agujas a las 10:10 (horas crema, minutos ámbar).
+ * Mismas medidas que res/drawable/simbolo_frente.xml (lienzo de 108).
  */
 @Composable
 fun Simbolo(modifier: Modifier = Modifier, tamano: Dp = 48.dp) {
     Canvas(modifier.size(tamano)) {
         val k = size.minDimension / 108f
-        val aro = TerRegla.toPx().coerceAtLeast(2f * k)
-        drawCircle(TerColor.borde, radius = 31f * k, style = Stroke(width = aro))
-        drawRect(TerColor.acento, topLeft = Offset(38f * k, 40.4f * k), size = Size(32f * k, 8.75f * k))
-        drawRect(TerColor.texto, topLeft = Offset(49.57f * k, 49.15f * k), size = Size(8.86f * k, 18.45f * k))
+        fun p(x: Float, y: Float) = Offset(x * k, y * k)
+        val esquina = androidx.compose.ui.geometry.CornerRadius(2f * k)
+        drawRoundRect(TerColor.acento, p(41f, 20f), Size(26f * k, 18f * k), esquina)
+        drawRoundRect(TerColor.acento, p(41f, 70f), Size(26f * k, 18f * k), esquina)
+        drawRoundRect(TerColor.texto, p(79f, 50f), Size(5f * k, 8f * k), androidx.compose.ui.geometry.CornerRadius(k))
+        drawCircle(TerColor.fondo, radius = 24f * k, center = p(54f, 54f))
+        drawCircle(TerColor.texto, radius = 24f * k, center = p(54f, 54f), style = Stroke(width = 5f * k))
+        drawRect(TerColor.texto3, p(52.5f, 35f), Size(3f * k, 5f * k))
+        drawLine(TerColor.texto, p(54f, 54f), p(44.67f, 48.17f), strokeWidth = 4.5f * k, cap = StrokeCap.Square)
+        drawLine(TerColor.acento, p(54f, 54f), p(68.29f, 45.75f), strokeWidth = 4.5f * k, cap = StrokeCap.Square)
+        drawCircle(TerColor.acento, radius = 3.4f * k, center = p(54f, 54f))
     }
 }
 

@@ -42,7 +42,11 @@ class Modelo(app: Application) : AndroidViewModel(app) {
 
     private var trabajo: Job? = null
 
-    init { refrescar() }
+    init {
+        refrescar()
+        // Lee las fichas y los primeros previews antes de que hagan falta: la lista abre sin esperas.
+        viewModelScope.launch(Dispatchers.Default) { catalogo.caras.take(10).forEach { catalogo.preview(it.id) } }
+    }
 
     fun refrescar() {
         viewModelScope.launch {

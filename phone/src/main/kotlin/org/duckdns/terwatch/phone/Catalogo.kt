@@ -4,6 +4,7 @@ package org.duckdns.terwatch.phone
 
 import android.content.Context
 import android.graphics.BitmapFactory
+import android.util.LruCache
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
@@ -30,7 +31,6 @@ data class Cara(
 class Catalogo(ctx: Context) {
     private val app = ctx.applicationContext
     private val assets = app.assets
-    private val imagenes = mutableMapOf<String, ImageBitmap?>()
 
     val caras: List<Cara> by lazy {
         val ids = runCatching { assets.open("caras/lista.txt").bufferedReader().readLines() }.getOrDefault(emptyList())
@@ -55,11 +55,28 @@ class Catalogo(ctx: Context) {
         )
     }
 
-    /** Preview de la cara (o del modo ambiente). Se guarda en memoria después de la primera vez. */
-    fun preview(id: String, ambiente: Boolean = false): ImageBitmap? = synchronized(imagenes) {
-        val archivo = if (ambiente) "preview_ambiente.png" else "preview.png"
-        imagenes.getOrPut("$id/$archivo") {
-            runCatching { assets.open("caras/$id/$archivo").use { BitmapFactory.decodeStream(it)?.asImageBitmap() } }.getOrNull()
+    /**
+     * Previews ya leídos (los últimos que se vieron, hasta 1/6 de la memoria de la app). Se leen aparte, de a tres a la
+     * vez, para que la lista no se trabe al bajar.
+     */
+    private val imagenes = object : LruCache<String, ImageBitmap>((Runtime.getRuntime().maxMemory() / 1024 / 6).toInt()) {
+        override fun sizeOf(key: String, value: ImageBitmap) = value.width * value.height * 4 / 1024
+    }
+    private val lectores = Dispatchers.IO.limitedParallelism(3)
+
+    private fun clave(id: String, ambiente: Boolean) = if (ambiente) "$id/preview_ambiente.png" else "$id/preview.png"
+
+    /** El preview si ya está leído (para dibujarlo sin esperar). */
+    fun previewListo(id: String, ambiente: Boolean = false): ImageBitmap? = imagenes.get(clave(id, ambiente))
+
+    /** Preview de la cara (o del modo ambiente): lo lee aparte la primera vez y después lo da de memoria. */
+    suspend fun preview(id: String, ambiente: Boolean = false): ImageBitmap? {
+        val k = clave(id, ambiente)
+        imagenes.get(k)?.let { return it }
+        return withContext(lectores) {
+            imagenes.get(k) ?: runCatching {
+                assets.open("caras/$k").use { BitmapFactory.decodeStream(it)?.asImageBitmap() }
+            }.getOrNull()?.also { it.prepareToDraw(); imagenes.put(k, it) }
         }
     }
 

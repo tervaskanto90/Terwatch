@@ -1,9 +1,19 @@
 // Las cuatro pantallas del teléfono: Mis caras, Ficha, Aplicando y Ajustes. Todo cuadrado salvo los previews.
 package org.duckdns.terwatch.phone
 
+import androidx.compose.animation.AnimatedVisibilityScope
+import androidx.compose.animation.ExperimentalSharedTransitionApi
+import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import org.duckdns.terwatch.marca.tocable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,6 +32,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.items as itemsDeFila
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -32,7 +43,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -61,6 +71,34 @@ private val margen = TerTelefono.margen
 /** La cara de Terwatch que tiene el reloj, si hay. */
 private fun enReloj(c: Conexion): CaraEnReloj? = (c as? Conexion.Conectado)?.estado?.caras?.firstOrNull()
 
+/** El preview de una cara: si ya está en memoria aparece en el acto; si no, se lee aparte y entra con un fundido. */
+@Composable
+private fun rememberPreview(catalogo: Catalogo, id: String, ambiente: Boolean = false): ImageBitmap? {
+    val img by produceState(catalogo.previewListo(id, ambiente), id, ambiente) { value = catalogo.preview(id, ambiente) }
+    return img
+}
+
+// Transición entre pantallas: el preview de la cara viaja de la lista a la ficha (y a Aplicando) en vez de aparecer.
+@OptIn(ExperimentalSharedTransitionApi::class)
+val LocalTransicion = staticCompositionLocalOf<SharedTransitionScope?> { null }
+val LocalEscena = staticCompositionLocalOf<AnimatedVisibilityScope?> { null }
+
+@OptIn(ExperimentalSharedTransitionApi::class)
+@Composable
+private fun Modifier.compartido(clave: String): Modifier {
+    val t = LocalTransicion.current ?: return this
+    val e = LocalEscena.current ?: return this
+    return with(t) { this@compartido.sharedElement(rememberSharedContentState(clave), e) }
+}
+
+/** Plural del estilo para los filtros de Mis caras. */
+private fun plural(estilo: String): String = when (estilo) {
+    "Digital" -> "Digitales"
+    "Palabras" -> "Palabras"
+    "" -> "Otras"
+    else -> estilo + "s"
+}
+
 // ---------- Mis caras ----------
 
 @Composable
@@ -68,30 +106,36 @@ fun MisCaras(
     catalogo: Catalogo,
     conexion: Conexion,
     novedad: Sincronizacion.Novedad?,
+    grilla: LazyGridState,
+    filtro: String?,
+    filtrar: (String?) -> Unit,
     instalar: () -> Unit,
     abrir: (Cara) -> Unit,
     ajustes: () -> Unit,
 ) {
     val actual = enReloj(conexion)
+    val estilos = remember(catalogo) { catalogo.caras.groupingBy { it.estilo }.eachCount().entries.sortedByDescending { it.value } }
+    val caras = remember(catalogo, filtro) { if (filtro == null) catalogo.caras else catalogo.caras.filter { it.estilo == filtro } }
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
+        state = grilla,
         modifier = Modifier.fillMaxSize(),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(margen),
         horizontalArrangement = Arrangement.spacedBy(TerEspacio.e4),
         verticalArrangement = Arrangement.spacedBy(TerEspacio.e5),
     ) {
-        item(span = { GridItemSpan(2) }) {
+        item(span = { GridItemSpan(2) }, key = "cabeza", contentType = "cabeza") {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Simbolo(tamano = 32.dp)
+                Simbolo(tamano = 36.dp)
                 Spacer(Modifier.width(TerEspacio.e2))
                 NombreTerwatch(Modifier.weight(1f))
                 Boton(null, ajustes, variante = Variante.Fantasma, tamano = TerControl.medio, icono = Lucide.settings, descripcion = "Ajustes")
             }
         }
         if (novedad != null) {
-            item(span = { GridItemSpan(2) }) {
+            item(span = { GridItemSpan(2) }, key = "novedad", contentType = "novedad") {
                 Column(
-                    Modifier.fillMaxWidth().background(TerColor.superficie).padding(TerEspacio.e4),
+                    Modifier.fillMaxWidth().background(TerColor.superficie).padding(TerEspacio.e4).animateItem(),
                     verticalArrangement = Arrangement.spacedBy(TerEspacio.e3),
                 ) {
                     Kicker("VERSIÓN NUEVA")
@@ -100,21 +144,42 @@ fun MisCaras(
                 }
             }
         }
-        item(span = { GridItemSpan(2) }) {
+        item(span = { GridItemSpan(2) }, key = "reloj", contentType = "reloj") {
             Column(verticalArrangement = Arrangement.spacedBy(TerEspacio.e3)) {
                 Kicker("EN EL RELOJ")
                 EnElReloj(catalogo, conexion, actual, abrir)
             }
         }
-        item(span = { GridItemSpan(2) }) { Kicker("MIS CARAS", Modifier.padding(top = TerEspacio.e2)) }
-        items(catalogo.caras, key = { it.id }) { cara ->
+        item(span = { GridItemSpan(2) }, key = "filtros", contentType = "filtros") {
+            Column(Modifier.padding(top = TerEspacio.e2), verticalArrangement = Arrangement.spacedBy(TerEspacio.e3)) {
+                Kicker("MIS CARAS · ${caras.size}")
+                if (estilos.size > 1) {
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(TerEspacio.e2)) {
+                        item(key = "todas") {
+                            Boton(
+                                "Todas", { filtrar(null) }, tamano = TerControl.chico,
+                                variante = if (filtro == null) Variante.Primario else Variante.Secundario,
+                            )
+                        }
+                        itemsDeFila(estilos, key = { it.key }) { (estilo, n) ->
+                            Boton(
+                                "${plural(estilo)} $n", { filtrar(if (filtro == estilo) null else estilo) }, tamano = TerControl.chico,
+                                variante = if (filtro == estilo) Variante.Primario else Variante.Secundario,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        items(caras, key = { it.id }, contentType = { "cara" }) { cara ->
             val esLaDelReloj = actual?.paquete == cara.paquete
             Column(
-                Modifier.clickable(remember { MutableInteractionSource() }, null, role = Role.Button) { abrir(cara) },
+                Modifier.animateItem().tocable(cara.nombre) { abrir(cara) },
                 verticalArrangement = Arrangement.spacedBy(TerEspacio.e2),
             ) {
                 PreviewRedondo(
-                    catalogo.preview(cara.id), cara.nombre, Modifier.fillMaxWidth().aspectRatio(1f),
+                    rememberPreview(catalogo, cara.id), cara.nombre,
+                    Modifier.compartido("cara-${cara.id}").fillMaxWidth().aspectRatio(1f),
                     aro = if (esLaDelReloj) cara.acento else TerColor.borde,
                 )
                 Texto(cara.nombre, estilo = Ter.tipo.t4, maxLineas = 1)
@@ -136,13 +201,13 @@ private fun EnElReloj(catalogo: Catalogo, conexion: Conexion, actual: CaraEnRelo
             val cara = catalogo.porPaquete(actual.paquete)
             Column(
                 Modifier.fillMaxWidth().then(
-                    if (cara != null) Modifier.clickable(remember { MutableInteractionSource() }, null) { abrir(cara) } else Modifier,
+                    if (cara != null) Modifier.tocable(cara.nombre, escala = 0.98f) { abrir(cara) } else Modifier,
                 ),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(TerEspacio.e3),
             ) {
                 PreviewRedondo(
-                    cara?.let { catalogo.preview(it.id) }, actual.nombre, Modifier.size(224.dp),
+                    cara?.let { rememberPreview(catalogo, it.id) }, actual.nombre, Modifier.size(224.dp),
                     aro = cara?.acento ?: TerColor.borde,
                 )
                 Texto(cara?.nombre ?: actual.nombre ?: actual.paquete, estilo = Ter.tipo.t2, alineacion = TextAlign.Center)
@@ -172,8 +237,9 @@ fun Ficha(cara: Cara, catalogo: Catalogo, conexion: Conexion, aplicar: () -> Uni
     ConAcento(cara.acento) {
         Pagina(volver) {
             PreviewRedondo(
-                catalogo.preview(cara.id, ambiente), cara.nombre,
-                Modifier.fillMaxWidth(0.72f).widthIn(max = 288.dp).aspectRatio(1f).align(Alignment.CenterHorizontally),
+                rememberPreview(catalogo, cara.id, ambiente), cara.nombre,
+                Modifier.compartido("cara-${cara.id}").fillMaxWidth(0.72f).widthIn(max = 288.dp).aspectRatio(1f)
+                    .align(Alignment.CenterHorizontally),
                 aro = if (estaEnElReloj) cara.acento else TerColor.borde,
             )
             Spacer(Modifier.height(TerEspacio.e2))
@@ -190,7 +256,7 @@ fun Ficha(cara: Cara, catalogo: Catalogo, conexion: Conexion, aplicar: () -> Uni
                 estilo = Ter.tipo.meta, color = TerColor.texto3,
             )
             Spacer(Modifier.height(TerEspacio.e3))
-            Boton("Aplicar al reloj", aplicar, Modifier.fillMaxWidth(), lleno = true, icono = Lucide.watch)
+            Boton("Aplicar al reloj", aplicar, Modifier.fillMaxWidth(), lleno = true, icono = Lucide.watch, vibracion = HapticFeedbackType.Confirm)
             if (cara.ambiente) {
                 Boton(
                     if (ambiente) "Ver modo normal" else "Ver modo ambiente", { ambiente = !ambiente }, Modifier.fillMaxWidth(),
@@ -206,13 +272,22 @@ fun Ficha(cara: Cara, catalogo: Catalogo, conexion: Conexion, aplicar: () -> Uni
 @Composable
 fun Aplicando(a: Aplicacion, catalogo: Catalogo, reintentar: () -> Unit, cerrar: () -> Unit) {
     val cara = a.cara
+    // Vibra cuando termina: un toque firme si salió, uno de rechazo si falló.
+    val vibrar = LocalHapticFeedback.current
+    LaunchedEffect(a.paso) {
+        when (a.paso) {
+            is Paso.Listo -> vibrar.performHapticFeedback(HapticFeedbackType.Confirm)
+            is Paso.Fallo -> vibrar.performHapticFeedback(HapticFeedbackType.Reject)
+            else -> Unit
+        }
+    }
     ConAcento(cara.acento) {
         Column(
             Modifier.fillMaxSize().padding(margen),
             verticalArrangement = Arrangement.spacedBy(TerEspacio.e4, Alignment.CenterVertically),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            PreviewRedondo(catalogo.preview(cara.id), cara.nombre, Modifier.size(224.dp), aro = cara.acento)
+            PreviewRedondo(rememberPreview(catalogo, cara.id), cara.nombre, Modifier.compartido("cara-${cara.id}").size(224.dp), aro = cara.acento)
             Texto(cara.nombre, estilo = Ter.tipo.t2, alineacion = TextAlign.Center)
             val progreso = when (a.paso) {
                 Paso.Mandando, Paso.Instalando -> null
