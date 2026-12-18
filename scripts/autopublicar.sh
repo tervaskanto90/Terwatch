@@ -13,7 +13,7 @@
 # Lo que hace queda anotado en ~/.local/state/terwatch/autopublicar.log.
 #
 # Uso: scripts/autopublicar.sh            (lo que corre sola)
-#      scripts/autopublicar.sh --mirar    junta las ramas y dice qué haría, sin publicar
+#      scripts/autopublicar.sh --mirar    junta las ramas en la PC y dice qué haría, sin publicar ni subir nada
 #      scripts/autopublicar.sh --ya       publica ahora lo que haya, sin esperar
 # Se puede cambiar con variables: TERWATCH_UMBRAL (10 caras), TERWATCH_QUIETA (45 minutos), TERWATCH_DIAS (2).
 
@@ -186,6 +186,7 @@ decir() { if [ "$MODO" != sola ]; then echo "$*"; else avisar "$*"; fi; }
 contar() { [ -z "$1" ] && echo 0 || printf '%s\n' "$1" | wc -l; }
 
 subir() {
+  [ "$MODO" = mirar ] && return 0
   [ -n "$(git rev-list "origin/$1..$1" 2>/dev/null)" ] || return 0
   if git push -q --follow-tags origin "$1" 2>"$ESTADO/git.err"; then
     anotar "Subí $1 a GitHub."
