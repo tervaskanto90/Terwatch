@@ -23,3 +23,9 @@ Entonces:
   usa la app, sin palabras técnicas (las rechaza `publicar.sh`). Si ya hay notas, sumarse a ellas.
 - Las caras se dibujan con el taller (`scripts/taller/`, ver `faces/README.md`) y se prueban con
   `scripts/compilar.sh --sin-firma`.
+
+## Agente diario
+
+Una tarea programada corre todos los días el agente de `docs/AGENTE.md`: 10 caras premium nuevas y una o dos mejoras
+de `docs/mejoras.md`, en la rama `claude/agente-terwatch`. Si trabajás en la app, mirá esa lista y anotá ahí lo que
+hagas o lo que se te ocurra.

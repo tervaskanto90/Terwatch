@@ -308,3 +308,21 @@
   - Filtros por estilo arriba de Mis caras.
   - Sin probar en el teléfono: acá no hay emulador que ande. Compila y arma el APK.
 - **Logo:** un reloj con malla ámbar, aro crema y agujas a las 10:10 (ícono normal, monocromo y `Simbolo()`).
+
+## 2026-12-19 — agente diario
+- **Pedido:** un agente de mejoras como el de las otras apps Ter, que mejore la app y haga 10 caras premium por día,
+  y que todo se actualice solo.
+- **Hecho:**
+  - `docs/AGENTE.md`: las reglas de cada corrida (arranque, diagnóstico, cómo hacer y revisar las 10 caras, mejoras de
+    la app, cierre con notas, notificación y resumen; zona protegida y reglas fijas).
+  - `docs/mejoras.md`: la lista de trabajo (pendientes, para decidir, ideas de caras para no repetir, hechas).
+  - `scripts/preparar-nube.sh`: deja lista una sesión nueva (baja el SDK de Android como el Dockerfile, escribe
+    `local.properties`, instala fontTools). Probado desde cero en una carpeta aparte: 17 segundos.
+  - `scripts/compilar.sh --solo a,b`: valida sólo esas caras (previews, APK, validadores) sin armar las apps ni tocar
+    `salida/`. Con 2 caras tarda menos de un minuto; todas juntas, unos 15.
+  - Tarea programada "Terwatch · agente de mejoras", una vez por día a la madrugada. Trabaja siempre en la rama
+    `claude/agente-terwatch`; la PC la junta y publica sola.
+- **Descubierto:** de los 61 MB de la app del teléfono, unos 20 son los previews y el resto las caras. Con 10 caras
+  por día crece unos 6 MB diarios: achicarla es lo primero de la lista.
+- **Pendiente:** que la PC tenga instalada la publicación automática; si no, lo del agente se acumula sin publicarse
+  (el agente avisa si pasa más de un día).
