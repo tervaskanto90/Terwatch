@@ -44,6 +44,8 @@ el teléfono la vuelve a aplicar sola. Más detalles en [`faces/README.md`](face
 | Comando | Para qué |
 |---|---|
 | `scripts/compilar.sh --sin-firma` | Compilar todo para probar (clave de depuración). |
+| `scripts/compilar.sh --sin-firma --solo a,b` | Validar sólo esas caras, sin armar las apps. |
+| `scripts/preparar-nube.sh` | Dejar lista una sesión nueva en la nube (SDK de Android, fontTools). |
 | `scripts/crear-firma.sh` | Crear las claves definitivas (una vez). |
 | `scripts/respaldar-firma.sh` | Respaldo cifrado de las claves. |
 | `scripts/publicar.sh <versión> "notas"` | Publicar una versión (`--ensayo` para probar sin publicar). |
