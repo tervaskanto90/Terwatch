@@ -103,6 +103,16 @@ marcas ni logos: cada una lleva su propio nombre en la esfera.
 | `vinilo` | Animada | Bandeja giradiscos: el disco gira y el brazo entra con los minutos. |
 | `truco` | Animada | Mesa de truco: la carta de la hora, fósforos por pasos y la servilleta que canta. |
 | `albiceleste` | Animada | Camiseta celeste y blanca con la hora de número y papelitos que caen. |
+| `esmalte` | Analógica | Esmalte tabicado: sol rojo, nubes y mar de escamas con hilo de oro. |
+| `taracea` | Analógica | Rosa de los vientos en seis maderas, cada pieza con su veta. |
+| `tritio` | Analógica | Carbono forjado, titanio y tubos de gas; en ambiente quedan sólo los tubos. |
+| `perpetuo` | Analógica | Calendario en esfera salmón: semana, fecha y mes por aguja, y la luna en su ventana. |
+| `faro` | Animada | El haz barre de noche y con niebla (`scaleX` por coseno); las olas crecen con el mal tiempo. |
+| `austral` | Animada | Aurora austral con pingüinos; se aviva con los pasos y se refleja en el lago. |
+| `clepsidra` | Animada | Reloj de arena por cuadros: tarda un minuto y se da vuelta solo. |
+| `invasion` | Animada | Maquinita de píxeles: los pasos eliminan bichos y la batería son las vidas. |
+| `domino` | Digital | Cada mitad de ficha es una cifra; sesenta fichitas caen, una por segundo. |
+| `fileteado` | Digital | Fileteado porteño con un dicho por día de la semana. |
 
 Las letras de las caras son de Google Fonts, todas con licencia SIL Open Font License 1.1 (se pueden meter recortadas en
 una app): Cormorant Garamond, Barlow, Saira Condensed, IBM Plex Sans Condensed, Jost, Outfit, VT323, Share Tech Mono,
@@ -154,6 +164,8 @@ node scripts/taller/taller.cjs lunar      # dibuja una
 - Algo que asoma por una abertura (la luna de `selene`, los medidores de `vumetro`): la pieza que se mueve va antes en
   el XML y la esfera, con el hueco recortado, encima.
 - `T.xml.reflejoVivo`: el cristal se corre unos píxeles al inclinar la muñeca (`sector`, `malaquita`).
+- Las imágenes y los previews se guardan con paleta (`scripts/png.cjs`): pesan cerca de la mitad y se ven igual. Para
+  achicar algo suelto: `node scripts/png.cjs <carpeta>`.
 - Los archivos que empiezan con `_` son piezas compartidas (`_buzo.js` arma el buzo que usan `submarino` y `bicolor`).
 
 ### Caras animadas

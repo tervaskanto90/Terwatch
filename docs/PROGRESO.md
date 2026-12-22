@@ -334,3 +334,16 @@
   esa sesión. `docs/AGENTE.md` pide probar que se puede guardar antes de empezar.
 - **Sin resolver:** desde la 1.4.0 (19/12) la PC no juntó en `main` las ramas nuevas en GitHub. Hay que ver
   `~/.local/state/terwatch/autopublicar.log` en la PC.
+
+## 2026-12-22 — agente diario, primera corrida
+- **Caras (10):** Esmalte, Taracea, Tritio, Perpetuo, Faro, Austral, Clepsidra, Invasión, Dominó y Fileteado. Revisadas
+  en los previews y, las animadas, con otras horas, climas, pasos y batería. Pasan los tres validadores.
+- **Mejoras:** imágenes con paleta (`scripts/png.cjs`) en todas las caras: de 75,5 a 31 MB en el repo. La app del teléfono, de 61 MB con 80 caras a 31 MB con 90. Buscador en
+  Mis caras (`Busqueda.kt`, con sus pruebas; es la primera prueba del módulo `phone`: `./gradlew :phone:test`).
+- **Descubierto:**
+  - Las imágenes con mucha textura son las que más ganan; el control de `png.cjs` compara cuadritos de 4 × 4.
+  - Las primeras compilaciones en una máquina nueva pueden fallar porque el repositorio de Maven frena los pedidos
+    (error 429). Se arregla reintentando al minuto, con `--max-workers=2`.
+  - En `phone` las pruebas corren con `:phone:test` (no existe `testReleaseUnitTest`).
+- **Sin probar en el reloj o el teléfono:** el buscador a mano; el giro del reloj de arena (`angle` de un grupo); el haz del
+  faro (`scaleX` con `pivotX` 0 y 1); las 120 fichitas de Dominó; que las caras viejas se vean igual con la paleta.
