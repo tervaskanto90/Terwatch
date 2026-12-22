@@ -1,0 +1,11 @@
+{
+  "id": "fileteado",
+  "nombre": "Fileteado",
+  "descripcion": "Una chapa de colectivo pintada a mano por un filetero: volutas, flores, sol y cinta celeste y blanca, con la hora en letra de cartel. Cada día de la semana trae su dicho y un brillo de esmalte la recorre cada tanto.",
+  "estilo": "Digital",
+  "acento": "#E8A020",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

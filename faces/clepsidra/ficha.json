@@ -1,0 +1,11 @@
+{
+  "id": "clepsidra",
+  "nombre": "Clepsidra",
+  "descripcion": "Un reloj de arena de bronce plantado en el desierto. La arena tarda un minuto justo en caer y, cuando se termina, se da vuelta solo. Atrás, las dunas cambian con el sol, el atardecer y la luna.",
+  "estilo": "Animada",
+  "acento": "#F0B85C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

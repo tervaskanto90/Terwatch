@@ -1,0 +1,11 @@
+{
+  "id": "domino",
+  "nombre": "Dominó",
+  "descripcion": "La hora con dos fichas de dominó: contá los puntos. En la izquierda la hora y en la derecha los minutos; arriba las decenas y abajo las unidades. Alrededor, sesenta fichitas se van cayendo, una por segundo.",
+  "estilo": "Digital",
+  "acento": "#D8A94E",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "perpetuo",
+  "nombre": "Perpetuo",
+  "descripcion": "Calendario completo de los años 40 en esfera salmón: tres agujitas marcan el día de la semana, la fecha y el mes, y la luna asoma en su ventana como está hoy en el cielo.",
+  "estilo": "Analógica",
+  "acento": "#E5A080",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

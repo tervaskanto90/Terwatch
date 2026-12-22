@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Austral (WFF 4). Cortinas de aurora que ondulan y se reflejan; intensidad por pasos, luna por fase.
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="cielo" x="0" y="0" width="450" height="450"><Image resource="cielo"/></PartImage>
+        <PartImage name="luna" x="-2" y="234" width="84" height="84" alpha="0"><Image resource="luna"/><Transform target="x" value="-2 + (clamp(fract(([HOUR_0_23_MINUTE] + 4.5) / 24) * 2.1818, 0, 1)) * 370"/><Transform target="y" value="234 - sin((clamp(fract(([HOUR_0_23_MINUTE] + 4.5) / 24) * 2.1818, 0, 1)) * 3.14159) * 210"/><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * (90 + 165 * (1 - abs([MOON_PHASE_POSITION] - 14.765) / 14.765))"/></PartImage>
+        <PartImage name="resplandor" x="-40" y="60" width="530" height="250"><Image resource="resplandor"/><Transform target="alpha" value="(190 + sin(([SECOND_MILLISECOND] / 6 + 0) * 6.283185) * 60) * (0.55 + 0.45 * clamp([STEP_PERCENT] / 100, 0, 1))"/></PartImage>
+        <PartImage name="aurora2" x="-35" y="-10" width="520" height="260"><Image resource="aurora2"/><Transform target="x" value="-35 + sin(([SECOND_MILLISECOND] / 30 + 0.2) * 6.283185) * 26"/><Transform target="alpha" value="(175 + sin(([SECOND_MILLISECOND] / 10 + 0.1) * 6.283185) * 80) * (0.55 + 0.45 * clamp([STEP_PERCENT] / 100, 0, 1))"/></PartImage>
+        <PartImage name="aurora1" x="-35" y="20" width="520" height="260"><Image resource="aurora1"/><Transform target="x" value="-35 + sin(([SECOND_MILLISECOND] / 20 + 0) * 6.283185) * 22"/><Transform target="alpha" value="(190 + sin(([SECOND_MILLISECOND] / 6 + 0.4) * 6.283185) * 65) * (0.55 + 0.45 * clamp([STEP_PERCENT] / 100, 0, 1))"/></PartImage>
+        <PartImage name="aurora3" x="-35" y="24" width="520" height="260"><Image resource="aurora3"/><Transform target="x" value="-35 + sin(([SECOND_MILLISECOND] / 15 + 0.6) * 6.283185) * 30"/><Transform target="alpha" value="(150 + sin(([SECOND_MILLISECOND] / 5 + 0.7) * 6.283185) * 105) * (0.55 + 0.45 * clamp([STEP_PERCENT] / 100, 0, 1))"/></PartImage>
+        <Group name="nublado" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="nubes" x="-450" y="30" width="900" height="200"><Image resource="nubes"/><Transform target="x" value="-450 + (fract([SECOND_MILLISECOND] / 60 + 0)) * 450"/></PartImage><Transform target="alpha" value="([WEATHER.CONDITION] == 2 || [WEATHER.CONDITION] == 14 || [WEATHER.CONDITION] == 15 || [WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11 || [WEATHER.CONDITION] == 9) ? 255 : 0"/>
+        </Group>
+        <PartImage name="lago" x="0" y="296" width="450" height="154"><Image resource="lago"/></PartImage>
+        <PartImage name="reflejo2" x="-35" y="296" width="520" height="130"><Image resource="reflejo2"/><Transform target="x" value="-35 + sin(([SECOND_MILLISECOND] / 30 + 0.2) * 6.283185) * 26"/><Transform target="alpha" value="(150 + sin(([SECOND_MILLISECOND] / 10 + 0.1) * 6.283185) * 105) * (0.55 + 0.45 * clamp([STEP_PERCENT] / 100, 0, 1))"/></PartImage>
+        <PartImage name="reflejo1" x="-35" y="296" width="520" height="130"><Image resource="reflejo1"/><Transform target="x" value="-35 + sin(([SECOND_MILLISECOND] / 20 + 0) * 6.283185) * 22"/><Transform target="alpha" value="(160 + sin(([SECOND_MILLISECOND] / 6 + 0.4) * 6.283185) * 95) * (0.55 + 0.45 * clamp([STEP_PERCENT] / 100, 0, 1))"/></PartImage>
+        <PartImage name="monte" x="0" y="190" width="450" height="110"><Image resource="monte"/></PartImage>
+        <PartImage name="orilla" x="0" y="280" width="450" height="170"><Image resource="orilla"/></PartImage>
+        <Group name="nieve_g" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="nieve" x="-15" y="-450" width="480" height="900"><Image resource="nieve"/><Transform target="y" value="-450 + (fract([SECOND_MILLISECOND] / 12 + 0)) * 450"/><Transform target="x" value="-15 + sin(([SECOND_MILLISECOND] / 6 + 0) * 6.283185) * 12"/></PartImage><Transform target="alpha" value="([WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11 || [WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 12) ? 255 : 0"/>
+        </Group>
+        <PartText name="hora_s" x="65" y="54" width="320" height="100" alpha="150"><Text align="CENTER"><Font family="letra" size="92" color="#000000"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText>
+        <PartText name="hora" x="65" y="52" width="320" height="100"><Text align="CENTER"><Font family="letra" size="92" color="#FFFFFF"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText>
+        <PartText name="fecha_s" x="85" y="148" width="280" height="24" alpha="150"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="15" color="#000000" letterSpacing="0.14"><Upper><Template>%s %d<Parameter expression="[DAY_OF_WEEK_F]"/><Parameter expression="[DAY]"/></Template></Upper></Font></Text></PartText>
+        <PartText name="fecha" x="85" y="146" width="280" height="24"><Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="15" color="#E4FFF2" letterSpacing="0.14"><Upper><Template>%s %d<Parameter expression="[DAY_OF_WEEK_F]"/><Parameter expression="[DAY]"/></Template></Upper></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="amb" x="0" y="0" width="450" height="450"><Image resource="amb"/></PartImage>
+        <PartText name="hora_amb" x="65" y="52" width="320" height="100"><Text align="CENTER"><Font family="letra" size="92" color="#BFE8D6"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+    </Scene>
+</WatchFace>

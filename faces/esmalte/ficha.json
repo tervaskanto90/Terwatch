@@ -1,0 +1,11 @@
+{
+  "id": "esmalte",
+  "nombre": "Esmalte",
+  "descripcion": "Esmalte tabicado: hilos de oro soldados uno por uno y vidrio de color entre hilo e hilo. Un sol rojo sobre un mar de escamas que va del celeste al azul noche. El reflejo del cristal sigue a la muñeca.",
+  "estilo": "Analógica",
+  "acento": "#CF2B22",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

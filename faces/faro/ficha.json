@@ -1,0 +1,11 @@
+{
+  "id": "faro",
+  "nombre": "Faro",
+  "descripcion": "Un faro a rayas en una isla del sur. De noche y con niebla se prende y barre el mar; las olas rompen contra la roca y crecen con lluvia, viento o tormenta. El sol y la luna cruzan según la hora.",
+  "estilo": "Animada",
+  "acento": "#E2574A",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}

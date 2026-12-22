@@ -1,0 +1,11 @@
+{
+  "id": "invasion",
+  "nombre": "Invasión",
+  "descripcion": "Una maquinita de los 70 en la muñeca: tres filas de bichos de píxeles marchan de lado a lado y tu nave les dispara. Cada tanda de pasos elimina uno; si llegás a tu meta, casi no queda ninguno. Las vidas son la batería.",
+  "estilo": "Animada",
+  "acento": "#39E6FF",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0"
+}
