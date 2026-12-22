@@ -1,6 +1,6 @@
 # Agente diario de Terwatch
 
-Corre solo una vez por día (tarea programada en la cuenta de Octavio). En cada corrida:
+Corre solo una vez por día (tarea programada). En cada corrida:
 
 - dibuja **10 caras premium nuevas**,
 - hace **una o dos mejoras chicas y terminadas** de la app (de `docs/mejoras.md`),
@@ -12,7 +12,9 @@ de vos, corto, sin palabras técnicas y sin "¿". Estas reglas mandan; si algo d
 
 ## 1. Arranque
 
-1. Si la sesión no trae el repo `tervaskanto90/terwatch`, sumalo con `add_repo` (acceso push) y clonalo.
+1. La tarea corre siempre en la misma sesión, creada con el repo `tervaskanto90/terwatch` y permiso para guardar. Si el
+   repo no está, clonalo. Antes de dibujar nada, probá que se pueda guardar con
+   `git push --dry-run origin HEAD:refs/heads/claude/agente-terwatch`: si lo rechaza, avisale a Octavio y no sigas.
 2. Rama de trabajo: **`claude/agente-terwatch`**, siempre la misma (Octavio la autorizó para este agente).
    ```bash
    git fetch origin

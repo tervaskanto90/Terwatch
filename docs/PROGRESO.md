@@ -326,3 +326,11 @@
   por día crece unos 6 MB diarios: achicarla es lo primero de la lista.
 - **Pendiente:** que la PC tenga instalada la publicación automática; si no, lo del agente se acumula sin publicarse
   (el agente avisa si pasa más de un día).
+
+## 2026-12-22 — por qué el agente no hizo nada
+- **Qué pasó:** la tarea abría cada noche una sesión nueva sin el repo asignado. Podía leerlo (es público) pero no
+  guardar, y ahí no existe `add_repo`: frenó en un minuto, sin caras ni mejoras.
+- **Arreglo:** una sesión fija creada con el repo y la rama `claude/agente-terwatch`, y la tarea programada apunta a
+  esa sesión. `docs/AGENTE.md` pide probar que se puede guardar antes de empezar.
+- **Sin resolver:** desde la 1.4.0 (19/12) la PC no juntó en `main` las ramas nuevas en GitHub. Hay que ver
+  `~/.local/state/terwatch/autopublicar.log` en la PC.
