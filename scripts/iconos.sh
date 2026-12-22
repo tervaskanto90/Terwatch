@@ -3,7 +3,7 @@
 # agregalo a ICONOS (nombre de lucide.dev/icons) y corré esto. Necesita Node y npm.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-ICONOS="settings chevron-left watch check x trash-2 refresh-cw download moon sun bluetooth-off circle-alert info"
+ICONOS="settings chevron-left watch check x trash-2 refresh-cw download moon sun bluetooth-off circle-alert info search"
 VERSION=${LUCIDE:-1.93.0}
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 (cd "$tmp" && npm pack "lucide-static@$VERSION" --silent >/dev/null && tar xzf lucide-static-*.tgz)

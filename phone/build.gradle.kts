@@ -64,4 +64,5 @@ dependencies {
     implementation(libs.lifecycle.viewmodel.compose)
     implementation(libs.play.services.wearable)
     implementation(libs.coroutines.play.services)
+    testImplementation(libs.junit)
 }

@@ -70,4 +70,8 @@ object Lucide {
         "M12 16v-4",
         "M12 8h.01",
     )
+    val search = listOf(
+        "m21 21-4.34-4.34",
+        "M3 11a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z",
+    )
 }

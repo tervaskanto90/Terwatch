@@ -34,6 +34,14 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items as itemsDeFila
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -109,13 +117,15 @@ fun MisCaras(
     grilla: LazyGridState,
     filtro: String?,
     filtrar: (String?) -> Unit,
+    busqueda: String,
+    buscar: (String) -> Unit,
     instalar: () -> Unit,
     abrir: (Cara) -> Unit,
     ajustes: () -> Unit,
 ) {
     val actual = enReloj(conexion)
     val estilos = remember(catalogo) { catalogo.caras.groupingBy { it.estilo }.eachCount().entries.sortedByDescending { it.value } }
-    val caras = remember(catalogo, filtro) { if (filtro == null) catalogo.caras else catalogo.caras.filter { it.estilo == filtro } }
+    val caras = remember(catalogo, filtro, busqueda) { buscarCaras(catalogo.caras, busqueda, filtro) }
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         state = grilla,
@@ -153,6 +163,7 @@ fun MisCaras(
         item(span = { GridItemSpan(2) }, key = "filtros", contentType = "filtros") {
             Column(Modifier.padding(top = TerEspacio.e2), verticalArrangement = Arrangement.spacedBy(TerEspacio.e3)) {
                 Kicker("MIS CARAS · ${caras.size}")
+                Buscador(busqueda, buscar)
                 if (estilos.size > 1) {
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(TerEspacio.e2)) {
                         item(key = "todas") {
@@ -171,6 +182,14 @@ fun MisCaras(
                 }
             }
         }
+        if (caras.isEmpty()) {
+            item(span = { GridItemSpan(2) }, key = "nada", contentType = "nada") {
+                Texto(
+                    if (filtro == null) "No hay caras con eso. Probá con otra palabra." else "No hay caras con eso en ${plural(filtro)}. Probá en Todas.",
+                    estilo = Ter.tipo.chico, color = TerColor.texto2,
+                )
+            }
+        }
         items(caras, key = { it.id }, contentType = { "cara" }) { cara ->
             val esLaDelReloj = actual?.paquete == cara.paquete
             Column(
@@ -187,6 +206,38 @@ fun MisCaras(
             }
         }
     }
+}
+
+/** Campo para buscar caras mientras se escribe, con una cruz para borrar. */
+@Composable
+private fun Buscador(texto: String, cambiar: (String) -> Unit) {
+    val foco = LocalFocusManager.current
+    BasicTextField(
+        value = texto,
+        onValueChange = cambiar,
+        modifier = Modifier.fillMaxWidth().semantics { contentDescription = "Buscar caras" },
+        textStyle = Ter.tipo.cuerpo.copy(color = TerColor.texto),
+        singleLine = true,
+        cursorBrush = SolidColor(TerColor.acento),
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        keyboardActions = KeyboardActions(onSearch = { foco.clearFocus() }),
+        decorationBox = { campo ->
+            Row(
+                Modifier.fillMaxWidth().height(TerControl.toque).background(TerColor.superficie).padding(start = TerEspacio.e3),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icono(Lucide.search, tamano = 20.dp, color = TerColor.texto2)
+                Spacer(Modifier.width(TerEspacio.e2))
+                Box(Modifier.weight(1f)) {
+                    if (texto.isEmpty()) Texto("Buscar por nombre o tema", color = TerColor.texto2, maxLineas = 1)
+                    campo()
+                }
+                if (texto.isNotEmpty()) {
+                    Boton(null, { cambiar("") }, variante = Variante.Fantasma, tamano = TerControl.medio, icono = Lucide.x, descripcion = "Borrar la búsqueda")
+                }
+            }
+        },
+    )
 }
 
 @Composable

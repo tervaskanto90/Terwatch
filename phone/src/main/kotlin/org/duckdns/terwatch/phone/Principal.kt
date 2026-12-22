@@ -105,6 +105,7 @@ private fun App(modelo: Modelo) {
     // Se guardan acá (y no en Mis caras) para que al volver de una ficha la lista siga donde estaba.
     val grilla = rememberLazyGridState()
     var filtro by rememberSaveable { mutableStateOf<String?>(null) }
+    var busqueda by rememberSaveable { mutableStateOf("") }
 
     val a = aplicacion
     val cara = ruta?.let { modelo.catalogo.cara(it) }
@@ -116,7 +117,7 @@ private fun App(modelo: Modelo) {
     }
     when (destino) {
         is Destino.Aplicando -> BackHandler { modelo.cerrarAplicacion() }
-        Destino.Inicio -> Unit
+        Destino.Inicio -> BackHandler(enabled = busqueda.isNotEmpty()) { busqueda = "" }
         else -> BackHandler { ruta = null }
     }
 
@@ -146,6 +147,7 @@ private fun App(modelo: Modelo) {
                         is Destino.Ficha -> Ficha(d.cara, modelo.catalogo, conexion, aplicar = { modelo.aplicar(d.cara) }, volver = { ruta = null })
                         Destino.Inicio -> MisCaras(
                             modelo.catalogo, conexion, novedad, grilla, filtro, filtrar = { filtro = it },
+                            busqueda = busqueda, buscar = { busqueda = it },
                             instalar = modelo::instalarNovedad, abrir = { ruta = it.id }, ajustes = { ruta = "ajustes" },
                         )
                     }
