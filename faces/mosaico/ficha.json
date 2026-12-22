@@ -1,0 +1,12 @@
+{
+  "id": "mosaico",
+  "nombre": "Mosaico",
+  "descripcion": "Un piso romano en la muñeca: miles de piedritas colocadas una por una forman un sol con cara, rayos de fuego y una guarda de olas. Las horas son de vidrio dorado.",
+  "estilo": "Analógica",
+  "acento": "#E0A53A",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-22"
+}

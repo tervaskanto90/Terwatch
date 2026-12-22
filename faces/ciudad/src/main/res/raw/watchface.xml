@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ciudad (WFF 4). Cifras de 5 × 7 ventanas (imagen por número); luces por tandas según la hora.
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="dia" x="0" y="0" width="450" height="400"><Image resource="dia"/></PartImage>
+        <PartImage name="ocaso" x="0" y="0" width="450" height="400" alpha="0"><Image resource="ocaso"/><Transform target="alpha" value="(clamp(1 - abs([HOUR_0_23_MINUTE] - 6.5), 0, 1) + clamp(1 - abs([HOUR_0_23_MINUTE] - 19.5), 0, 1)) * 255"/></PartImage>
+        <PartImage name="noche" x="0" y="0" width="450" height="400" alpha="0"><Image resource="noche"/><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/></PartImage>
+        <PartImage name="sol" x="-15" y="185" width="110" height="110" alpha="0"><Image resource="sol"/><Transform target="x" value="-15 + (clamp(([HOUR_0_23_MINUTE] - 6.5) / 13, 0, 1)) * 370"/><Transform target="y" value="185 - sin((clamp(([HOUR_0_23_MINUTE] - 6.5) / 13, 0, 1)) * 3.14159) * 188"/><Transform target="alpha" value="clamp((clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1)) + (clamp(1 - abs([HOUR_0_23_MINUTE] - 6.5), 0, 1) + clamp(1 - abs([HOUR_0_23_MINUTE] - 19.5), 0, 1)), 0, 1) * 255"/></PartImage>
+        <PartImage name="luna" x="-10" y="190" width="100" height="100" alpha="0"><Image resource="luna"/><Transform target="x" value="-10 + (clamp(fract(([HOUR_0_23_MINUTE] + 4.5) / 24) * 2.1818, 0, 1)) * 370"/><Transform target="y" value="190 - sin((clamp(fract(([HOUR_0_23_MINUTE] + 4.5) / 24) * 2.1818, 0, 1)) * 3.14159) * 188"/><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/></PartImage>
+        <Group name="nubes_g" x="0" y="0" width="450" height="450">
+        <PartImage name="nubes" x="-450" y="24" width="900" height="110"><Image resource="nubes"/><Transform target="x" value="-450 + (fract(([MINUTE_SECOND] + [MILLISECOND] / 60000) / 3 + 0)) * 450"/></PartImage><Transform target="alpha" value="220 - (1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 180"/>
+        </Group>
+        <Group name="gris" x="0" y="0" width="450" height="450" alpha="0">
+        <PartDraw name="gris_r" x="0" y="0" width="450" height="400"><Rectangle x="0" y="0" width="450" height="400"><Fill color="#B86A7686"/></Rectangle></PartDraw><Transform target="alpha" value="([WEATHER.CONDITION] == 2 || [WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11 || [WEATHER.CONDITION] == 9) ? 255 : 0"/>
+        </Group>
+        <Group name="gn" x="0" y="0" width="450" height="450" alpha="0">
+        <Group name="gris_n" x="0" y="0" width="450" height="450" alpha="0">
+        <PartDraw name="gris_nr" x="0" y="0" width="450" height="400"><Rectangle x="0" y="0" width="450" height="400"><Fill color="#A8080C1E"/></Rectangle></PartDraw><Transform target="alpha" value="([WEATHER.CONDITION] == 2 || [WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11 || [WEATHER.CONDITION] == 9) ? 255 : 0"/>
+        </Group><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/>
+        </Group>
+        <PartDraw name="rayo" x="0" y="0" width="450" height="400" alpha="0"><Rectangle x="0" y="0" width="450" height="400"><Fill color="#EAF1FF"/></Rectangle><Transform target="alpha" value="([WEATHER.CONDITION] == 9) ? clamp(clamp(sin(([SECOND_MILLISECOND] / 10 + 0) * 6.283185) * 60 - 59, 0, 1) + clamp(sin(([SECOND_MILLISECOND] / 10 + 0.035) * 6.283185) * 90 - 89, 0, 1) * 0.7 + clamp(sin(([SECOND_MILLISECOND] / 15 + 0.4) * 6.283185) * 80 - 79, 0, 1) * 0.8, 0, 1) * 200 : 0"/></PartDraw>
+        <PartImage name="fondo" x="0" y="0" width="450" height="450"><Image resource="fondo"/></PartImage>
+        <PartImage name="fondo_ocaso" x="0" y="0" width="450" height="450" alpha="0"><Image resource="fondo_ocaso"/><Transform target="alpha" value="(clamp(1 - abs([HOUR_0_23_MINUTE] - 6.5), 0, 1) + clamp(1 - abs([HOUR_0_23_MINUTE] - 19.5), 0, 1)) * 255"/></PartImage>
+        <PartImage name="fondo_noche" x="0" y="0" width="450" height="450" alpha="0"><Image resource="fondo_noche"/><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/></PartImage>
+        <PartImage name="luces0" x="0" y="0" width="450" height="450" alpha="0"><Image resource="luces0"/><Transform target="alpha" value="clamp((([HOUR_0_23_MINUTE] + ([HOUR_0_23_MINUTE] >= 12 ? 0 : 24)) - 18.5) * 2, 0, 1) * clamp((30 - ([HOUR_0_23_MINUTE] + ([HOUR_0_23_MINUTE] >= 12 ? 0 : 24))) * 2, 0, 1) * 255"/></PartImage>
+        <PartImage name="luces1" x="0" y="0" width="450" height="450" alpha="0"><Image resource="luces1"/><Transform target="alpha" value="clamp((([HOUR_0_23_MINUTE] + ([HOUR_0_23_MINUTE] >= 12 ? 0 : 24)) - 19.2) * 2, 0, 1) * clamp((26.5 - ([HOUR_0_23_MINUTE] + ([HOUR_0_23_MINUTE] >= 12 ? 0 : 24))) * 2, 0, 1) * 255"/></PartImage>
+        <PartImage name="luces2" x="0" y="0" width="450" height="450" alpha="0"><Image resource="luces2"/><Transform target="alpha" value="clamp((([HOUR_0_23_MINUTE] + ([HOUR_0_23_MINUTE] >= 12 ? 0 : 24)) - 19.9) * 2, 0, 1) * clamp((25 - ([HOUR_0_23_MINUTE] + ([HOUR_0_23_MINUTE] >= 12 ? 0 : 24))) * 2, 0, 1) * 255"/></PartImage>
+        <PartImage name="luces3" x="0" y="0" width="450" height="450" alpha="0"><Image resource="luces3"/><Transform target="alpha" value="clamp((([HOUR_0_23_MINUTE] + ([HOUR_0_23_MINUTE] >= 12 ? 0 : 24)) - 20.6) * 2, 0, 1) * clamp((23.3 - ([HOUR_0_23_MINUTE] + ([HOUR_0_23_MINUTE] >= 12 ? 0 : 24))) * 2, 0, 1) * 255"/></PartImage>
+        <PartImage name="torres" x="0" y="0" width="450" height="450"><Image resource="torres"/></PartImage>
+        <PartImage name="torres_noche" x="0" y="0" width="450" height="450" alpha="0"><Image resource="torres_noche"/><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/></PartImage>
+        <PartImage name="v0_0" x="42" y="138" width="90" height="146" alpha="0"><Image resource="n0"/><Transform target="alpha" value="(floor([HOUR_0_23] / 10)) == 0 ? 255 : 0"/></PartImage>
+        <PartImage name="v0_1" x="42" y="138" width="90" height="146" alpha="0"><Image resource="n1"/><Transform target="alpha" value="(floor([HOUR_0_23] / 10)) == 1 ? 255 : 0"/></PartImage>
+        <PartImage name="v0_2" x="42" y="138" width="90" height="146" alpha="0"><Image resource="n2"/><Transform target="alpha" value="(floor([HOUR_0_23] / 10)) == 2 ? 255 : 0"/></PartImage>
+        <PartImage name="v1_0" x="132" y="120" width="90" height="146" alpha="0"><Image resource="n0"/><Transform target="alpha" value="([HOUR_0_23] % 10) == 0 ? 255 : 0"/></PartImage>
+        <PartImage name="v1_1" x="132" y="120" width="90" height="146" alpha="0"><Image resource="n1"/><Transform target="alpha" value="([HOUR_0_23] % 10) == 1 ? 255 : 0"/></PartImage>
+        <PartImage name="v1_2" x="132" y="120" width="90" height="146" alpha="0"><Image resource="n2"/><Transform target="alpha" value="([HOUR_0_23] % 10) == 2 ? 255 : 0"/></PartImage>
+        <PartImage name="v1_3" x="132" y="120" width="90" height="146" alpha="0"><Image resource="n3"/><Transform target="alpha" value="([HOUR_0_23] % 10) == 3 ? 255 : 0"/></PartImage>
+        <PartImage name="v1_4" x="132" y="120" width="90" height="146" alpha="0"><Image resource="n4"/><Transform target="alpha" value="([HOUR_0_23] % 10) == 4 ? 255 : 0"/></PartImage>
+        <PartImage name="v1_5" x="132" y="120" width="90" height="146" alpha="0"><Image resource="n5"/><Transform target="alpha" value="([HOUR_0_23] % 10) == 5 ? 255 : 0"/></PartImage>
+        <PartImage name="v1_6" x="132" y="120" width="90" height="146" alpha="0"><Image resource="n6"/><Transform target="alpha" value="([HOUR_0_23] % 10) == 6 ? 255 : 0"/></PartImage>
+        <PartImage name="v1_7" x="132" y="120" width="90" height="146" alpha="0"><Image resource="n7"/><Transform target="alpha" value="([HOUR_0_23] % 10) == 7 ? 255 : 0"/></PartImage>
+        <PartImage name="v1_8" x="132" y="120" width="90" height="146" alpha="0"><Image resource="n8"/><Transform target="alpha" value="([HOUR_0_23] % 10) == 8 ? 255 : 0"/></PartImage>
+        <PartImage name="v1_9" x="132" y="120" width="90" height="146" alpha="0"><Image resource="n9"/><Transform target="alpha" value="([HOUR_0_23] % 10) == 9 ? 255 : 0"/></PartImage>
+        <PartImage name="v2_0" x="230" y="112" width="90" height="146" alpha="0"><Image resource="n0"/><Transform target="alpha" value="(floor([MINUTE] / 10)) == 0 ? 255 : 0"/></PartImage>
+        <PartImage name="v2_1" x="230" y="112" width="90" height="146" alpha="0"><Image resource="n1"/><Transform target="alpha" value="(floor([MINUTE] / 10)) == 1 ? 255 : 0"/></PartImage>
+        <PartImage name="v2_2" x="230" y="112" width="90" height="146" alpha="0"><Image resource="n2"/><Transform target="alpha" value="(floor([MINUTE] / 10)) == 2 ? 255 : 0"/></PartImage>
+        <PartImage name="v2_3" x="230" y="112" width="90" height="146" alpha="0"><Image resource="n3"/><Transform target="alpha" value="(floor([MINUTE] / 10)) == 3 ? 255 : 0"/></PartImage>
+        <PartImage name="v2_4" x="230" y="112" width="90" height="146" alpha="0"><Image resource="n4"/><Transform target="alpha" value="(floor([MINUTE] / 10)) == 4 ? 255 : 0"/></PartImage>
+        <PartImage name="v2_5" x="230" y="112" width="90" height="146" alpha="0"><Image resource="n5"/><Transform target="alpha" value="(floor([MINUTE] / 10)) == 5 ? 255 : 0"/></PartImage>
+        <PartImage name="v3_0" x="320" y="134" width="90" height="146" alpha="0"><Image resource="n0"/><Transform target="alpha" value="([MINUTE] % 10) == 0 ? 255 : 0"/></PartImage>
+        <PartImage name="v3_1" x="320" y="134" width="90" height="146" alpha="0"><Image resource="n1"/><Transform target="alpha" value="([MINUTE] % 10) == 1 ? 255 : 0"/></PartImage>
+        <PartImage name="v3_2" x="320" y="134" width="90" height="146" alpha="0"><Image resource="n2"/><Transform target="alpha" value="([MINUTE] % 10) == 2 ? 255 : 0"/></PartImage>
+        <PartImage name="v3_3" x="320" y="134" width="90" height="146" alpha="0"><Image resource="n3"/><Transform target="alpha" value="([MINUTE] % 10) == 3 ? 255 : 0"/></PartImage>
+        <PartImage name="v3_4" x="320" y="134" width="90" height="146" alpha="0"><Image resource="n4"/><Transform target="alpha" value="([MINUTE] % 10) == 4 ? 255 : 0"/></PartImage>
+        <PartImage name="v3_5" x="320" y="134" width="90" height="146" alpha="0"><Image resource="n5"/><Transform target="alpha" value="([MINUTE] % 10) == 5 ? 255 : 0"/></PartImage>
+        <PartImage name="v3_6" x="320" y="134" width="90" height="146" alpha="0"><Image resource="n6"/><Transform target="alpha" value="([MINUTE] % 10) == 6 ? 255 : 0"/></PartImage>
+        <PartImage name="v3_7" x="320" y="134" width="90" height="146" alpha="0"><Image resource="n7"/><Transform target="alpha" value="([MINUTE] % 10) == 7 ? 255 : 0"/></PartImage>
+        <PartImage name="v3_8" x="320" y="134" width="90" height="146" alpha="0"><Image resource="n8"/><Transform target="alpha" value="([MINUTE] % 10) == 8 ? 255 : 0"/></PartImage>
+        <PartImage name="v3_9" x="320" y="134" width="90" height="146" alpha="0"><Image resource="n9"/><Transform target="alpha" value="([MINUTE] % 10) == 9 ? 255 : 0"/></PartImage>
+        <PartDraw name="b1" x="169" y="43" width="14" height="14"><Ellipse x="0" y="0" width="14" height="14"><Fill color="#55FF3B30"/></Ellipse><Ellipse x="4" y="4" width="6" height="6"><Fill color="#FFFF5A4A"/></Ellipse><Transform target="alpha" value="clamp(sin(([SECOND_MILLISECOND] / 2 + 0) * 6.283185) * 4, 0, 1) * 255"/></PartDraw>
+        <PartDraw name="b2" x="357" y="73" width="14" height="14"><Ellipse x="0" y="0" width="14" height="14"><Fill color="#55FF3B30"/></Ellipse><Ellipse x="4" y="4" width="6" height="6"><Fill color="#FFFF5A4A"/></Ellipse><Transform target="alpha" value="clamp(sin(([SECOND_MILLISECOND] / 2 + 0.5) * 6.283185) * 4, 0, 1) * 255"/></PartDraw>
+        <PartImage name="avenida" x="0" y="340" width="450" height="110"><Image resource="avenida"/></PartImage>
+        <PartImage name="avenida_noche" x="0" y="340" width="450" height="110" alpha="0"><Image resource="avenida_noche"/><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/></PartImage>
+        <Group name="auto2_g" x="470" y="362" width="64" height="28">
+        <PartImage name="auto2" x="0" y="0" width="64" height="28"><Image resource="auto2"/></PartImage>
+        <PartImage name="auto2_f" x="-83" y="3" width="90" height="30" alpha="0"><Image resource="faro_i"/><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/></PartImage><Transform target="x" value="470 + (fract([SECOND_MILLISECOND] / 10 + 0.1)) * -560"/>
+        </Group>
+        <Group name="auto3_g" x="470" y="362" width="64" height="28">
+        <PartImage name="auto3" x="0" y="0" width="64" height="28"><Image resource="auto3"/></PartImage>
+        <PartImage name="auto3_f" x="-83" y="3" width="90" height="30" alpha="0"><Image resource="faro_i"/><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/></PartImage><Transform target="x" value="470 + (fract([SECOND_MILLISECOND] / 10 + 0.55)) * -560"/>
+        </Group>
+        <Group name="auto0_g" x="-90" y="396" width="64" height="28">
+        <PartImage name="auto0" x="0" y="0" width="64" height="28"><Image resource="auto0"/></PartImage>
+        <PartImage name="auto0_f" x="57" y="3" width="90" height="30" alpha="0"><Image resource="faro_d"/><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/></PartImage><Transform target="x" value="-90 + (fract([SECOND_MILLISECOND] / 6 + 0.35)) * 560"/>
+        </Group>
+        <Group name="auto1_g" x="-90" y="396" width="64" height="28">
+        <PartImage name="auto1" x="0" y="0" width="64" height="28"><Image resource="auto1"/></PartImage>
+        <PartImage name="auto1_f" x="57" y="3" width="90" height="30" alpha="0"><Image resource="faro_d"/><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/></PartImage><Transform target="x" value="-90 + (fract([SECOND_MILLISECOND] / 12 + 0.8)) * 560"/>
+        </Group>
+        <Group name="lluvia_g" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="lluvia" x="0" y="-450" width="450" height="900"><Image resource="lluvia"/><Transform target="y" value="-450 + (fract([SECOND_MILLISECOND] / 1 + 0)) * 450"/></PartImage><Transform target="alpha" value="([WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 9) ? 255 : 0"/>
+        </Group>
+        <Group name="nieve_g" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="nieve" x="0" y="-450" width="450" height="900"><Image resource="nieve"/><Transform target="y" value="-450 + (fract([SECOND_MILLISECOND] / 10 + 0)) * 450"/></PartImage><Transform target="alpha" value="([WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11) ? 255 : 0"/>
+        </Group><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="amb" x="0" y="0" width="450" height="450"><Image resource="amb"/></PartImage>
+        <PartImage name="w0_0" x="42" y="138" width="90" height="146" alpha="0"><Image resource="a0"/><Transform target="alpha" value="(floor([HOUR_0_23] / 10)) == 0 ? 255 : 0"/></PartImage>
+        <PartImage name="w0_1" x="42" y="138" width="90" height="146" alpha="0"><Image resource="a1"/><Transform target="alpha" value="(floor([HOUR_0_23] / 10)) == 1 ? 255 : 0"/></PartImage>
+        <PartImage name="w0_2" x="42" y="138" width="90" height="146" alpha="0"><Image resource="a2"/><Transform target="alpha" value="(floor([HOUR_0_23] / 10)) == 2 ? 255 : 0"/></PartImage>
+        <PartImage name="w1_0" x="132" y="120" width="90" height="146" alpha="0"><Image resource="a0"/><Transform target="alpha" value="([HOUR_0_23] % 10) == 0 ? 255 : 0"/></PartImage>
+        <PartImage name="w1_1" x="132" y="120" width="90" height="146" alpha="0"><Image resource="a1"/><Transform target="alpha" value="([HOUR_0_23] % 10) == 1 ? 255 : 0"/></PartImage>
+        <PartImage name="w1_2" x="132" y="120" width="90" height="146" alpha="0"><Image resource="a2"/><Transform target="alpha" value="([HOUR_0_23] % 10) == 2 ? 255 : 0"/></PartImage>
+        <PartImage name="w1_3" x="132" y="120" width="90" height="146" alpha="0"><Image resource="a3"/><Transform target="alpha" value="([HOUR_0_23] % 10) == 3 ? 255 : 0"/></PartImage>
+        <PartImage name="w1_4" x="132" y="120" width="90" height="146" alpha="0"><Image resource="a4"/><Transform target="alpha" value="([HOUR_0_23] % 10) == 4 ? 255 : 0"/></PartImage>
+        <PartImage name="w1_5" x="132" y="120" width="90" height="146" alpha="0"><Image resource="a5"/><Transform target="alpha" value="([HOUR_0_23] % 10) == 5 ? 255 : 0"/></PartImage>
+        <PartImage name="w1_6" x="132" y="120" width="90" height="146" alpha="0"><Image resource="a6"/><Transform target="alpha" value="([HOUR_0_23] % 10) == 6 ? 255 : 0"/></PartImage>
+        <PartImage name="w1_7" x="132" y="120" width="90" height="146" alpha="0"><Image resource="a7"/><Transform target="alpha" value="([HOUR_0_23] % 10) == 7 ? 255 : 0"/></PartImage>
+        <PartImage name="w1_8" x="132" y="120" width="90" height="146" alpha="0"><Image resource="a8"/><Transform target="alpha" value="([HOUR_0_23] % 10) == 8 ? 255 : 0"/></PartImage>
+        <PartImage name="w1_9" x="132" y="120" width="90" height="146" alpha="0"><Image resource="a9"/><Transform target="alpha" value="([HOUR_0_23] % 10) == 9 ? 255 : 0"/></PartImage>
+        <PartImage name="w2_0" x="230" y="112" width="90" height="146" alpha="0"><Image resource="a0"/><Transform target="alpha" value="(floor([MINUTE] / 10)) == 0 ? 255 : 0"/></PartImage>
+        <PartImage name="w2_1" x="230" y="112" width="90" height="146" alpha="0"><Image resource="a1"/><Transform target="alpha" value="(floor([MINUTE] / 10)) == 1 ? 255 : 0"/></PartImage>
+        <PartImage name="w2_2" x="230" y="112" width="90" height="146" alpha="0"><Image resource="a2"/><Transform target="alpha" value="(floor([MINUTE] / 10)) == 2 ? 255 : 0"/></PartImage>
+        <PartImage name="w2_3" x="230" y="112" width="90" height="146" alpha="0"><Image resource="a3"/><Transform target="alpha" value="(floor([MINUTE] / 10)) == 3 ? 255 : 0"/></PartImage>
+        <PartImage name="w2_4" x="230" y="112" width="90" height="146" alpha="0"><Image resource="a4"/><Transform target="alpha" value="(floor([MINUTE] / 10)) == 4 ? 255 : 0"/></PartImage>
+        <PartImage name="w2_5" x="230" y="112" width="90" height="146" alpha="0"><Image resource="a5"/><Transform target="alpha" value="(floor([MINUTE] / 10)) == 5 ? 255 : 0"/></PartImage>
+        <PartImage name="w3_0" x="320" y="134" width="90" height="146" alpha="0"><Image resource="a0"/><Transform target="alpha" value="([MINUTE] % 10) == 0 ? 255 : 0"/></PartImage>
+        <PartImage name="w3_1" x="320" y="134" width="90" height="146" alpha="0"><Image resource="a1"/><Transform target="alpha" value="([MINUTE] % 10) == 1 ? 255 : 0"/></PartImage>
+        <PartImage name="w3_2" x="320" y="134" width="90" height="146" alpha="0"><Image resource="a2"/><Transform target="alpha" value="([MINUTE] % 10) == 2 ? 255 : 0"/></PartImage>
+        <PartImage name="w3_3" x="320" y="134" width="90" height="146" alpha="0"><Image resource="a3"/><Transform target="alpha" value="([MINUTE] % 10) == 3 ? 255 : 0"/></PartImage>
+        <PartImage name="w3_4" x="320" y="134" width="90" height="146" alpha="0"><Image resource="a4"/><Transform target="alpha" value="([MINUTE] % 10) == 4 ? 255 : 0"/></PartImage>
+        <PartImage name="w3_5" x="320" y="134" width="90" height="146" alpha="0"><Image resource="a5"/><Transform target="alpha" value="([MINUTE] % 10) == 5 ? 255 : 0"/></PartImage>
+        <PartImage name="w3_6" x="320" y="134" width="90" height="146" alpha="0"><Image resource="a6"/><Transform target="alpha" value="([MINUTE] % 10) == 6 ? 255 : 0"/></PartImage>
+        <PartImage name="w3_7" x="320" y="134" width="90" height="146" alpha="0"><Image resource="a7"/><Transform target="alpha" value="([MINUTE] % 10) == 7 ? 255 : 0"/></PartImage>
+        <PartImage name="w3_8" x="320" y="134" width="90" height="146" alpha="0"><Image resource="a8"/><Transform target="alpha" value="([MINUTE] % 10) == 8 ? 255 : 0"/></PartImage>
+        <PartImage name="w3_9" x="320" y="134" width="90" height="146" alpha="0"><Image resource="a9"/><Transform target="alpha" value="([MINUTE] % 10) == 9 ? 255 : 0"/></PartImage><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+    </Scene>
+</WatchFace>

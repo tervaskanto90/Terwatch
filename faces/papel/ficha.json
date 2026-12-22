@@ -1,0 +1,12 @@
+{
+  "id": "papel",
+  "nombre": "Papel",
+  "descripcion": "Un paisaje de cartulina calada: sol rojo, sierras y grullas plegadas, con la sombra de cada capa sobre la de atrás. Al mover la muñeca, las hojas del frente se corren y aparece la profundidad.",
+  "estilo": "Analógica",
+  "acento": "#E4685E",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-22"
+}

@@ -60,7 +60,9 @@ async function main() {
     // La ficha conserva la versión que tenga (se sube a mano al cambiar la cara).
     const rutaFicha = path.join(dir, "ficha.json");
     const previa = fs.existsSync(rutaFicha) ? JSON.parse(fs.readFileSync(rutaFicha, "utf8")) : {};
-    const ficha = { id, ...r.ficha, complicaciones: 0, ambiente: true, version: previa.version || 1, versionNombre: previa.versionNombre || "1.0" };
+    // "agregada": el día en que se sumó, sólo en las caras nuevas (lo usa el teléfono para marcar las nuevas).
+    const agregada = previa.id ? previa.agregada : new Date().toISOString().slice(0, 10);
+    const ficha = { id, ...r.ficha, complicaciones: 0, ambiente: true, version: previa.version || 1, versionNombre: previa.versionNombre || "1.0", agregada };
     fs.writeFileSync(rutaFicha, JSON.stringify(ficha, null, 2) + "\n");
     fs.rmSync(path.join(res, "font"), { recursive: true, force: true });
     for (const [familia, f] of Object.entries(r.fuentes || {})) {

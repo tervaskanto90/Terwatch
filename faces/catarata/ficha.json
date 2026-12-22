@@ -1,0 +1,12 @@
+{
+  "id": "catarata",
+  "nombre": "Cataratas",
+  "descripcion": "Saltos de agua en la selva colorada que caen sin parar. Con sol aparece el arcoíris y cada tanto cruza un tucán; cuando llueve de verdad el río crece, y de noche todo queda bajo la luna.",
+  "estilo": "Animada",
+  "acento": "#4F9D88",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-22"
+}

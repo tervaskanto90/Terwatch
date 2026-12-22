@@ -1,0 +1,12 @@
+{
+  "id": "ciudad",
+  "nombre": "Ciudad",
+  "descripcion": "La hora escrita con ventanas prendidas en cuatro torres. Alrededor vive la ciudad: autos por la avenida, sol y luna, lluvia de verdad, y las luces que se prenden de a poco al anochecer y se apagan de madrugada.",
+  "estilo": "Animada",
+  "acento": "#FFC46B",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-22"
+}

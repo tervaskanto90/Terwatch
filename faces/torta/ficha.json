@@ -1,0 +1,12 @@
+{
+  "id": "torta",
+  "nombre": "Torta",
+  "descripcion": "Una torta de cumpleaños con la hora escrita en crema. Las diez velitas son la batería: a medida que baja se van apagando y queda el humito, y el cuarto se pone más oscuro.",
+  "estilo": "Animada",
+  "acento": "#FF6F91",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-22"
+}

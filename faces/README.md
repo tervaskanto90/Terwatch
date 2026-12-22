@@ -113,6 +113,16 @@ marcas ni logos: cada una lleva su propio nombre en la esfera.
 | `invasion` | Animada | Maquinita de píxeles: los pasos eliminan bichos y la batería son las vidas. |
 | `domino` | Digital | Cada mitad de ficha es una cifra; sesenta fichitas caen, una por segundo. |
 | `fileteado` | Digital | Fileteado porteño con un dicho por día de la semana. |
+| `nacar` | Analógica | Madreperla calculada, ciruelo en flor pintado y brillantes en bisel y horas. |
+| `mosaico` | Analógica | Piso romano: teselas en anillos; el dibujo sale del ángulo y el radio. |
+| `soga` | Analógica | "Talabartero": cuero repujado, costura de tiento, tachas de plata y agujas facón. |
+| `papel` | Analógica | Cartulina calada en capas que se corren con la muñeca (`Gyro`). |
+| `tren` | Animada | Ventanilla con paisaje en cintas a distinta velocidad; gotas en el vidrio si llueve. |
+| `catarata` | Animada | "Cataratas": el agua va debajo de la barranca calada; arcoíris con sol, crecida con lluvia. |
+| `ciudad` | Animada | Cada cifra son ventanas prendidas de una torre; las luces del fondo van por tandas según la hora. |
+| `cancha` | Animada | El tablero es la hora; la pelota va de pase en pase y hay gol en cada hora en punto. |
+| `robot` | Animada | Un ojo es la hora y el otro los minutos; parpadea, se duerme de noche y la boca es la batería. |
+| `torta` | Animada | La hora en crema; diez velitas que se apagan con la batería. |
 
 Las letras de las caras son de Google Fonts, todas con licencia SIL Open Font License 1.1 (se pueden meter recortadas en
 una app): Cormorant Garamond, Barlow, Saira Condensed, IBM Plex Sans Condensed, Jost, Outfit, VT323, Share Tech Mono,
@@ -201,6 +211,7 @@ la inclinación de la muñeca. Todo sale de cuentas del formato (no hay video ni
 | `acento` | Color (`#RRGGBB`) del botón principal y del aro del preview en la ficha de esta cara. |
 | `complicaciones` | Cuántas tiene (por ahora todas 0). |
 | `ambiente` | Si tiene modo ambiente propio. |
+| `agregada` | El día en que se sumó (`AAAA-MM-DD`). La pone el taller en las caras nuevas; las primeras 80 no la tienen. |
 | `version`, `versionNombre` | **Subí `version` en 1 cada vez que cambies la cara**: así el teléfono sabe que tiene que actualizarla en el reloj. |
 
 ## Reglas que chequea compilar.sh

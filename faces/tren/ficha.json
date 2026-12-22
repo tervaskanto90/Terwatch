@@ -1,0 +1,12 @@
+{
+  "id": "tren",
+  "nombre": "Tren",
+  "descripcion": "Viajás del lado de la ventanilla: pasan sierras, campos, vacas y postes, con el cielo de la hora que es. Si llueve afuera de verdad, las gotas corren por el vidrio; de noche se prende la luz del vagón.",
+  "estilo": "Animada",
+  "acento": "#D9AB52",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-22"
+}
