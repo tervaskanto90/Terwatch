@@ -1,9 +1,9 @@
 # Notas de la próxima versión: de 3 a 6 líneas cortas para quien usa la app, sin palabras técnicas.
 # Con las notas escritas, la PC publica sola (scripts/autopublicar.sh) cuando lo último lleve 45 minutos quieto.
 # Al publicar pasan a docs/CHANGELOG.md y acá quedan sólo estas líneas con #.
-10 caras nuevas: ya son 90
-De vestir: Esmalte, Taracea, Tritio y Perpetuo
-Con vida propia: Faro, Austral, Clepsidra e Invasión
-Bien nuestras y distintas: Fileteado y Dominó
-Buscador en Mis caras: escribí un nombre o un tema
+20 caras nuevas: ya son 100
+De vestir: Nácar, Mosaico, Talabartero, Papel, Esmalte y Perpetuo
+Con vida propia: Tren, Cataratas, Ciudad, Cancha, Robot, Faro y Austral
+Las nuevas dicen Nueva y tienen su filtro, primero en la fila
+Buscador en Mis caras, y favoritas para guardar las que más te gustan
 La app pesa mucho menos y se ve igual

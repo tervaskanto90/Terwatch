@@ -347,3 +347,19 @@
   - En `phone` las pruebas corren con `:phone:test` (no existe `testReleaseUnitTest`).
 - **Sin probar en el reloj o el teléfono:** el buscador a mano; el giro del reloj de arena (`angle` de un grupo); el haz del
   faro (`scaleX` con `pivotX` 0 y 1); las 120 fichitas de Dominó; que las caras viejas se vean igual con la paleta.
+
+## 2026-12-22 — agente diario, segunda corrida
+- **Caras (10):** Nácar, Mosaico, Talabartero (`soga`), Papel, Tren, Cataratas (`catarata`), Ciudad, Cancha, Robot y
+  Torta. Revisadas en los previews y, las animadas, con otras horas, climas y batería. Pasan los tres validadores.
+- **Mejoras:** etiqueta "Nueva" y filtro "Nuevas"; favoritas con su filtro. Todo en `Preferidas.kt`, con pruebas.
+  - Las nuevas salen de comparar las caras de esta versión con las que el teléfono recordaba. La primera vez no hay
+    con qué comparar: se usa `agregada` de la ficha (la pone el taller), que sólo tienen las 20 del 22/12.
+- **Descubierto:**
+  - `T.clima.NUBLADO` incluye "parcialmente nublado" (14): en una escena con sol conviene dejarlo afuera, si no el
+    cielo queda gris en un día lindo. Las tres nuevas con cielo usan sólo el 2.
+  - En los previews un grupo no recorta lo que tiene adentro (en el reloj, sin comprobar). Para que algo se vea por un hueco, va primero en el XML y se tapa lo
+    que sobra con las capas de encima (el agua de `catarata`).
+- **Sin probar en el reloj o el teléfono:** la etiqueta, los filtros y favoritas a mano; el agua de Cataratas, los pases de
+  Cancha (la cuenta de la pelota es larga) y el parpadeo de Robot en movimiento.
+- **Peso:** armada entera con las 100 caras (todas validan), la app del teléfono pesa 38 MB (31 con 90): unos 7 MB más por día. Conviene decidir pronto lo de bajar las caras del servidor.
+- **Sin resolver:** `main` sigue en la 1.4.0; todavía no juntó ninguna de las dos corridas.
