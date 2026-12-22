@@ -11,8 +11,8 @@ class BusquedaTest {
         Triple("Selene", "Analógica", "Fase de luna y estrellas"),
     )
 
-    private fun nombres(texto: String, estilo: String? = null) =
-        buscar(caras, texto, estilo, { it.first }, { it.second }, { it.third }).map { it.first }
+    private fun nombres(texto: String) =
+        buscar(caras, texto, { it.first }, { it.second }, { it.third }).map { it.first }
 
     @Test fun vacioDejaTodasEnOrden() {
         assertEquals(caras.map { it.first }, nombres(""))
@@ -31,8 +31,8 @@ class BusquedaTest {
         assertEquals(emptyList<String>(), nombres("luna fichas"))
     }
 
-    @Test fun conviveConElEstilo() {
-        assertEquals(listOf("Lunar", "Selene"), nombres("luna", "Analógica"))
-        assertEquals(listOf("Bola"), nombres("", "Animada"))
+    @Test fun conviveConLosFiltros() {
+        val analogicas = filtrar(caras, "Analógica", emptySet(), emptySet(), { it.first }, { it.second })
+        assertEquals(listOf("Lunar", "Selene"), buscar(analogicas, "luna", { it.first }, { it.second }, { it.third }).map { it.first })
     }
 }

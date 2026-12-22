@@ -25,6 +25,7 @@ data class Aplicacion(val cara: Cara, val paso: Paso)
 
 class Modelo(app: Application) : AndroidViewModel(app) {
     val catalogo = Catalogo(app)
+    val preferidas = Preferidas(app, catalogo)
     private val reloj = Reloj(app)
 
     private val _conexion = MutableStateFlow<Conexion>(Conexion.Buscando)
@@ -45,7 +46,7 @@ class Modelo(app: Application) : AndroidViewModel(app) {
     init {
         refrescar()
         // Lee las fichas y los primeros previews antes de que hagan falta: la lista abre sin esperas.
-        viewModelScope.launch(Dispatchers.Default) { catalogo.caras.take(10).forEach { catalogo.preview(it.id) } }
+        viewModelScope.launch(Dispatchers.Default) { preferidas.nuevas; catalogo.caras.take(10).forEach { catalogo.preview(it.id) } }
     }
 
     fun refrescar() {

@@ -107,6 +107,12 @@ private fun plural(estilo: String): String = when (estilo) {
     else -> estilo + "s"
 }
 
+private fun nombreDeFiltro(filtro: String): String = when (filtro) {
+    FILTRO_NUEVAS -> "Nuevas"
+    FILTRO_FAVORITAS -> "Favoritas"
+    else -> plural(filtro)
+}
+
 // ---------- Mis caras ----------
 
 @Composable
@@ -116,7 +122,9 @@ fun MisCaras(
     novedad: Sincronizacion.Novedad?,
     grilla: LazyGridState,
     filtro: String?,
-    filtrar: (String?) -> Unit,
+    elegirFiltro: (String?) -> Unit,
+    nuevas: Set<String>,
+    favoritas: Set<String>,
     busqueda: String,
     buscar: (String) -> Unit,
     instalar: () -> Unit,
@@ -125,7 +133,15 @@ fun MisCaras(
 ) {
     val actual = enReloj(conexion)
     val estilos = remember(catalogo) { catalogo.caras.groupingBy { it.estilo }.eachCount().entries.sortedByDescending { it.value } }
-    val caras = remember(catalogo, filtro, busqueda) { buscarCaras(catalogo.caras, busqueda, filtro) }
+    // Si el filtro quedó vacío (se sacó la última favorita, o no hay nuevas), se ven todas.
+    val vigente = when (filtro) {
+        FILTRO_NUEVAS -> filtro.takeIf { nuevas.isNotEmpty() }
+        FILTRO_FAVORITAS -> filtro.takeIf { favoritas.isNotEmpty() }
+        else -> filtro
+    }
+    val caras = remember(catalogo, vigente, busqueda, nuevas, favoritas) {
+        buscarCaras(filtrar(catalogo.caras, vigente, nuevas, favoritas, Cara::id, Cara::estilo), busqueda)
+    }
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         state = grilla,
@@ -166,17 +182,11 @@ fun MisCaras(
                 Buscador(busqueda, buscar)
                 if (estilos.size > 1) {
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(TerEspacio.e2)) {
-                        item(key = "todas") {
-                            Boton(
-                                "Todas", { filtrar(null) }, tamano = TerControl.chico,
-                                variante = if (filtro == null) Variante.Primario else Variante.Secundario,
-                            )
-                        }
+                        if (nuevas.isNotEmpty()) item(key = FILTRO_NUEVAS) { Filtro("Nuevas ${nuevas.size}", FILTRO_NUEVAS, vigente, elegirFiltro) }
+                        item(key = "todas") { Filtro("Todas", null, vigente, elegirFiltro) }
+                        if (favoritas.isNotEmpty()) item(key = FILTRO_FAVORITAS) { Filtro("Favoritas ${favoritas.size}", FILTRO_FAVORITAS, vigente, elegirFiltro) }
                         itemsDeFila(estilos, key = { it.key }) { (estilo, n) ->
-                            Boton(
-                                "${plural(estilo)} $n", { filtrar(if (filtro == estilo) null else estilo) }, tamano = TerControl.chico,
-                                variante = if (filtro == estilo) Variante.Primario else Variante.Secundario,
-                            )
+                            Filtro("${plural(estilo)} $n", estilo, vigente, elegirFiltro)
                         }
                     }
                 }
@@ -185,7 +195,7 @@ fun MisCaras(
         if (caras.isEmpty()) {
             item(span = { GridItemSpan(2) }, key = "nada", contentType = "nada") {
                 Texto(
-                    if (filtro == null) "No hay caras con eso. Probá con otra palabra." else "No hay caras con eso en ${plural(filtro)}. Probá en Todas.",
+                    if (vigente == null) "No hay caras con eso. Probá con otra palabra." else "No hay caras con eso en ${nombreDeFiltro(vigente)}. Probá en Todas.",
                     estilo = Ter.tipo.chico, color = TerColor.texto2,
                 )
             }
@@ -201,11 +211,21 @@ fun MisCaras(
                     Modifier.compartido("cara-${cara.id}").fillMaxWidth().aspectRatio(1f),
                     aro = if (esLaDelReloj) cara.acento else TerColor.borde,
                 )
-                Texto(cara.nombre, estilo = Ter.tipo.t4, maxLineas = 1)
+                Row(horizontalArrangement = Arrangement.spacedBy(TerEspacio.e2), verticalAlignment = Alignment.CenterVertically) {
+                    Texto(cara.nombre, Modifier.weight(1f, fill = false), estilo = Ter.tipo.t4, maxLineas = 1)
+                    if (cara.id in nuevas) Texto("Nueva", estilo = Ter.tipo.meta, color = TerColor.acento, maxLineas = 1)
+                }
                 Texto(if (esLaDelReloj) "${cara.estilo} · En el reloj" else cara.estilo, estilo = Ter.tipo.meta, color = TerColor.texto2, maxLineas = 1)
             }
         }
     }
+}
+
+/** Un botón de la fila de filtros. Tocar el que ya está elegido vuelve a Todas. */
+@Composable
+private fun Filtro(texto: String, valor: String?, elegido: String?, elegir: (String?) -> Unit) {
+    val puesto = valor == elegido
+    Boton(texto, { elegir(if (puesto) null else valor) }, tamano = TerControl.chico, variante = if (puesto) Variante.Primario else Variante.Secundario)
 }
 
 /** Campo para buscar caras mientras se escribe, con una cruz para borrar. */
@@ -282,7 +302,15 @@ private fun Aviso(texto: String, icono: List<String>, color: androidx.compose.ui
 // ---------- Ficha ----------
 
 @Composable
-fun Ficha(cara: Cara, catalogo: Catalogo, conexion: Conexion, aplicar: () -> Unit, volver: () -> Unit) {
+fun Ficha(
+    cara: Cara,
+    catalogo: Catalogo,
+    conexion: Conexion,
+    aplicar: () -> Unit,
+    volver: () -> Unit,
+    favorita: Boolean,
+    cambiarFavorita: () -> Unit,
+) {
     var ambiente by rememberSaveable(cara.id) { mutableStateOf(false) }
     val estaEnElReloj = enReloj(conexion)?.paquete == cara.paquete
     ConAcento(cara.acento) {
@@ -308,6 +336,10 @@ fun Ficha(cara: Cara, catalogo: Catalogo, conexion: Conexion, aplicar: () -> Uni
             )
             Spacer(Modifier.height(TerEspacio.e3))
             Boton("Aplicar al reloj", aplicar, Modifier.fillMaxWidth(), lleno = true, icono = Lucide.watch, vibracion = HapticFeedbackType.Confirm)
+            Boton(
+                if (favorita) "Quitar de favoritas" else "Sumar a favoritas", cambiarFavorita, Modifier.fillMaxWidth(),
+                lleno = true, variante = Variante.Secundario, icono = if (favorita) Lucide.x else Lucide.heart,
+            )
             if (cara.ambiente) {
                 Boton(
                     if (ambiente) "Ver modo normal" else "Ver modo ambiente", { ambiente = !ambiente }, Modifier.fillMaxWidth(),

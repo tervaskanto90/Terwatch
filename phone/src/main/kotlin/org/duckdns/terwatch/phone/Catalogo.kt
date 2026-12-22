@@ -24,6 +24,8 @@ data class Cara(
     val ambiente: Boolean,
     val version: Long,
     val versionNombre: String,
+    /** Día en que se sumó (AAAA-MM-DD), o vacío en las primeras 80. */
+    val agregada: String = "",
 ) {
     val paquete: String get() = paqueteDeCara(id)
 }
@@ -52,6 +54,7 @@ class Catalogo(ctx: Context) {
             ambiente = j.optBoolean("ambiente", true),
             version = j.optLong("version", 1),
             versionNombre = j.optString("versionNombre", "1.0"),
+            agregada = j.optString("agregada"),
         )
     }
 

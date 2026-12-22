@@ -107,6 +107,8 @@ private fun App(modelo: Modelo) {
     var filtro by rememberSaveable { mutableStateOf<String?>(null) }
     var busqueda by rememberSaveable { mutableStateOf("") }
 
+    val favoritas by modelo.preferidas.favoritas.collectAsStateWithLifecycle()
+
     val a = aplicacion
     val cara = ruta?.let { modelo.catalogo.cara(it) }
     val destino: Destino = when {
@@ -144,9 +146,11 @@ private fun App(modelo: Modelo) {
                             modelo.cerrarAplicacion()
                         })
                         Destino.Ajustes -> Ajustes(modelo, conexion, volver = { ruta = null })
-                        is Destino.Ficha -> Ficha(d.cara, modelo.catalogo, conexion, aplicar = { modelo.aplicar(d.cara) }, volver = { ruta = null })
+                        is Destino.Ficha -> Ficha(d.cara, modelo.catalogo, conexion, aplicar = { modelo.aplicar(d.cara) }, volver = { ruta = null },
+                            favorita = d.cara.id in favoritas, cambiarFavorita = { modelo.preferidas.cambiarFavorita(d.cara.id) })
                         Destino.Inicio -> MisCaras(
-                            modelo.catalogo, conexion, novedad, grilla, filtro, filtrar = { filtro = it },
+                            modelo.catalogo, conexion, novedad, grilla, filtro, elegirFiltro = { filtro = it },
+                            nuevas = modelo.preferidas.nuevas, favoritas = favoritas,
                             busqueda = busqueda, buscar = { busqueda = it },
                             instalar = modelo::instalarNovedad, abrir = { ruta = it.id }, ajustes = { ruta = "ajustes" },
                         )

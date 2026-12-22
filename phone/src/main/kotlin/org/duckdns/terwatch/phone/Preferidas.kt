@@ -1,0 +1,73 @@
+// Lo que el teléfono recuerda de las caras: cuáles llegaron con la última versión y cuáles son favoritas.
+package org.duckdns.terwatch.phone
+
+import android.content.Context
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+
+/** Filtros de Mis caras que no son un estilo (los estilos empiezan con mayúscula: no se pisan). */
+internal const val FILTRO_NUEVAS = "nuevas"
+internal const val FILTRO_FAVORITAS = "favoritas"
+
+/** Qué caras había en la [version] de la app que se abrió por última vez y cuáles de ellas se marcan como nuevas. */
+internal data class Memoria(val version: Long, val conocidas: Set<String>, val nuevas: Set<String>)
+
+/**
+ * Al abrir la app: si la versión cambió, las nuevas son las caras que antes no estaban. Si la versión nueva no trajo
+ * caras, siguen marcadas las de antes. [previa] es null la primera vez: ahí se marcan las de [deArranque].
+ */
+internal fun alAbrir(previa: Memoria?, version: Long, caras: Set<String>, deArranque: Set<String>): Memoria {
+    if (previa == null) return Memoria(version, caras, deArranque intersect caras)
+    if (previa.version == version) return previa
+    val llegaron = caras - previa.conocidas
+    return Memoria(version, caras, llegaron.ifEmpty { previa.nuevas intersect caras })
+}
+
+/** Las caras que deja ver [filtro]: null (todas), las nuevas, las favoritas o un estilo. */
+internal fun <T> filtrar(
+    lista: List<T>,
+    filtro: String?,
+    nuevas: Set<String>,
+    favoritas: Set<String>,
+    idDe: (T) -> String,
+    estiloDe: (T) -> String,
+): List<T> = when (filtro) {
+    null -> lista
+    FILTRO_NUEVAS -> lista.filter { idDe(it) in nuevas }
+    FILTRO_FAVORITAS -> lista.filter { idDe(it) in favoritas }
+    else -> lista.filter { estiloDe(it) == filtro }
+}
+
+class Preferidas(private val ctx: Context, private val catalogo: Catalogo) {
+    private val prefs = ctx.getSharedPreferences("caras", Context.MODE_PRIVATE)
+
+    /** Ids de las caras que llegaron con la última versión. */
+    val nuevas: Set<String> by lazy {
+        val info = ctx.packageManager.getPackageInfo(ctx.packageName, 0)
+        val version = info.longVersionCode
+        val previa = if ("version" in prefs) Memoria(prefs.getLong("version", 0), leer("conocidas"), leer("nuevas")) else null
+        // La primera vez no hay con qué comparar: en una app recién instalada no se marca ninguna; en una que venía
+        // de antes, las que tienen fecha de llegada (las de antes de esto no la tienen).
+        val deArranque = if (info.firstInstallTime == info.lastUpdateTime) emptySet()
+        else catalogo.caras.filter { it.agregada.isNotEmpty() }.map { it.id }.toSet()
+        val ids = catalogo.caras.map { it.id }.toSet()
+        val m = alAbrir(previa, version, ids, deArranque)
+        if (m != previa && ids.isNotEmpty()) {
+            prefs.edit().putLong("version", m.version).putStringSet("conocidas", m.conocidas).putStringSet("nuevas", m.nuevas).apply()
+        }
+        m.nuevas
+    }
+
+    private val _favoritas = MutableStateFlow(leer("favoritas"))
+    val favoritas: StateFlow<Set<String>> = _favoritas.asStateFlow()
+
+    fun cambiarFavorita(id: String) {
+        val f = _favoritas.value.let { if (id in it) it - id else it + id }
+        _favoritas.value = f
+        prefs.edit().putStringSet("favoritas", f).apply()
+    }
+
+    // Copia: el conjunto que devuelve SharedPreferences no se puede tocar.
+    private fun leer(clave: String): Set<String> = prefs.getStringSet(clave, null)?.toSet() ?: emptySet()
+}
