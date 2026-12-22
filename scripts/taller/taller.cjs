@@ -9,6 +9,8 @@ const path = require("node:path");
 const { execFileSync } = require("node:child_process");
 const { chromium } = require(process.env.PLAYWRIGHT || "playwright");
 
+const { achicar } = require("../png.cjs");
+
 const aqui = __dirname, raiz = path.resolve(aqui, "../..");
 
 async function main() {
@@ -46,9 +48,11 @@ async function main() {
     const dir = path.join(raiz, "faces", id), res = path.join(dir, "src/main/res");
     for (const d of ["raw", "xml", "drawable-nodpi"]) fs.mkdirSync(path.join(res, d), { recursive: true });
     for (const f of fs.readdirSync(path.join(res, "drawable-nodpi"))) fs.rmSync(path.join(res, "drawable-nodpi", f));
+    let peso = 0;
     for (const [n, b64] of Object.entries(r.imagenes)) {
       if (!/^[a-z][a-z0-9_]*$/.test(n)) throw new Error(`${id}: nombre de imagen inválido: ${n}`);
-      fs.writeFileSync(path.join(res, "drawable-nodpi", n + ".png"), Buffer.from(b64, "base64"));
+      const png = achicar(Buffer.from(b64, "base64")); peso += png.length;
+      fs.writeFileSync(path.join(res, "drawable-nodpi", n + ".png"), png);
     }
     fs.writeFileSync(path.join(res, "raw/watchface.xml"), r.xml);
     fs.copyFileSync(path.join(raiz, "faces/_plantilla/src/main/AndroidManifest.xml"), path.join(dir, "src/main/AndroidManifest.xml"));
@@ -63,7 +67,6 @@ async function main() {
       fs.mkdirSync(path.join(res, "font"), { recursive: true });
       execFileSync("pyftsubset", [path.join(aqui, "fuentes", f.archivo), `--text=${f.texto}`, `--output-file=${path.join(res, "font", familia + ".ttf")}`, "--layout-features=*"]);
     }
-    const peso = Object.values(r.imagenes).reduce((s, b) => s + b.length * 0.75, 0);
     console.log(`${id}: ${Object.keys(r.imagenes).length} imágenes, ${Math.round(peso / 1024)} KB`);
   }
   await navegador.close();

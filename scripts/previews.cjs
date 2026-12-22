@@ -14,6 +14,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { chromium } = require(process.env.PLAYWRIGHT || "playwright");
+const { achicar } = require("./png.cjs");
 
 const DIBUJAR = String.raw`
 async function dibujar(xmlTexto, fuentes, ambiente, fecha, imagenesB64) {
@@ -349,7 +350,7 @@ async function main() {
     fecha.prueba = {};
     for (const ambiente of [false, true]) {
       const r = await pagina.evaluate(([x, f, a, d, im]) => dibujar(x, f, a, d, im), [xml, fuentes, ambiente, fecha, imagenes]);
-      const png = Buffer.from(r.png.split(",")[1], "base64");
+      const png = achicar(Buffer.from(r.png.split(",")[1], "base64"));
       const nombre = ambiente ? "preview_ambiente.png" : "preview.png";
       fs.writeFileSync(path.join(dir, nombre), png);
       if (!ambiente) {
