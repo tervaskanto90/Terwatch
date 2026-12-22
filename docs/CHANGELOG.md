@@ -25,3 +25,10 @@
 - De vestir en oro y plata, piedras, fase de luna y hora mundial
 - Mecanismos a la vista con engranajes que giran
 - Digitales nuevas: solapas, pantalla fluorescente y LED rojo
+
+## 1.4.0 (26121901) — 2026-12-19
+- 30 caras animadas: ya son 80
+- Cambian con el clima de tu zona, el día y la noche
+- Memes, fantasía, cine, juegos retro y Argentina
+- App más fluida: los botones responden al toque y la lista no vuelve arriba
+- Filtros por estilo en Mis caras y logo nuevo
