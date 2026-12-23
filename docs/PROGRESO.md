@@ -381,3 +381,18 @@
 - **Peso:** con las 110 caras (todas validan), la app del teléfono pesa 45 MB. Eran 38 con 100.
 - **Sin probar en el reloj o el teléfono:** el botón de orden; el vaivén de Medusas y Sopa, los limpiaparabrisas de
   Bondi, la bola blanca de Pool y las agujas corridas de Bolsillo.
+
+## 2026-12-23 — la publicación automática se destraba sola
+- Desde el 19/12 la PC no juntó ni publicó nada (el teléfono seguía en la 1.4.0 con 80 caras). La causa exacta está en
+  la PC y falta confirmarla con lo que muestre `scripts/destrabar.sh`.
+- `autopublicar.sh` ya no se queda frenada por: restos de un corte de luz (traba de git, junta a medias), archivos
+  cambiados que nadie toca hace 45 minutos (los aparta con `git stash`, no los borra), GitHub pidiendo usuario para bajar
+  (baja sin identificarse, el repo es público) o una publicación que falló (prueba de nuevo a las 6 horas).
+- **Calor:** la PC se apaga si se calienta. `scripts/calor.sh`: con 65 grados o más no empieza; a los 70 pausa el
+  contenedor que compila y a los 62 lo sigue.
+- `instalar-autopublicar.sh`: si no hay cron andando usa systemd del usuario, y no se corta si GitHub pide usuario.
+- `scripts/destrabar.sh`: diagnóstico, puesta al día, instalación y publicación en un solo paso.
+- Probado con una PC simulada (publicación, docker y cron de mentira): caso normal, archivos sueltos con traba de git,
+  calor en el medio, corrida sola con falla y reintento. El camino de systemd y la bajada sin usuario por ssh no se
+  probaron de punta a punta.
+- **Pendiente:** correrlo en la PC de verdad y ver que la versión con 110 caras llegue al teléfono.

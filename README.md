@@ -51,6 +51,7 @@ el teléfono la vuelve a aplicar sola. Más detalles en [`faces/README.md`](face
 | `scripts/publicar.sh <versión> "notas"` | Publicar una versión (`--ensayo` para probar sin publicar). |
 | `scripts/instalar-autopublicar.sh` | Que la PC publique sola cada vez que hay novedades (una vez). |
 | `scripts/autopublicar.sh --mirar` | Ver qué publicaría la PC ahora (`--ya` publica en el momento). |
+| `scripts/destrabar.sh` | Si la PC dejó de publicar: muestra por qué, lo arregla y publica lo que esperaba. |
 | `scripts/instalar-reloj.sh` | Primera instalación en el reloj por Wi-Fi. |
 
 Las claves de firma nunca entran al repo: viven en `~/.config/terwatch/firma/`. El gancho `hooks/pre-commit`

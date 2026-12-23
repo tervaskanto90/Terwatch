@@ -76,6 +76,9 @@ app o caras esperando hace 2 días. Lo que hace queda en `~/.local/state/terwatc
 `scripts/autopublicar.sh --mirar` dice qué haría; `--ya` publica en el momento. Para apagarlo:
 `scripts/instalar-autopublicar.sh --quitar`.
 
+Si alguna vez deja de publicar, `scripts/destrabar.sh` dice qué la frenaba, la vuelve a instalar y publica lo que esperaba.
+Con la PC caliente espera, y si se calienta mientras compila hace una pausa y sigue sola (`scripts/calor.sh`).
+
 **A mano.** Lo mismo del paso 5 con un número más alto y notas de 3 a 6 líneas cortas, sin palabras técnicas.
 
 Los teléfonos la toman solos: al abrir la app, cada 6 horas con la app abierta y cada 15 minutos en segundo plano. El
