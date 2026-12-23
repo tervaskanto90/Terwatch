@@ -125,6 +125,8 @@ fun MisCaras(
     elegirFiltro: (String?) -> Unit,
     nuevas: Set<String>,
     favoritas: Set<String>,
+    orden: Orden,
+    cambiarOrden: () -> Unit,
     busqueda: String,
     buscar: (String) -> Unit,
     instalar: () -> Unit,
@@ -139,8 +141,9 @@ fun MisCaras(
         FILTRO_FAVORITAS -> filtro.takeIf { favoritas.isNotEmpty() }
         else -> filtro
     }
-    val caras = remember(catalogo, vigente, busqueda, nuevas, favoritas) {
-        buscarCaras(filtrar(catalogo.caras, vigente, nuevas, favoritas, Cara::id, Cara::estilo), busqueda)
+    val ordenadas = remember(catalogo, orden) { ordenar(catalogo.caras, orden, Cara::nombre, Cara::agregada) }
+    val caras = remember(ordenadas, vigente, busqueda, nuevas, favoritas) {
+        buscarCaras(filtrar(ordenadas, vigente, nuevas, favoritas, Cara::id, Cara::estilo), busqueda)
     }
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
@@ -178,7 +181,11 @@ fun MisCaras(
         }
         item(span = { GridItemSpan(2) }, key = "filtros", contentType = "filtros") {
             Column(Modifier.padding(top = TerEspacio.e2), verticalArrangement = Arrangement.spacedBy(TerEspacio.e3)) {
-                Kicker("MIS CARAS · ${caras.size}")
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Kicker("MIS CARAS · ${caras.size}", Modifier.weight(1f))
+                    val nombreOrden = if (orden == Orden.MasNuevas) "Más nuevas primero" else "Por nombre"
+                    Boton(nombreOrden, cambiarOrden, variante = Variante.Fantasma, tamano = TerControl.chico, descripcion = "Orden: $nombreOrden. Tocá para cambiarlo")
+                }
                 Buscador(busqueda, buscar)
                 if (estilos.size > 1) {
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(TerEspacio.e2)) {
@@ -458,6 +465,7 @@ fun Ajustes(
                 if (r != null) "Reloj: ${r.versionNombre} (${r.versionApp})" else "Reloj: sin datos",
                 estilo = Ter.tipo.cuerpo, color = if (r != null) TerColor.texto else TerColor.texto2,
             )
+            Texto("Caras en la app: ${modelo.catalogo.caras.size}", estilo = Ter.tipo.cuerpo)
         }
     }
 }

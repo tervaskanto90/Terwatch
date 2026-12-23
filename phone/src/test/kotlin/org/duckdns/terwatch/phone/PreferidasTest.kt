@@ -32,4 +32,11 @@ class PreferidasTest {
         assertEquals(listOf("a", "c"), ids(FILTRO_FAVORITAS))
         assertEquals(listOf("a", "c"), ids("Digital"))
     }
+
+    @Test fun elOrden() {
+        val caras = listOf("Bola" to "", "Ñandú" to "2026-12-22", "alba" to "", "Ártico" to "2026-12-23", "Nácar" to "2026-12-22")
+        fun nombres(o: Orden) = ordenar(caras, o, { it.first }, { it.second }).map { it.first }
+        assertEquals(listOf("Ártico", "Ñandú", "Nácar", "Bola", "alba"), nombres(Orden.MasNuevas))
+        assertEquals(listOf("alba", "Ártico", "Bola", "Nácar", "Ñandú"), nombres(Orden.PorNombre))
+    }
 }

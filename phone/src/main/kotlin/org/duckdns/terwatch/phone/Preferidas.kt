@@ -1,4 +1,4 @@
-// Lo que el teléfono recuerda de las caras: cuáles llegaron con la última versión y cuáles son favoritas.
+// Lo que el teléfono recuerda de las caras: cuáles llegaron con la última versión cuáles son favoritas y en qué orden se ven.
 package org.duckdns.terwatch.phone
 
 import android.content.Context
@@ -39,6 +39,18 @@ internal fun <T> filtrar(
     else -> lista.filter { estiloDe(it) == filtro }
 }
 
+/** Orden de Mis caras. */
+enum class Orden { MasNuevas, PorNombre }
+
+/**
+ * La [lista] en el [orden] pedido. Más nuevas: por el día en que llegaron (AAAA-MM-DD); las que no lo tienen van al
+ * final y las del mismo día conservan su orden. Por nombre: alfabético, sin importar tildes ni mayúsculas.
+ */
+internal fun <T> ordenar(lista: List<T>, orden: Orden, nombreDe: (T) -> String, agregadaDe: (T) -> String): List<T> = when (orden) {
+    Orden.MasNuevas -> lista.sortedByDescending(agregadaDe)
+    Orden.PorNombre -> lista.map { simplificar(nombreDe(it)) to it }.sortedBy { it.first }.map { it.second }
+}
+
 class Preferidas(private val ctx: Context, private val catalogo: Catalogo) {
     private val prefs = ctx.getSharedPreferences("caras", Context.MODE_PRIVATE)
 
@@ -66,6 +78,15 @@ class Preferidas(private val ctx: Context, private val catalogo: Catalogo) {
         val f = _favoritas.value.let { if (id in it) it - id else it + id }
         _favoritas.value = f
         prefs.edit().putStringSet("favoritas", f).apply()
+    }
+
+    private val _orden = MutableStateFlow(Orden.entries.find { it.name == prefs.getString("orden", null) } ?: Orden.MasNuevas)
+    val orden: StateFlow<Orden> = _orden.asStateFlow()
+
+    fun cambiarOrden() {
+        val o = if (_orden.value == Orden.MasNuevas) Orden.PorNombre else Orden.MasNuevas
+        _orden.value = o
+        prefs.edit().putString("orden", o.name).apply()
     }
 
     // Copia: el conjunto que devuelve SharedPreferences no se puede tocar.

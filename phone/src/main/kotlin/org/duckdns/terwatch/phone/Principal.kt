@@ -108,6 +108,7 @@ private fun App(modelo: Modelo) {
     var busqueda by rememberSaveable { mutableStateOf("") }
 
     val favoritas by modelo.preferidas.favoritas.collectAsStateWithLifecycle()
+    val orden by modelo.preferidas.orden.collectAsStateWithLifecycle()
 
     val a = aplicacion
     val cara = ruta?.let { modelo.catalogo.cara(it) }
@@ -151,6 +152,7 @@ private fun App(modelo: Modelo) {
                         Destino.Inicio -> MisCaras(
                             modelo.catalogo, conexion, novedad, grilla, filtro, elegirFiltro = { filtro = it },
                             nuevas = modelo.preferidas.nuevas, favoritas = favoritas,
+                            orden = orden, cambiarOrden = modelo.preferidas::cambiarOrden,
                             busqueda = busqueda, buscar = { busqueda = it },
                             instalar = modelo::instalarNovedad, abrir = { ruta = it.id }, ajustes = { ruta = "ajustes" },
                         )
