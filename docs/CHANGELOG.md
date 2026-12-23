@@ -32,3 +32,11 @@
 - Memes, fantasía, cine, juegos retro y Argentina
 - App más fluida: los botones responden al toque y la lista no vuelve arriba
 - Filtros por estilo en Mis caras y logo nuevo
+
+## 1.5.0 (26122301) — 2026-12-23
+- 30 caras nuevas: ya son 110
+- De vestir: Lapislázuli, Borravino, Damasco, Bolsillo, Esmalte, Nácar y Mosaico
+- Con vida propia: Medusas, Bosque, Globos, Bondi, Tren, Ciudad, Cancha y Robot
+- Para divertirse: la hora en bolas de pool, en una sopa de letras o en una torta
+- Mis caras: buscador, favoritas, filtro de nuevas y el orden que quieras
+- La app pesa menos y se ve igual

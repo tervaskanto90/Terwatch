@@ -1,9 +1,3 @@
 # Notas de la próxima versión: de 3 a 6 líneas cortas para quien usa la app, sin palabras técnicas.
 # Con las notas escritas, la PC publica sola (scripts/autopublicar.sh) cuando lo último lleve 45 minutos quieto.
 # Al publicar pasan a docs/CHANGELOG.md y acá quedan sólo estas líneas con #.
-30 caras nuevas: ya son 110
-De vestir: Lapislázuli, Borravino, Damasco, Bolsillo, Esmalte, Nácar y Mosaico
-Con vida propia: Medusas, Bosque, Globos, Bondi, Tren, Ciudad, Cancha y Robot
-Para divertirse: la hora en bolas de pool, en una sopa de letras o en una torta
-Mis caras: buscador, favoritas, filtro de nuevas y el orden que quieras
-La app pesa menos y se ve igual
