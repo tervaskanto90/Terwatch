@@ -396,3 +396,7 @@
   calor en el medio, corrida sola con falla y reintento. El camino de systemd y la bajada sin usuario por ssh no se
   probaron de punta a punta.
 - **Pendiente:** correrlo en la PC de verdad y ver que la versión con 110 caras llegue al teléfono.
+- **Corrido en la PC de verdad (23/12, 13:09 a 13:23):** publicó la 1.5.0 con 110 caras, la subió a GitHub y dejó la
+  tarea instalada. El registro no tiene ninguna línea entre el 19/12 11:25 y ese momento: la tarea automática no corrió
+  nunca en esos días (no era una falla al publicar). Lo más probable es que no estuviera instalada.
+- **Pendiente:** ver que corra sola. Esta nota sirve de prueba: tiene que aparecer en `main` sin que nadie toque nada.
