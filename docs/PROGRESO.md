@@ -363,3 +363,21 @@
   Cancha (la cuenta de la pelota es larga) y el parpadeo de Robot en movimiento.
 - **Peso:** armada entera con las 100 caras (todas validan), la app del teléfono pesa 38 MB (31 con 90): unos 7 MB más por día. Conviene decidir pronto lo de bajar las caras del servidor.
 - **Sin resolver:** `main` sigue en la 1.4.0; todavía no juntó ninguna de las dos corridas.
+
+## 2026-12-23 — agente diario
+- **Diagnóstico:** `main` sigue en la 1.4.0 del 19/12: lo del 22/12 lleva casi un día sin juntarse, cuando alcanzan 45
+  minutos. `autopublicar.sh`, leído entero, no muestra un error que lo explique. Aun si falla la publicación, en la
+  corrida siguiente sube `main` con las ramas juntadas: que no haya subido nada apunta a que la PC no lo está
+  corriendo, tiene cambios sin guardar o no puede hablar con GitHub. Se ve en
+  `~/.local/state/terwatch/autopublicar.log`. Desde la nube no se puede mirar la PC ni la página de la app.
+- **Caras (10):** Lapislázuli (`lapis`), Borravino, Damasco, Bolsillo, Medusas, Bosque, Globos, Bondi, Pool y Sopa.
+  Revisadas en los previews; las animadas, con otras horas, climas, meses, temperatura y pasos. Pasan los validadores.
+- **Mejoras:** orden de Mis caras (`ordenar` en `Preferidas.kt`, con prueba) y cantidad de caras en Ajustes.
+- **Descubierto:**
+  - `previews.cjs` acepta `TW_MES` para probar caras que cambian con la estación.
+  - Cormorant dibuja el 1 como una I y Pixelify el 5 como una S: no usarlas para la hora.
+  - `T.luz.LUNA` vale 1 antes de las 19:30, así que la luna asoma por la derecha al anochecer. En `globos` está
+    corregido; otras caras con luna pueden tener el mismo detalle.
+- **Peso:** con las 110 caras (todas validan), la app del teléfono pesa 45 MB. Eran 38 con 100.
+- **Sin probar en el reloj o el teléfono:** el botón de orden; el vaivén de Medusas y Sopa, los limpiaparabrisas de
+  Bondi, la bola blanca de Pool y las agujas corridas de Bolsillo.
