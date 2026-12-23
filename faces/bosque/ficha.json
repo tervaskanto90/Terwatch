@@ -1,0 +1,12 @@
+{
+  "id": "bosque",
+  "nombre": "Bosque",
+  "descripcion": "Un ciervo en el claro de un bosque que vive las cuatro estaciones: hojas que caen en otoño, nieve en invierno, flores en primavera y luciérnagas en las noches de verano.",
+  "estilo": "Animada",
+  "acento": "#5FA844",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-23"
+}

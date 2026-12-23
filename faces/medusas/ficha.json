@@ -1,0 +1,12 @@
+{
+  "id": "medusas",
+  "nombre": "Medusas",
+  "descripcion": "El tanque oscuro de un acuario: tres medusas de colores que laten, suben y bajan, y se corren al mover la muñeca. Cuanto más caminás, más puntitos de luz flotan alrededor.",
+  "estilo": "Animada",
+  "acento": "#F05AAA",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-23"
+}

@@ -123,6 +123,16 @@ marcas ni logos: cada una lleva su propio nombre en la esfera.
 | `cancha` | Animada | El tablero es la hora; la pelota va de pase en pase y hay gol en cada hora en punto. |
 | `robot` | Animada | Un ojo es la hora y el otro los minutos; parpadea, se duerme de noche y la boca es la batería. |
 | `torta` | Animada | La hora en crema; diez velitas que se apagan con la batería. |
+| `lapis` | Analógica | "Lapislázuli": piedra azul con pirita (ruido deformado) y abanico art déco de oro. |
+| `borravino` | Analógica | Esmalte rojo translúcido sobre guilloché: la luz sale de la pendiente del grabado. |
+| `damasco` | Analógica | Acero plegado: curvas de nivel de un ruido con nudos; agujas tornasoladas. |
+| `bolsillo` | Analógica | Reloj de bolsillo abierto; el eje va en y = 262 y las agujas están corridas. |
+| `medusas` | Animada | Tres medusas en diez cuadros cada una; el plancton aumenta con los pasos. |
+| `bosque` | Animada | Una escena por estación del hemisferio sur (`[MONTH]`); luciérnagas en las noches de verano. |
+| `globos` | Animada | Un globo es la hora y otro los minutos; el quemador los ilumina por dentro cada tanto. |
+| `bondi` | Animada | Colectivo de frente: cartel con la hora, patente con la fecha, faros de noche y limpiaparabrisas con lluvia. |
+| `pool` | Digital | Una bola por cifra con su color; la blanca corre por la banda y marca los segundos. |
+| `sopa` | Animada | Cifras de fideo que se mecen en el caldo; humea más si hace frío. |
 
 Las letras de las caras son de Google Fonts, todas con licencia SIL Open Font License 1.1 (se pueden meter recortadas en
 una app): Cormorant Garamond, Barlow, Saira Condensed, IBM Plex Sans Condensed, Jost, Outfit, VT323, Share Tech Mono,
@@ -199,7 +209,7 @@ la inclinación de la muñeca. Todo sale de cuentas del formato (no hay video ni
 - **Ambiente:** nada que use segundos; una silueta en línea fina y la hora.
 - **Probar variantes sin tocar los previews:**
   `TW_SALIDA=/tmp/x.png TW_HORA=22:15:10 TW_CLIMA=6 TW_BATERIA=10 node scripts/previews.cjs faces/ventana`
-  (también `TW_TEMP`, `TW_PASOS`, `TW_LUNA` y `TW_AMBIENTE=1`). Los códigos de clima están en `T.clima`.
+  (también `TW_TEMP`, `TW_PASOS`, `TW_LUNA`, `TW_MES` y `TW_AMBIENTE=1`). Los códigos de clima están en `T.clima`.
 - Las animadas gastan más batería que una cara quieta mientras la pantalla está prendida.
 
 ## La ficha

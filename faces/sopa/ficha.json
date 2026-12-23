@@ -1,0 +1,12 @@
+{
+  "id": "sopa",
+  "nombre": "Sopa",
+  "descripcion": "La hora escrita con fideos en un plato de sopa de letras. Todo flota, se mece y se corre cuando movés la muñeca, y si hace frío humea más.",
+  "estilo": "Animada",
+  "acento": "#EE8E26",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-23"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "bolsillo",
+  "nombre": "Bolsillo",
+  "descripcion": "El reloj del abuelo, abierto sobre el escritorio: tapa de oro grabada, cadena, esfera de porcelana y agujas azules con forma de pera.",
+  "estilo": "Analógica",
+  "acento": "#D9AE4C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-23"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "lapis",
+  "nombre": "Lapislázuli",
+  "descripcion": "Piedra azul profunda con vetas claras y chispas doradas, como un cielo de noche. Encima, un abanico de oro de los años 20 y horas en escalera.",
+  "estilo": "Analógica",
+  "acento": "#3E66D8",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-23"
+}

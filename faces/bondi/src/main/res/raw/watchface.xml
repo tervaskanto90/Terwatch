@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bondi (WFF 4). Colectivo de frente: cartel con la hora, faros de noche y limpiaparabrisas con lluvia.
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="dia" x="0" y="0" width="450" height="450"><Image resource="dia"/></PartImage>
+        <PartImage name="noche" x="0" y="0" width="450" height="450" alpha="0"><Image resource="noche"/><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/></PartImage>
+        <Group name="gris" x="0" y="0" width="450" height="450" alpha="0">
+        <PartDraw name="gris_r" x="0" y="0" width="450" height="450"><Rectangle x="0" y="0" width="450" height="450"><Fill color="#70505A6A"/></Rectangle></PartDraw><Transform target="alpha" value="([WEATHER.CONDITION] == 2 || [WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 9 || [WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11) ? 255 : 0"/>
+        </Group>
+        <Group name="bus_g" x="0" y="0" width="450" height="450">
+        <PartImage name="bus" x="0" y="0" width="450" height="450"><Image resource="bus"/></PartImage>
+        <PartImage name="bus_n" x="0" y="0" width="450" height="450" alpha="0"><Image resource="bus_n"/><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/></PartImage>
+        <PartImage name="luces" x="0" y="0" width="450" height="450" alpha="0"><Image resource="luces"/><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/></PartImage>
+        <Group name="gotas_g" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="gotas" x="90" y="147" width="270" height="98"><Image resource="gotas"/></PartImage><Transform target="alpha" value="([WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 9) ? 255 : 0"/>
+        </Group>
+        <PartImage name="l1" x="68" y="156" width="180" height="180"><Image resource="limpia"/><Transform target="angle" value="([WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 9) ? -52 + abs(fract([SECOND_MILLISECOND] / 2 + 0) * 2 - 1) * 96 : 74"/></PartImage>
+        <PartImage name="l2" x="200" y="156" width="180" height="180"><Image resource="limpia"/><Transform target="angle" value="([WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 9) ? -52 + abs(fract([SECOND_MILLISECOND] / 2 + 0) * 2 - 1) * 96 : 74"/></PartImage>
+        <PartText name="led" x="100" y="60" width="250" height="80"><Text align="CENTER"><Font family="led" size="46" color="#FFB23E"><OutGlow color="#99FF7A00" radius="8"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></OutGlow></Font></Text></PartText>
+        <PartText name="patente" x="183" y="347" width="84" height="24"><Text align="CENTER"><Font family="letra" size="19" color="#14161C"><Upper><Template>%s %d<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template></Upper></Font></Text></PartText>
+        <PartImage name="giro" x="287" y="292" width="44" height="44" alpha="0"><Image resource="giro"/><Transform target="alpha" value="[SECOND] % 30 >= 22 &amp;&amp; fract([SECOND_MILLISECOND] / 1 + 0) >= 0.5 ? 255 : 0"/></PartImage><Transform target="y" value="sin(([SECOND_MILLISECOND] / 1 + 0) * 6.283185) * 0.8"/>
+        </Group>
+        <Group name="lluvia_g" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="lluvia" x="0" y="-450" width="450" height="900"><Image resource="lluvia"/><Transform target="y" value="-450 + (fract([SECOND_MILLISECOND] / 1 + 0)) * 450"/></PartImage><Transform target="alpha" value="([WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 9) ? 255 : 0"/>
+        </Group>
+        <Group name="nieve_g" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="nieve" x="0" y="-450" width="450" height="900"><Image resource="nieve"/><Transform target="y" value="-450 + (fract([SECOND_MILLISECOND] / 10 + 0)) * 450"/></PartImage><Transform target="alpha" value="([WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11) ? 255 : 0"/>
+        </Group><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="amb" x="0" y="0" width="450" height="450"><Image resource="amb"/></PartImage>
+        <PartText name="hora_amb" x="100" y="60" width="250" height="80"><Text align="CENTER"><Font family="led" size="46" color="#E09A3C"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+    </Scene>
+</WatchFace>

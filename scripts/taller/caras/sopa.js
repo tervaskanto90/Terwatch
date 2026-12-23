@@ -1,0 +1,48 @@
+// Sopa: un plato de sopa de letras visto de arriba. Los fideos escriben la hora, dos arvejas son los dos puntos y el
+// resto flota y se corre con la muñeca. Humea más cuando hace frío.
+T.cara("sopa", () => {
+  const C = T.C, imagenes = {}, X = T.xml, A = T.anim, c = T.lienzo(), g = T.g(c), RC = 182, az = T.azar(17);
+  // ---------- plato de loza con guarda pintada ----------
+  g.fillStyle = T.radial(g, C, C, 225, [[0, "#fff"], [0.8, "#f3f1ea"], [0.86, "#ffffff"], [0.95, "#ece8dc"], [1, "#a9a597"]]); T.disco(g, C, C, 225); g.fill();
+  g.fillStyle = T.lineal(g, 60, 60, 390, 390, [[0, "rgba(255,255,255,.7)"], [0.5, "rgba(255,255,255,0)"], [1, "rgba(70,70,95,.4)"]]); T.disco(g, C, C, 225); g.fill();
+  for (const r of [220, 190]) { g.strokeStyle = "#2a5aa8"; g.lineWidth = r === 220 ? 3 : 1.6; T.disco(g, C, C, r); g.stroke(); }
+  for (let i = 0; i < 24; i++) T.girado(g, i * 15, () => { const y = C - 205; if (i % 2) { g.fillStyle = "#2a5aa8"; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(C, y + 7); g.quadraticCurveTo(C + s * 13, y + 3, C + s * 10, y - 7); g.quadraticCurveTo(C + s * 2, y - 4, C, y + 7); g.fill(); } T.disco(g, C, y - 7, 1.9); g.fillStyle = "#d8483a"; g.fill(); } else { for (let p = 0; p < 5; p++) { const [px, py] = T.pol(5, p * 72, C, y); T.disco(g, px, py, 3.7); g.fillStyle = "#3f74c8"; g.fill(); } T.disco(g, C, y, 2.7); g.fillStyle = "#ffcf4a"; g.fill(); } });
+  // ---------- caldo ----------
+  g.save(); T.disco(g, C, C, RC); g.clip(); const im = g.getImageData(0, 0, 450, 450), n = T.B.ruido(14, [120, 50, 20], [1, 0.6, 0.25]);
+  for (let y = 40; y < 410; y++) for (let x = 40; x < 410; x++) { const r = Math.hypot(x - C, y - C); if (r > RC) continue; const t = n(x, y), b = 1.06 - (r / RC) ** 3 * 0.3 + (t - 0.5) * 0.24 - (x + y - 450) / 1900, k = (y * 450 + x) * 4; im.data[k] = Math.min(255, 238 * b); im.data[k + 1] = 142 * b * (0.94 + t * 0.12); im.data[k + 2] = 38 * b; }
+  g.putImageData(im, 0, 0); g.restore();
+  g.save(); T.disco(g, C, C, RC); g.clip(); g.shadowColor = "rgba(90,30,0,.85)"; g.shadowBlur = 18; g.shadowOffsetX = 5; g.shadowOffsetY = 8; g.strokeStyle = "#000"; g.lineWidth = 8; T.disco(g, C, C, RC + 4); g.stroke();
+  g.restore(); g.save(); g.strokeStyle = "rgba(120,58,14,.8)"; g.lineWidth = 2.4; T.disco(g, C, C, RC); g.stroke();
+  // gotitas de aceite
+  g.restore(); for (let i = 0; i < 90; i++) { const r = 2 + az() ** 2 * 9, [x, y] = T.pol(Math.sqrt(az()) * (RC - 14), az() * 360); g.fillStyle = T.radial(g, x, y, r, [[0, "rgba(255,225,120,.3)"], [0.8, "rgba(255,215,100,.36)"], [1, "rgba(190,90,10,.35)"]]); T.disco(g, x, y, r); g.fill(); g.strokeStyle = "rgba(255,250,210,.75)"; g.lineWidth = 0.9; g.beginPath(); g.arc(x, y, r * 0.72, 3.3, 4.6); g.stroke(); }
+  // ---------- fideos: una letra gruesa con canto, luz y sombra ----------
+  const fideo = (k, s, x, y, tam, giro) => { k.save(); k.translate(x, y); k.rotate(T.rad(giro)); k.font = `${tam}px "nunito800"`; k.textAlign = "center"; k.textBaseline = "middle"; k.lineJoin = "round"; const w = tam * 0.075;
+    k.save(); k.shadowColor = "rgba(110,35,0,.75)"; k.shadowBlur = tam * 0.09; k.shadowOffsetX = tam * 0.03; k.shadowOffsetY = tam * 0.06; k.lineWidth = w; k.strokeStyle = "#c98a34"; k.strokeText(s, 0, 0); k.restore();
+    for (const [d, col] of [[0.034, "#c4842e"], [0.018, "#e0a850"], [0, "#ffe7a6"]]) { k.lineWidth = w; k.strokeStyle = k.fillStyle = col; k.strokeText(s, tam * d * 0.6, tam * d); k.fillText(s, tam * d * 0.6, tam * d); }
+    k.lineWidth = Math.max(0.8, tam * 0.018); k.strokeStyle = "rgba(255,253,235,.95)"; k.strokeText(s, -tam * 0.012, -tam * 0.016); k.fillStyle = "#fbdc92"; k.fillText(s, tam * 0.004, tam * 0.008); k.restore(); };
+  const zana = (k, x, y, r) => { T.conSombra(k, () => { T.disco(k, x, y, r); k.fillStyle = "#c2480c"; k.fill(); }, { blur: 5, dx: 2, dy: 3, color: "rgba(110,35,0,.7)" }); T.disco(k, x, y, r - 0.8); k.fillStyle = T.radial(k, x, y, r, [[0, "#ffb050"], [0.42, "#ff9a34"], [0.5, "#f57a1c"], [1, "#ff8a2c"]]); k.fill(); k.strokeStyle = "rgba(255,215,150,.6)"; k.lineWidth = 0.9; for (let i = 0; i < 9; i++) { k.beginPath(); k.moveTo(...T.pol(r * 0.45, i * 40, x, y)); k.lineTo(...T.pol(r * 0.8, i * 40 + 6, x, y)); k.stroke(); } };
+  const arv = (k, x, y, r) => { T.conSombra(k, () => { T.disco(k, x, y, r); k.fillStyle = "#3b6b14"; k.fill(); }, { blur: 5, dx: 2, dy: 3, color: "rgba(110,35,0,.75)" }); T.disco(k, x, y, r); k.fillStyle = T.radial(k, x, y, r * 1.2, [[0, "#d2f07a"], [0.4, "#8fc83c"], [1, "#3f7a18"]], x - r * 0.35, y - r * 0.4); k.fill(); };
+  const pere = (k, x, y, s, q) => { k.save(); k.translate(x, y); k.rotate(q); k.fillStyle = "#3f8a2c"; for (const [a, b, r] of [[0, -4, 3.4], [-4, 0, 3], [4, 0, 3], [-2, 3, 2.2], [2.5, 3.4, 2.2]]) { T.disco(k, a * s, b * s, r * s); k.fill(); } k.fillStyle = "rgba(190,235,130,.6)"; T.disco(k, -s, -4 * s, 1.3 * s); k.fill(); k.restore(); };
+  // dos tandas de cosas flotando: arriba y abajo de la hora
+  const LE = "SOPAFIDEOQUERMTLNGBC", libre = [], cabe = (x, y, r) => Math.hypot(x - C, y - C) < RC - r - 5 && Math.abs(y - 216) > 54 + r && !(Math.abs(y - 326) < 20 + r && Math.abs(x - C) < 66 + r) && libre.every(([a, b, q]) => Math.hypot(a - x, b - y) > q + r + 1.5);
+  const capas = [T.lienzo(), T.lienzo()]; let puestas = 0; for (let i = 0; i < 9000 && puestas < 74; i++) { const tipo = puestas < 5 ? "z" : puestas < 12 ? "a" : puestas > 58 ? "p" : "l", r = { z: 14, a: 7.5, l: 11, p: 5 }[tipo], x = 40 + az() * 370, y = 40 + az() * 370; if (!cabe(x, y, r)) continue; libre.push([x, y, r]); const k = T.g(capas[puestas % 2]); if (tipo === "z") zana(k, x, y, r); else if (tipo === "a") arv(k, x, y, r); else if (tipo === "p") pere(k, x, y, 0.95, az() * 6); else fideo(k, LE[Math.floor(az() * LE.length)], x, y, 27, az() * 360 - 180); puestas++; }
+  imagenes.plato = c; imagenes.flota0 = capas[0]; imagenes.flota1 = capas[1];
+  const W = 96, H = 116; for (let i = 0; i < 10; i++) { const l = T.lienzo(W, H); fideo(T.g(l), String(i), W / 2, H / 2 + 5, 108, 0); imagenes["n" + i] = l; const m = T.lienzo(W, H), k = T.g(m); k.font = '108px "nunito800"'; k.textAlign = "center"; k.textBaseline = "middle"; k.lineWidth = 2.4; k.strokeStyle = "#f0cf86"; k.strokeText(String(i), W / 2, H / 2 + 5); imagenes["m" + i] = m; }
+  const p2 = T.lienzo(30, 80), kp = T.g(p2); arv(kp, 14, 20, 10); arv(kp, 14, 56, 10); imagenes.puntos = p2;
+  // brillo del caldo y vapor
+  const br = T.lienzo(225, 225), kb = T.g(br); kb.filter = "blur(5px)"; kb.strokeStyle = "rgba(255,250,225,.6)"; kb.lineCap = "round"; kb.lineWidth = 6; kb.beginPath(); kb.arc(112, 112, 80, 3.5, 4.35); kb.stroke(); kb.lineWidth = 4; kb.beginPath(); kb.arc(112, 112, 81, 0.5, 0.95); kb.stroke(); imagenes.brillo = br;
+  const va = T.lienzo(120, 170), kv = T.g(va); kv.filter = "blur(8px)"; kv.lineCap = "round"; for (const [x, w, a] of [[42, 15, 0.42], [74, 11, 0.36]]) { kv.strokeStyle = `rgba(255,255,255,${a})`; kv.lineWidth = w; kv.beginPath(); kv.moveTo(x, 148); kv.bezierCurveTo(x - 34, 112, x + 36, 82, x + 2, 50); kv.quadraticCurveTo(x - 14, 36, x + 6, 20); kv.stroke(); } imagenes.vapor = CL_P.mitad(va);
+  const a = T.lienzo(), ka = T.g(a); ka.strokeStyle = "#35609e"; ka.lineWidth = 1.5; for (const r of [220, 190]) { T.disco(ka, C, C, r); ka.stroke(); } for (let i = 0; i < 24; i += 2) { const [x, y] = T.pol(205, i * 15); T.disco(ka, x, y, 4.5); ka.stroke(); } ka.fillStyle = "#7fae3c"; for (const y of [198, 234]) { T.disco(ka, C, y, 6); ka.fill(); } imagenes.amb = a;
+  const PX = [88, 164, 286, 362], EX = [["floor([HOUR_0_23] / 10)", 2], ["[HOUR_0_23] % 10", 9], ["floor([MINUTE] / 10)", 5], ["[MINUTE] % 10", 9]], G = [-5, 4, -3, 6];
+  const cif = (p, nn, mov) => EX.map(([e, t], i) => X.grupo(nn + i + "_g", X.cifra(nn + i, p, 0, 0, W, H, e, t), { x: PX[i] - W / 2, y: 216 - H / 2 + (i % 2 ? 4 : -4), width: W, height: H, angle: mov ? undefined : G[i], pivotX: 0.5, pivotY: 0.5, extra: mov ? X.transform("angle", `${G[i]} + ${A.onda([10, 12, 15, 10][i], i * 0.27)} * 2.4`) + X.transform("y", `${216 - H / 2 + (i % 2 ? 4 : -4)} + ${A.onda([6, 5, 6, 5][i], i * 0.31)} * 2`) : "" }));
+  const FR = CL_P.frio(12), vap = (i, x, y, p, f) => X.imagen("va" + i, "vapor", { x, y, w: 120, h: 170, alpha: 0, extra: X.transform("y", `${y} - (${A.ciclo(p, f)}) * 60`) + X.transform("alpha", `sin((${A.ciclo(p, f)}) * 3.14159) * (${FR} ? 230 : 120)`) });
+  const dia = (n, dx, dy, col) => X.texto(n, 125 + dx, 307 + dy, 200, 38, X.plantilla("%s %d", ["[DAY_OF_WEEK_S]", "[DAY]"], true), { fuente: "letra", tam: 29, color: col });
+  const partes = [X.imagen("plato", "plato"), X.imagen("flota0", "flota0", { extra: X.gyro(0.12) + X.transform("angle", `${A.onda(30)} * 1.6`) }), X.imagen("flota1", "flota1", { extra: X.gyro(-0.1) + X.transform("angle", `${A.onda(20, 0.4)} * -1.6`) }),
+    dia("d1", 2, 3, "#9C4A0C"), dia("d2", 1, 1, "#C98A34"), dia("d3", 0, 0, "#FFE9B0"), X.imagen("puntos", "puntos", { x: 211, y: 178, w: 30, h: 80, extra: X.transform("y", `178 + ${A.onda(6, 0.6)} * 2`) }), ...cif("n", "v", true), X.imagen("brillo", "brillo", { extra: X.gyro(0.3) }), vap(0, 70, 130, 6, 0), vap(1, 176, 90, 6, 0.33), vap(2, 268, 140, 6, 0.66)];
+  return {
+    ficha: { nombre: "Sopa", descripcion: "La hora escrita con fideos en un plato de sopa de letras. Todo flota, se mece y se corre cuando movés la muñeca, y si hace frío humea más.", estilo: "Animada", acento: "#EE8E26" },
+    tipo: "DIGITAL", comentario: "Cifras de fideo (imagen por número) que se mecen; vapor según la temperatura.", imagenes,
+    xml: X.soloActiva(partes) + X.soloAmbiente([X.imagen("amb", "amb"), ...cif("m", "w", false)]),
+    fuentes: { letra: { archivo: "nunito800.ttf", texto: "ABCDEFGHIJKLMNOPQRSTUVWXYZÁÉÍÓÚÑ. 0123456789" } },
+  };
+});

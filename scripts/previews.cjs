@@ -338,10 +338,11 @@ async function main() {
     // miércoles 16 de diciembre de 2026 (sólo para el preview)
     const fecha = { dia: 16, semana: 3, mes: 12, anio: 2026, diaDelAnio: 350 };
     // Variantes de prueba (no tocan los previews de la cara): TW_SALIDA=/ruta.png con TW_HORA=22:15:00, TW_CLIMA=6,
-    // TW_TEMP=8, TW_BATERIA=10, TW_PASOS=95 (porcentaje), TW_LUNA=14.
+    // TW_TEMP=8, TW_BATERIA=10, TW_PASOS=95 (porcentaje), TW_LUNA=14, TW_MES=7 (con TW_SALIDA).
     const e = process.env, num = (v) => (v === undefined || v === "" ? undefined : Number(v));
     fecha.prueba = { hora: e.TW_HORA, clima: num(e.TW_CLIMA), temp: num(e.TW_TEMP), bateria: num(e.TW_BATERIA), pasos: num(e.TW_PASOS), luna: num(e.TW_LUNA) };
     if (e.TW_SALIDA) {
+      if (e.TW_MES) fecha.mes = num(e.TW_MES);
       const r = await pagina.evaluate(([x, f, a, d, im]) => dibujar(x, f, a, d, im), [xml, fuentes, e.TW_AMBIENTE === "1", fecha, imagenes]);
       fs.writeFileSync(e.TW_SALIDA, Buffer.from(r.png.split(",")[1], "base64"));
       if (r.avisos.length) console.log(`  OJO: el preview no sabe dibujar: ${r.avisos.join(", ")}.`);

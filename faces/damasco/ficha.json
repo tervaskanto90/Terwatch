@@ -1,0 +1,12 @@
+{
+  "id": "damasco",
+  "nombre": "Damasco",
+  "descripcion": "Acero plegado muchas veces, como el de los cuchillos antiguos: cada veta es una capa. Números claros incrustados y agujas pintadas sólo con el calor de la llama.",
+  "estilo": "Analógica",
+  "acento": "#6E7FE0",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-23"
+}

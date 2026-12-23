@@ -1,0 +1,12 @@
+{
+  "id": "pool",
+  "nombre": "Pool",
+  "descripcion": "La hora en cuatro bolas sobre el paño azul, cada número con su color de siempre. La bola blanca corre pegada a la banda y da una vuelta por minuto.",
+  "estilo": "Digital",
+  "acento": "#1F8FBF",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-23"
+}

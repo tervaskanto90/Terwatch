@@ -1,0 +1,12 @@
+{
+  "id": "globos",
+  "nombre": "Globos",
+  "descripcion": "Dos globos flotan sobre un valle de viñas: el rojo lleva la hora y el turquesa los minutos. Cada tanto prenden el fuego y se iluminan por dentro. El cielo sigue la hora y el clima de verdad.",
+  "estilo": "Animada",
+  "acento": "#E8413C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-23"
+}
