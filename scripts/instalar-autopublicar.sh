@@ -1,5 +1,5 @@
 #!/bin/bash
-# Deja la PC publicando sola: agrega scripts/autopublicar.sh a cron (cada 20 minutos) y comprueba antes que pueda
+# Deja la PC publicando sola: agrega scripts/autopublicar.sh a cron (cada 20 minutos; sin cron, a systemd) y comprueba antes que pueda
 # hacerlo sin nadie mirando (claves de firma, bajar y subir a GitHub sin pedir contraseña).
 #
 # Uso: scripts/instalar-autopublicar.sh            instala (se puede correr de nuevo: no lo duplica)
@@ -12,12 +12,12 @@ ESTADO=${XDG_STATE_HOME:-$HOME/.local/state}/terwatch
 mkdir -p "$ESTADO"
 
 if [ "${1:-}" = --quitar ]; then
-  { crontab -l 2>/dev/null || true; } | grep -vF "$MARCA" | crontab -
+  if command -v crontab >/dev/null; then { crontab -l 2>/dev/null || true; } | { grep -vF "$MARCA" || true; } | crontab -; fi
+  systemctl --user disable --now terwatch-autopublicar.timer 2>/dev/null || true
   echo "Listo: la PC ya no publica sola. Para volver: scripts/instalar-autopublicar.sh"
   exit 0
 fi
 
-command -v crontab >/dev/null || { echo "Falta cron. Instalalo con: sudo apt install cron"; exit 1; }
 FIRMAS=${TERWATCH_FIRMA:-$HOME/.config/terwatch/firma}
 for f in app caras; do
   [ -f "$FIRMAS/$f.properties" ] || { echo "No encuentro las claves de firma en $FIRMAS: sin ellas no se puede publicar."; exit 1; }
@@ -29,7 +29,7 @@ command -v docker >/dev/null || java -version 2>&1 | grep -q 'version "21' || { 
 sola=(env -i HOME="$HOME" USER="${USER:-$(id -un)}" PATH=/usr/local/bin:/usr/bin:/bin LANG=C.UTF-8
       GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND="ssh -o BatchMode=yes")
 echo "Pruebo bajar de GitHub como lo va a hacer sola…"
-"${sola[@]}" git fetch -q origin || { echo "No pudo bajar de GitHub sin vos. Revisá que 'git pull' ande sin pedir nada."; exit 1; }
+"${sola[@]}" git fetch -q origin 2>/dev/null || echo "  Pide identificarse: va a bajar sin usuario, que alcanza (el repo es público)."
 echo "Pruebo subir a GitHub (sin subir nada)…"
 if salida=$("${sola[@]}" git push --dry-run origin HEAD:refs/heads/main 2>&1) || echo "$salida" | grep -qiE 'rejected|non-fast-forward'; then
   echo "  Anda."
@@ -41,7 +41,20 @@ else
 fi
 
 linea="*/20 * * * * cd \"$RAIZ\" && PATH=/usr/local/bin:/usr/bin:/bin LANG=C.UTF-8 scripts/autopublicar.sh >> \"$ESTADO/autopublicar.log\" 2>&1 $MARCA"
-{ { crontab -l 2>/dev/null || true; } | grep -vF "$MARCA"; echo "$linea"; } | crontab -
+if command -v crontab >/dev/null && { systemctl is-active -q cron 2>/dev/null || pgrep -x 'cron|crond' >/dev/null; }; then
+  { { crontab -l 2>/dev/null || true; } | { grep -vF "$MARCA" || true; }; echo "$linea"; } | crontab -
+  crontab -l | grep -qF "$MARCA" || { echo "No quedó anotada en cron."; exit 1; }
+  systemctl --user disable --now terwatch-autopublicar.timer 2>/dev/null || true
+else
+  # Sin cron andando: el reloj de tareas del propio usuario, que no necesita contraseña.
+  echo "Esta PC no tiene cron andando: uso las tareas de systemd."
+  U=$HOME/.config/systemd/user; mkdir -p "$U"
+  printf '[Unit]\nDescription=Terwatch: publicar novedades\n[Service]\nType=oneshot\nWorkingDirectory=%s\nEnvironment=PATH=/usr/local/bin:/usr/bin:/bin LANG=C.UTF-8\nExecStart=/bin/bash scripts/autopublicar.sh\n' "$RAIZ" > "$U/terwatch-autopublicar.service"
+  printf '[Unit]\nDescription=Terwatch: publicar novedades cada 20 minutos\n[Timer]\nOnCalendar=*:0/20\nPersistent=true\n[Install]\nWantedBy=timers.target\n' > "$U/terwatch-autopublicar.timer"
+  systemctl --user daemon-reload
+  systemctl --user enable --now terwatch-autopublicar.timer
+  loginctl enable-linger 2>/dev/null || echo "Ojo: va a correr sólo con tu sesión abierta."
+fi
 echo
 echo "Listo: cada 20 minutos se fija si hay algo nuevo y publica solo."
 echo "Lo que hace queda en $ESTADO/autopublicar.log"

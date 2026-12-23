@@ -32,7 +32,7 @@ en_docker() {
   mkdir -p "$TW_CACHE/gradle" "$TW_CACHE/herramientas" "$TW_FIRMAS"; chmod 700 "$TW_FIRMAS"
   # Topes de CPU y memoria: la PC también es el servidor de TerFlix.
   # shellcheck disable=SC2086
-  docker run --rm "${red[@]}" --user "$(id -u):$(id -g)" --cpus 2 --memory 6g ${TERWATCH_DOCKER_ARGS:-} \
+  docker run --rm --label terwatch-compila "${red[@]}" --user "$(id -u):$(id -g)" --cpus 2 --memory 6g ${TERWATCH_DOCKER_ARGS:-} \
     -e HOME=/tmp -e TERWATCH_EN_DOCKER=1 -e TERWATCH_FIRMA="$TW_FIRMAS" \
     -e GRADLE_USER_HOME=/cache/gradle -e TERWATCH_HERRAMIENTAS=/cache/herramientas \
     -v "$PWD:$PWD" -w "$PWD" -v "$TW_CACHE:/cache" -v "$TW_FIRMAS:$TW_FIRMAS:$modo" \
