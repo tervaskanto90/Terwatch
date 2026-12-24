@@ -1,9 +1,3 @@
 # Notas de la próxima versión: de 3 a 6 líneas cortas para quien usa la app, sin palabras técnicas.
 # Con las notas escritas, la PC publica sola (scripts/autopublicar.sh) cuando lo último lleve 45 minutos quieto.
 # Al publicar pasan a docs/CHANGELOG.md y acá quedan sólo estas líneas con #.
-10 caras nuevas: ya son 120
-De colección: Ópalo, Vitral, Pavo real y Bronce
-Con movimiento: Glaciar, Fogón, Subte y Vuelos
-Para reírse un rato: Mate y Huevo frito
-Tus favoritas ahora tienen un corazón en la lista
-La app se entiende mejor con el lector de pantalla

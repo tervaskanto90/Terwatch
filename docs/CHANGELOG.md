@@ -40,3 +40,11 @@
 - Para divertirse: la hora en bolas de pool, en una sopa de letras o en una torta
 - Mis caras: buscador, favoritas, filtro de nuevas y el orden que quieras
 - La app pesa menos y se ve igual
+
+## 1.6.0 (26122401) — 2026-12-24
+- 10 caras nuevas: ya son 120
+- De colección: Ópalo, Vitral, Pavo real y Bronce
+- Con movimiento: Glaciar, Fogón, Subte y Vuelos
+- Para reírse un rato: Mate y Huevo frito
+- Tus favoritas ahora tienen un corazón en la lista
+- La app se entiende mejor con el lector de pantalla
