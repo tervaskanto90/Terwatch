@@ -1,0 +1,12 @@
+{
+  "id": "subte",
+  "nombre": "Subte",
+  "descripcion": "El andén de siempre, con su mural de azulejos. Una vez por minuto entra el tren amarillo, para y sigue viaje, y el cartel cuenta los segundos que faltan. En hora pico se llena de gente.",
+  "estilo": "Animada",
+  "acento": "#F0B41C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-24"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "glaciar",
+  "nombre": "Glaciar",
+  "descripcion": "Una pared de hielo azul frente al lago. Una vez por minuto se desprende un bloque, cae al agua y levanta una ola. El cielo sigue la hora y el clima de verdad.",
+  "estilo": "Animada",
+  "acento": "#2FA3CF",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-24"
+}

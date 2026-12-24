@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Subte (WFF 4). El tren entra al segundo 30 y sale al 44; más gente en las horas pico.
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="fondo" x="0" y="0" width="450" height="450"><Image resource="fondo"/></PartImage>
+        <PartImage name="luz" x="0" y="200" width="200" height="150" alpha="0"><Image resource="luz"/><Transform target="x" value="520 - (1 - (1 - clamp(([SECOND_MILLISECOND] - 30) / 4, 0, 1)) * (1 - clamp(([SECOND_MILLISECOND] - 30) / 4, 0, 1))) * 605 - clamp(([SECOND_MILLISECOND] - 44) / 4, 0, 1) * clamp(([SECOND_MILLISECOND] - 44) / 4, 0, 1) * 580 - 120"/><Transform target="alpha" value="[SECOND_MILLISECOND] >= 28 &amp;&amp; [SECOND_MILLISECOND] &lt;= 48 ? 235 : 0"/></PartImage>
+        <PartImage name="tren" x="520" y="184" width="620" height="176"><Image resource="tren"/><Transform target="x" value="520 - (1 - (1 - clamp(([SECOND_MILLISECOND] - 30) / 4, 0, 1)) * (1 - clamp(([SECOND_MILLISECOND] - 30) / 4, 0, 1))) * 605 - clamp(([SECOND_MILLISECOND] - 44) / 4, 0, 1) * clamp(([SECOND_MILLISECOND] - 44) / 4, 0, 1) * 580"/><Transform target="y" value="184 + ([SECOND_MILLISECOND] >= 34 &amp;&amp; [SECOND_MILLISECOND] &lt;= 44 ? 0 : sin(([SECOND_MILLISECOND] / 0.5 + 0) * 6.283185) * 0.8)"/></PartImage>
+        <PartImage name="anden" x="0" y="0" width="450" height="450"><Image resource="anden"/></PartImage>
+        <PartImage name="pocos" x="0" y="300" width="450" height="130"><Image resource="pocos"/><Transform target="y" value="300 + sin(([SECOND_MILLISECOND] / 4 + 0) * 6.283185) * 0.7"/></PartImage>
+        <PartImage name="muchos" x="0" y="312" width="450" height="130" alpha="0"><Image resource="muchos"/><Transform target="alpha" value="(([HOUR_0_23] >= 7 &amp;&amp; [HOUR_0_23] &lt;= 9) || ([HOUR_0_23] >= 17 &amp;&amp; [HOUR_0_23] &lt;= 20)) ? 255 : 0"/><Transform target="y" value="312 + sin(([SECOND_MILLISECOND] / 5 + 0.4) * 6.283185) * 0.7"/></PartImage>
+        <PartImage name="cartel" x="75" y="48" width="300" height="122"><Image resource="cartel"/></PartImage>
+        <PartText name="hora" x="85" y="76" width="280" height="58"><Text align="CENTER"><Font family="led" size="44" color="#FFB23E"><OutGlow color="#99FF7A00" radius="8"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></OutGlow></Font></Text></PartText>
+        <PartText name="c1" x="90" y="132" width="270" height="24" alpha="0"><Text align="CENTER"><Font family="led" size="13" color="#FF8A2C"><Template>TREN EN %d s<Parameter expression="([SECOND_MILLISECOND] >= 30 ? 0 : floor(30 - [SECOND_MILLISECOND] + 0.999))"/></Template></Font></Text><Transform target="alpha" value="[SECOND_MILLISECOND] >= 30 ? 0 : 1 ? 255 : 0"/></PartText>
+        <PartText name="c2" x="90" y="132" width="270" height="24" alpha="0"><Text align="CENTER"><Font family="led" size="13" color="#FF8A2C">LLEGA EL TREN</Font></Text><Transform target="alpha" value="[SECOND_MILLISECOND] >= 30 &amp;&amp; [SECOND_MILLISECOND] &lt;= 34 ? 255 : 0"/></PartText>
+        <PartText name="c3" x="90" y="132" width="270" height="24" alpha="0"><Text align="CENTER"><Font family="led" size="13" color="#FF8A2C">SUBIR Y BAJAR</Font></Text><Transform target="alpha" value="[SECOND_MILLISECOND] > 34 &amp;&amp; [SECOND_MILLISECOND] &lt;= 44 ? 255 : 0"/></PartText>
+        <PartText name="c4" x="90" y="132" width="270" height="24" alpha="0"><Text align="CENTER"><Font family="led" size="13" color="#FF8A2C"><Template>FECHA %d/%d<Parameter expression="[DAY]"/><Parameter expression="[MONTH]"/></Template></Font></Text><Transform target="alpha" value="[SECOND_MILLISECOND] > 44 ? 255 : 0"/></PartText><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="amb" x="0" y="0" width="450" height="450"><Image resource="amb"/></PartImage>
+        <PartText name="hora_a" x="85" y="86" width="280" height="58"><Text align="CENTER"><Font family="led" size="44" color="#D8923A"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+    </Scene>
+</WatchFace>

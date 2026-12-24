@@ -1,0 +1,12 @@
+{
+  "id": "vuelos",
+  "nombre": "Vuelos",
+  "descripcion": "El cartel de partidas de un aeropuerto, con sus chapitas que giran. Los destinos son los tuyos: casa, el finde, los pasos, la batería y el clima. Por el ventanal pasan aviones.",
+  "estilo": "Animada",
+  "acento": "#F2C12C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-24"
+}

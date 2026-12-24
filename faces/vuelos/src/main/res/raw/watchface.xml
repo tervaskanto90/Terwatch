@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vuelos (WFF 4). Cartel de chapas con datos del día; un avión rueda y otro despega detrás del vidrio.
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="dia" x="0" y="322" width="450" height="130"><Image resource="dia"/></PartImage>
+        <PartImage name="ocaso" x="0" y="322" width="450" height="130" alpha="0"><Image resource="ocaso"/><Transform target="alpha" value="(clamp(1 - abs([HOUR_0_23_MINUTE] - 6.5), 0, 1) + clamp(1 - abs([HOUR_0_23_MINUTE] - 19.5), 0, 1)) * 255"/></PartImage>
+        <PartImage name="noche" x="0" y="322" width="450" height="130" alpha="0"><Image resource="noche"/><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/></PartImage>
+        <PartImage name="despega" x="-90" y="360" width="84" height="30"><Image resource="avion"/><Transform target="x" value="-90 + clamp(([SECOND_MILLISECOND] - 34) / 9, 0, 1) * 560"/><Transform target="y" value="366 - clamp(([SECOND_MILLISECOND] - 37.5) / 6, 0, 1) * 62"/><Transform target="angle" value="0 - clamp(([SECOND_MILLISECOND] - 37) / 2, 0, 1) * 13"/></PartImage>
+        <PartImage name="pista" x="0" y="322" width="450" height="150"><Image resource="pista"/></PartImage>
+        <PartImage name="pista_n" x="0" y="322" width="450" height="150" alpha="0"><Image resource="pista_n"/><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/></PartImage>
+        <PartImage name="luces" x="0" y="322" width="450" height="150" alpha="0"><Image resource="luces"/><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/></PartImage>
+        <Group name="rodando" x="-220" y="374" width="210" height="74">
+        <PartImage name="rue" x="0" y="50" width="210" height="20"><Image resource="ruedas"/></PartImage>
+        <PartImage name="av" x="0" y="0" width="210" height="74"><Image resource="avion"/></PartImage><Transform target="x" value="-220 + fract([SECOND_MILLISECOND] / 30 + 0.5) * 690"/>
+        </Group>
+        <Group name="gris" x="0" y="0" width="450" height="450" alpha="0">
+        <PartDraw name="gris_r" x="0" y="322" width="450" height="128"><Rectangle x="0" y="0" width="450" height="128"><Fill color="#78707C8A"/></Rectangle></PartDraw><Transform target="alpha" value="([WEATHER.CONDITION] == 2 || [WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 9 || [WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11 || [WEATHER.CONDITION] == 3 || [WEATHER.CONDITION] == 13) ? 255 : 0"/>
+        </Group>
+        <PartImage name="sala" x="0" y="0" width="450" height="450"><Image resource="sala"/></PartImage>
+        <PartText name="h0" x="97" y="41" width="57" height="94"><Text align="CENTER"><Font family="hora" size="82" color="#FFFDF2"><Template>%d<Parameter expression="floor([HOUR_0_23] / 10)"/></Template></Font></Text></PartText>
+        <PartText name="h1" x="158" y="41" width="57" height="94"><Text align="CENTER"><Font family="hora" size="82" color="#FFFDF2"><Template>%d<Parameter expression="[HOUR_0_23] % 10"/></Template></Font></Text></PartText>
+        <PartText name="h2" x="235" y="41" width="57" height="94"><Text align="CENTER"><Font family="hora" size="82" color="#FFFDF2"><Template>%d<Parameter expression="floor([MINUTE] / 10)"/></Template></Font></Text></PartText>
+        <PartText name="h3" x="296" y="41" width="57" height="94"><Text align="CENTER"><Font family="hora" size="82" color="#FFFDF2"><Template>%d<Parameter expression="[MINUTE] % 10"/></Template></Font></Text></PartText>
+        <PartText name="v0" x="44" y="159" width="73" height="28"><Text align="START"><Font family="chapa" size="24" color="#FFC23C">TW101</Font></Text></PartText>
+        <PartText name="d0" x="121" y="159" width="151" height="28"><Text align="START"><Font family="chapa" size="24" color="#F4F0DE">CASA</Font></Text></PartText>
+        <PartText name="e0_0" x="277" y="159" width="138" height="28" alpha="0"><Text align="START"><Font family="chapa" size="24" color="#6CE08A">DÍA LIBRE</Font></Text><Transform target="alpha" value="([DAY_OF_WEEK] == 1 || [DAY_OF_WEEK] == 7) ? 255 : 0"/></PartText>
+        <PartText name="e0_1" x="277" y="159" width="138" height="28" alpha="0"><Text align="START"><Font family="chapa" size="24" color="#6CE08A">EN HORA</Font></Text><Transform target="alpha" value="!([DAY_OF_WEEK] == 1 || [DAY_OF_WEEK] == 7) &amp;&amp; [HOUR_0_23] &lt;= 16 ? 255 : 0"/></PartText>
+        <PartText name="e0_2" x="277" y="159" width="138" height="28" alpha="0"><Text align="START"><Font family="chapa" size="24" color="#FFC23C">EMBARCA</Font></Text><Transform target="alpha" value="!([DAY_OF_WEEK] == 1 || [DAY_OF_WEEK] == 7) &amp;&amp; [HOUR_0_23] == 17 ? 255 : 0"/></PartText>
+        <PartText name="e0_3" x="277" y="159" width="138" height="28" alpha="0"><Text align="START"><Font family="chapa" size="24" color="#F4F0DE">DESPEGÓ</Font></Text><Transform target="alpha" value="!([DAY_OF_WEEK] == 1 || [DAY_OF_WEEK] == 7) &amp;&amp; [HOUR_0_23] >= 18 ? 255 : 0"/></PartText>
+        <PartText name="v1" x="44" y="188" width="73" height="28"><Text align="START"><Font family="chapa" size="24" color="#FFC23C">TW202</Font></Text></PartText>
+        <PartText name="d1" x="121" y="188" width="151" height="28"><Text align="START"><Font family="chapa" size="24" color="#F4F0DE">FINDE</Font></Text></PartText>
+        <PartText name="e1_0" x="277" y="188" width="138" height="28" alpha="0"><Text align="START"><Font family="chapa" size="24" color="#6CE08A">YA LLEGÓ</Font></Text><Transform target="alpha" value="([DAY_OF_WEEK] == 1 || [DAY_OF_WEEK] == 7) ? 255 : 0"/></PartText>
+        <PartText name="e1_1" x="277" y="188" width="138" height="28" alpha="0"><Text align="START"><Font family="chapa" size="24" color="#FFC23C">EMBARCA</Font></Text><Transform target="alpha" value="[DAY_OF_WEEK] == 6 ? 255 : 0"/></PartText>
+        <PartText name="e1_2" x="277" y="188" width="138" height="28" alpha="0"><Text align="START"><Font family="chapa" size="24" color="#F4F0DE"><Template>EN %d DÍAS<Parameter expression="7 - [DAY_OF_WEEK]"/></Template></Font></Text><Transform target="alpha" value="[DAY_OF_WEEK] >= 2 &amp;&amp; [DAY_OF_WEEK] &lt;= 5 ? 255 : 0"/></PartText>
+        <PartText name="v2" x="44" y="217" width="73" height="28"><Text align="START"><Font family="chapa" size="24" color="#FFC23C">TW303</Font></Text></PartText>
+        <PartText name="d2" x="121" y="217" width="151" height="28"><Text align="START"><Font family="chapa" size="24" color="#F4F0DE">PASOS</Font></Text></PartText>
+        <PartText name="e2_0" x="277" y="217" width="138" height="28" alpha="0"><Text align="START"><Font family="chapa" size="24" color="#6CE08A"><Template>%d<Parameter expression="[STEP_COUNT]"/></Template></Font></Text><Transform target="alpha" value="[STEP_PERCENT] >= 100 ? 255 : 0"/></PartText>
+        <PartText name="e2_1" x="277" y="217" width="138" height="28" alpha="0"><Text align="START"><Font family="chapa" size="24" color="#F4F0DE"><Template>%d<Parameter expression="[STEP_COUNT]"/></Template></Font></Text><Transform target="alpha" value="!([STEP_PERCENT] >= 100) ? 255 : 0"/></PartText>
+        <PartText name="v3" x="44" y="246" width="73" height="28"><Text align="START"><Font family="chapa" size="24" color="#FFC23C">TW404</Font></Text></PartText>
+        <PartText name="d3" x="121" y="246" width="151" height="28"><Text align="START"><Font family="chapa" size="24" color="#F4F0DE">BATERÍA</Font></Text></PartText>
+        <PartText name="e3_0" x="277" y="246" width="138" height="28" alpha="0"><Text align="START"><Font family="chapa" size="24" color="#6CE08A"><Template>%d%%<Parameter expression="[BATTERY_PERCENT]"/></Template></Font></Text><Transform target="alpha" value="[BATTERY_PERCENT] > 20 ? 255 : 0"/></PartText>
+        <PartText name="e3_1" x="277" y="246" width="138" height="28" alpha="0"><Text align="START"><Font family="chapa" size="24" color="#FF6A54"><Template>%d%% BAJA<Parameter expression="[BATTERY_PERCENT]"/></Template></Font></Text><Transform target="alpha" value="[BATTERY_PERCENT] &lt;= 20 ? 255 : 0"/></PartText>
+        <PartText name="v4" x="44" y="275" width="73" height="28"><Text align="START"><Font family="chapa" size="24" color="#FFC23C">TW505</Font></Text></PartText>
+        <PartText name="d4" x="121" y="275" width="151" height="28"><Text align="START"><Font family="chapa" size="24" color="#F4F0DE">AFUERA</Font></Text></PartText>
+        <PartText name="e4_0" x="277" y="275" width="138" height="28" alpha="0"><Text align="START"><Font family="chapa" size="24" color="#FFC23C"><Template>%d° LLUVIA<Parameter expression="[WEATHER.TEMPERATURE]"/></Template></Font></Text><Transform target="alpha" value="([WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 9) ? 255 : 0"/></PartText>
+        <PartText name="e4_1" x="277" y="275" width="138" height="28" alpha="0"><Text align="START"><Font family="chapa" size="24" color="#FFC23C"><Template>%d° NIEVE<Parameter expression="[WEATHER.TEMPERATURE]"/></Template></Font></Text><Transform target="alpha" value="([WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11) ? 255 : 0"/></PartText>
+        <PartText name="e4_2" x="277" y="275" width="138" height="28" alpha="0"><Text align="START"><Font family="chapa" size="24" color="#F4F0DE"><Template>%d°<Parameter expression="[WEATHER.TEMPERATURE]"/></Template></Font></Text><Transform target="alpha" value="[WEATHER.CONDITION] > 0 &amp;&amp; !([WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 9 || [WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11) ? 255 : 0"/></PartText>
+        <PartText name="e4_3" x="277" y="275" width="138" height="28" alpha="0"><Text align="START"><Font family="chapa" size="24" color="#FF6A54">SIN DATOS</Font></Text><Transform target="alpha" value="[WEATHER.CONDITION] == 0 ? 255 : 0"/></PartText>
+        <PartImage name="eje" x="0" y="0" width="450" height="450"><Image resource="eje"/></PartImage>
+        <PartImage name="g0" x="44" y="161" width="364" height="25" alpha="0"><Image resource="giro0"/><Transform target="y" value="161 + (floor([SECOND_MILLISECOND] / 4 + 0.5) % 5) * 29"/><Transform target="alpha" value="fract([SECOND_MILLISECOND] / 4 + 0.5) &lt;= 0.14 &amp;&amp; floor([SECOND_MILLISECOND] * 12) % 2 == 0 ? 255 : 0"/></PartImage>
+        <PartImage name="g1" x="44" y="161" width="364" height="25" alpha="0"><Image resource="giro1"/><Transform target="y" value="161 + (floor([SECOND_MILLISECOND] / 4 + 0.5) % 5) * 29"/><Transform target="alpha" value="fract([SECOND_MILLISECOND] / 4 + 0.5) &lt;= 0.14 &amp;&amp; floor([SECOND_MILLISECOND] * 12) % 2 == 1 ? 255 : 0"/></PartImage>
+        <PartImage name="hoja3" x="296" y="46" width="57" height="42" alpha="0" pivotX="0.5" pivotY="1"><Image resource="hoja"/><Transform target="scaleY" value="clamp(cos([SECOND_MILLISECOND] * 6), 0.02, 1)"/><Transform target="alpha" value="[SECOND_MILLISECOND] &lt;= 0.26 ? 255 : 0"/></PartImage>
+        <PartImage name="hoja2" x="235" y="46" width="57" height="42" alpha="0" pivotX="0.5" pivotY="1"><Image resource="hoja"/><Transform target="scaleY" value="clamp(cos([SECOND_MILLISECOND] * 6), 0.02, 1)"/><Transform target="alpha" value="[SECOND_MILLISECOND] &lt;= 0.26 &amp;&amp; [MINUTE] % 10 == 0 ? 255 : 0"/></PartImage><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="amb" x="0" y="0" width="450" height="450"><Image resource="amb"/></PartImage>
+        <PartText name="a0" x="97" y="41" width="57" height="94"><Text align="CENTER"><Font family="hora" size="82" color="#CFCBBB"><Template>%d<Parameter expression="floor([HOUR_0_23] / 10)"/></Template></Font></Text></PartText>
+        <PartText name="a1" x="158" y="41" width="57" height="94"><Text align="CENTER"><Font family="hora" size="82" color="#CFCBBB"><Template>%d<Parameter expression="[HOUR_0_23] % 10"/></Template></Font></Text></PartText>
+        <PartText name="a2" x="235" y="41" width="57" height="94"><Text align="CENTER"><Font family="hora" size="82" color="#CFCBBB"><Template>%d<Parameter expression="floor([MINUTE] / 10)"/></Template></Font></Text></PartText>
+        <PartText name="a3" x="296" y="41" width="57" height="94"><Text align="CENTER"><Font family="hora" size="82" color="#CFCBBB"><Template>%d<Parameter expression="[MINUTE] % 10"/></Template></Font></Text></PartText>
+        <PartText name="fa" x="75" y="200" width="300" height="40"><Text align="CENTER"><Font family="chapa" size="26" color="#8C8A7E"><Upper><Template>%s %d<Parameter expression="[DAY_OF_WEEK_F]"/><Parameter expression="[DAY]"/></Template></Upper></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+    </Scene>
+</WatchFace>

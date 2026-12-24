@@ -133,6 +133,16 @@ marcas ni logos: cada una lleva su propio nombre en la esfera.
 | `bondi` | Animada | Colectivo de frente: cartel con la hora, patente con la fecha, faros de noche y limpiaparabrisas con lluvia. |
 | `pool` | Digital | Una bola por cifra con su color; la blanca corre por la banda y marca los segundos. |
 | `sopa` | Animada | Cifras de fideo que se mecen en el caldo; humea más si hace frío. |
+| `opalo` | Analógica | "Ópalo": piedra negra por celdas; una segunda capa de fuego se enciende al inclinar la muñeca. |
+| `vitral` | Analógica | Rosetón de vidrio y plomo; de noche se oscurece y queda una vela temblando en el centro. |
+| `pavorreal` | Analógica | "Pavo real": plumas dibujadas barba por barba en cinco vueltas; horas de oro. |
+| `bronce` | Analógica | Bisel de bronce con verdín, que se junta según la altura del relieve; fecha a las 3. |
+| `glaciar` | Animada | Al segundo 40 se desprende un bloque de hielo, salpica y hace una ola; vuelve a formarse al 55. |
+| `fogon` | Animada | "Fogón": el fuego se achica con la batería; Vía Láctea calculada de noche. |
+| `subte` | Animada | El tren entra al segundo 30 y sale al 44; el cartel cuenta lo que falta; más gente en hora pico. |
+| `vuelos` | Animada | Cartel de chapitas con datos del día (finde, pasos, batería, clima) y aviones detrás del vidrio. |
+| `mate` | Animada | La bombilla son los minutos y la medialuna, la hora; sube la espuma en cada minuto. |
+| `huevo` | Animada | "Huevo frito": tenedor = horas, cuchillo = minutos; la yema se achica con la batería. |
 
 Las letras de las caras son de Google Fonts, todas con licencia SIL Open Font License 1.1 (se pueden meter recortadas en
 una app): Cormorant Garamond, Barlow, Saira Condensed, IBM Plex Sans Condensed, Jost, Outfit, VT323, Share Tech Mono,

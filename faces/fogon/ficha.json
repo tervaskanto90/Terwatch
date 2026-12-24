@@ -1,0 +1,12 @@
+{
+  "id": "fogon",
+  "nombre": "Fogón",
+  "descripcion": "Campamento en el sur: carpa, guitarra y la pava en el fuego. Las llamas se achican cuando baja la batería, y de noche aparece la Vía Láctea.",
+  "estilo": "Animada",
+  "acento": "#F0802C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-24"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "mate",
+  "nombre": "Mate",
+  "descripcion": "Un mate visto de arriba sobre un poncho pampa. La bombilla marca los minutos y la medialuna, la hora. Cada minuto se ceba solo y sube la espuma; con poca batería, la yerba queda lavada.",
+  "estilo": "Animada",
+  "acento": "#8FA03C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-24"
+}

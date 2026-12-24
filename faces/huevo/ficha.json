@@ -1,0 +1,12 @@
+{
+  "id": "huevo",
+  "nombre": "Huevo frito",
+  "descripcion": "Un huevo friéndose en la sartén: el tenedor marca la hora y el cuchillo, los minutos. La yema es la batería y se va achicando. El aceite burbujea de verdad.",
+  "estilo": "Animada",
+  "acento": "#F5A21C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-24"
+}
