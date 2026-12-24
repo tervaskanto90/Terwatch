@@ -1,0 +1,12 @@
+{
+  "id": "opalo",
+  "nombre": "Ópalo",
+  "descripcion": "Una piedra negra con fuego adentro: verdes, azules y chispas naranjas. Al mover la muñeca se encienden otros colores, como en un ópalo de verdad.",
+  "estilo": "Analógica",
+  "acento": "#2E9FB0",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-24"
+}

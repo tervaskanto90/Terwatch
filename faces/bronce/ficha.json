@@ -1,0 +1,12 @@
+{
+  "id": "bronce",
+  "nombre": "Bronce",
+  "descripcion": "Un reloj de mar con la caja de bronce trabajada por la sal: el verdín se juntó en los números del borde. Esfera color petróleo, números que brillan y la fecha.",
+  "estilo": "Analógica",
+  "acento": "#B8793A",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-24"
+}
