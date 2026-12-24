@@ -39,7 +39,10 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.foundation.verticalScroll
@@ -210,16 +213,20 @@ fun MisCaras(
         items(caras, key = { it.id }, contentType = { "cara" }) { cara ->
             val esLaDelReloj = actual?.paquete == cara.paquete
             Column(
-                Modifier.animateItem().tocable(cara.nombre) { abrir(cara) },
+                Modifier.animateItem().tocable("ver la cara") { abrir(cara) },
                 verticalArrangement = Arrangement.spacedBy(TerEspacio.e2),
             ) {
+                // Sin descripción: el nombre está escrito abajo y Talkback lo leería dos veces.
                 PreviewRedondo(
-                    rememberPreview(catalogo, cara.id), cara.nombre,
+                    rememberPreview(catalogo, cara.id), null,
                     Modifier.compartido("cara-${cara.id}").fillMaxWidth().aspectRatio(1f),
                     aro = if (esLaDelReloj) cara.acento else TerColor.borde,
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(TerEspacio.e2), verticalAlignment = Alignment.CenterVertically) {
                     Texto(cara.nombre, Modifier.weight(1f, fill = false), estilo = Ter.tipo.t4, maxLineas = 1)
+                    if (cara.id in favoritas) {
+                        Icono(Lucide.heart, Modifier.semantics { contentDescription = "Favorita" }, tamano = 16.dp, color = TerColor.acento)
+                    }
                     if (cara.id in nuevas) Texto("Nueva", estilo = Ter.tipo.meta, color = TerColor.acento, maxLineas = 1)
                 }
                 Texto(if (esLaDelReloj) "${cara.estilo} · En el reloj" else cara.estilo, estilo = Ter.tipo.meta, color = TerColor.texto2, maxLineas = 1)
@@ -232,7 +239,7 @@ fun MisCaras(
 @Composable
 private fun Filtro(texto: String, valor: String?, elegido: String?, elegir: (String?) -> Unit) {
     val puesto = valor == elegido
-    Boton(texto, { elegir(if (puesto) null else valor) }, tamano = TerControl.chico, variante = if (puesto) Variante.Primario else Variante.Secundario)
+    Boton(texto, { elegir(if (puesto) null else valor) }, Modifier.semantics { selected = puesto }, tamano = TerControl.chico, variante = if (puesto) Variante.Primario else Variante.Secundario)
 }
 
 /** Campo para buscar caras mientras se escribe, con una cruz para borrar. */
@@ -279,13 +286,13 @@ private fun EnElReloj(catalogo: Catalogo, conexion: Conexion, actual: CaraEnRelo
             val cara = catalogo.porPaquete(actual.paquete)
             Column(
                 Modifier.fillMaxWidth().then(
-                    if (cara != null) Modifier.tocable(cara.nombre, escala = 0.98f) { abrir(cara) } else Modifier,
+                    if (cara != null) Modifier.tocable("ver la cara", escala = 0.98f) { abrir(cara) } else Modifier,
                 ),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(TerEspacio.e3),
             ) {
                 PreviewRedondo(
-                    cara?.let { rememberPreview(catalogo, it.id) }, actual.nombre, Modifier.size(224.dp),
+                    cara?.let { rememberPreview(catalogo, it.id) }, null, Modifier.size(224.dp),
                     aro = cara?.acento ?: TerColor.borde,
                 )
                 Texto(cara?.nombre ?: actual.nombre ?: actual.paquete, estilo = Ter.tipo.t2, alineacion = TextAlign.Center)
@@ -323,7 +330,7 @@ fun Ficha(
     ConAcento(cara.acento) {
         Pagina(volver) {
             PreviewRedondo(
-                rememberPreview(catalogo, cara.id, ambiente), cara.nombre,
+                rememberPreview(catalogo, cara.id, ambiente), if (ambiente) "Así se ve en modo ambiente" else "Así se ve en el reloj",
                 Modifier.compartido("cara-${cara.id}").fillMaxWidth(0.72f).widthIn(max = 288.dp).aspectRatio(1f)
                     .align(Alignment.CenterHorizontally),
                 aro = if (estaEnElReloj) cara.acento else TerColor.borde,
@@ -377,7 +384,7 @@ fun Aplicando(a: Aplicacion, catalogo: Catalogo, reintentar: () -> Unit, cerrar:
             verticalArrangement = Arrangement.spacedBy(TerEspacio.e4, Alignment.CenterVertically),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            PreviewRedondo(rememberPreview(catalogo, cara.id), cara.nombre, Modifier.compartido("cara-${cara.id}").size(224.dp), aro = cara.acento)
+            PreviewRedondo(rememberPreview(catalogo, cara.id), null, Modifier.compartido("cara-${cara.id}").size(224.dp), aro = cara.acento)
             Texto(cara.nombre, estilo = Ter.tipo.t2, alineacion = TextAlign.Center)
             val progreso = when (a.paso) {
                 Paso.Mandando, Paso.Instalando -> null
@@ -399,7 +406,8 @@ fun Aplicando(a: Aplicacion, catalogo: Catalogo, reintentar: () -> Unit, cerrar:
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(TerEspacio.e2)) {
                 if (a.paso is Paso.Fallo) Icono(Lucide.circleAlert, tamano = 20.dp, color = TerColor.rojo)
                 if (a.paso is Paso.Listo && (a.paso as Paso.Listo).puesta) Icono(Lucide.check, tamano = 20.dp, color = TerColor.ok)
-                Texto(texto, estilo = Ter.tipo.cuerpo, color = color, alineacion = TextAlign.Center)
+                // Talkback avisa solo cuando cambia el paso.
+                Texto(texto, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, estilo = Ter.tipo.cuerpo, color = color, alineacion = TextAlign.Center)
             }
             when (a.paso) {
                 is Paso.Fallo -> {

@@ -63,6 +63,9 @@ import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -89,10 +92,10 @@ fun Texto(
     )
 }
 
-/** Kicker: mayúsculas, peso 600, espaciado 0,08 em, color texto2. */
+/** Kicker: mayúsculas, peso 600, espaciado 0,08 em, color texto2. Talkback lo toma como título para saltar de sección. */
 @Composable
 fun Kicker(texto: String, modifier: Modifier = Modifier, color: Color = TerColor.texto2) {
-    Texto(texto.uppercase(), modifier, Ter.tipo.kicker, color, maxLineas = 1)
+    Texto(texto.uppercase(), modifier.semantics { heading() }, Ter.tipo.kicker, color, maxLineas = 1)
 }
 
 /** Regla horizontal de 2 dp. */
@@ -143,7 +146,7 @@ fun rememberHundido(interaccion: InteractionSource): Animatable<Float, Animation
 
 /**
  * Algo que se toca (una tarjeta, un preview): se achica un poco mientras está apretado, vibra apenas al tocarlo y
- * Talkback lo lee como botón.
+ * Talkback lo lee como botón. [etiqueta] dice qué pasa al tocarlo ("ver la cara"), no qué es.
  */
 @Composable
 fun Modifier.tocable(
@@ -180,7 +183,8 @@ fun Boton(
     tamano: TerTamano = TerControl.grande,
     icono: List<String>? = null,
     habilitado: Boolean = true,
-    descripcion: String? = texto,
+    /** Lo que lee Talkback en lugar del texto. Obligatoria si el botón es sólo un ícono. */
+    descripcion: String? = null,
     /** Que el botón dibujado ocupe todo el ancho (además de pasar `Modifier.fillMaxWidth()`). */
     lleno: Boolean = false,
     /** Vibración al tocar (null: ninguna). La acción principal de una pantalla puede usar Confirm. */
@@ -210,11 +214,11 @@ fun Boton(
                 indication = null,
                 enabled = habilitado,
                 role = Role.Button,
-                onClickLabel = descripcion,
             ) {
                 vibracion?.let { vibrar.performHapticFeedback(it) }
                 alTocar()
-            },
+            }
+            .then(if (descripcion != null) Modifier.semantics { contentDescription = descripcion } else Modifier),
         contentAlignment = Alignment.Center,
     ) {
         Row(
