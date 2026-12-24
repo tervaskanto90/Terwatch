@@ -400,3 +400,21 @@
   tarea instalada. El registro no tiene ninguna línea entre el 19/12 11:25 y ese momento: la tarea automática no corrió
   nunca en esos días (no era una falla al publicar). Lo más probable es que no estuviera instalada.
 - **Pendiente:** ver que corra sola. Esta nota sirve de prueba: tiene que aparecer en `main` sin que nadie toque nada.
+
+## 2026-12-24 — agente diario
+- **Diagnóstico:** la 1.5.0 salió el 23/12 con las 110 caras y `main` tenía todo lo de la corrida anterior.
+- **Caras (10):** Ópalo, Vitral, Pavo real (`pavorreal`), Bronce, Glaciar, Fogón, Subte, Vuelos, Mate y Huevo frito
+  (`huevo`). Revisadas en los previews; las que cambian, con otras horas, climas, batería y pasos. Las 120 validan.
+- **Mejoras:** accesibilidad (`Boton` ahora le dice su nombre al lector de pantalla; antes los de sólo ícono quedaban
+  mudos) y corazón en las favoritas de la lista. Pasan las 17 pruebas y compilan las dos apps.
+- **Descubierto:**
+  - Maven Central frena a ratos las descargas de la nube (error 429). Lo ya bajado queda guardado: esperar 40 a 60
+    segundos y repetir hasta que salga (hoy, tres intentos para la app).
+  - Las pruebas del teléfono se corren con `:phone:testDebugUnitTest` (no hay `testReleaseUnitTest`), y
+    `docs/AGENTE.md` no las nombra: conviene sumarlas a mano.
+  - Press Start 2P dibuja las mayúsculas con tilde como minúsculas: evitar esas palabras en los carteles de luces.
+  - En los previews, un texto con tilde queda un par de píxeles más abajo que sus vecinos (se ve en Vuelos).
+- **Peso:** la app del teléfono pesa 55 MB con 120 caras (45 con 110). Ópalo, Vitral y Pavo real rondan los 800 KB cada
+  una, más de lo ideal para una cara quieta: la textura fina no se deja achicar.
+- **Sin probar en el reloj o el teléfono:** el lector de pantalla y el corazón; la caída del bloque de Glaciar, la
+  entrada del tren en Subte, las chapitas de Vuelos, la espuma de Mate y el fuego de Ópalo al mover la muñeca.
