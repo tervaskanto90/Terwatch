@@ -1,0 +1,12 @@
+{
+  "id": "tigre",
+  "nombre": "Ojo de tigre",
+  "descripcion": "Piedra de fibras doradas y marrones con una franja de luz que se corre cuando movés la muñeca, igual que en la piedra de verdad. Aro de ónix, caja y agujas de oro.",
+  "estilo": "Analógica",
+  "acento": "#D9962E",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-25"
+}

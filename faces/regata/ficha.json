@@ -1,0 +1,12 @@
+{
+  "id": "regata",
+  "nombre": "Regata",
+  "descripcion": "Para largar a tiempo: la ventana cuenta hacia atrás cada diez minutos y las cinco luces se prenden de a una, primero azules y después rojas. Esfera de tela de vela con hilos de carbono.",
+  "estilo": "Analógica",
+  "acento": "#2F6BD8",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-25"
+}

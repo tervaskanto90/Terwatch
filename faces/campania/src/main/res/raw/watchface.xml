@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Campaña (WFF 4). Esmalte envejecido con una rejilla por encima de las agujas.
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="ANALOG"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="esfera" x="0" y="0" width="450" height="450"><Image resource="esfera"/></PartImage><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="amb" x="0" y="0" width="450" height="450"><Image resource="amb"/></PartImage><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+        <AnalogClock x="175" y="291" width="100" height="100"><SecondHand resource="chico" x="0" y="0" width="100" height="100" pivotX="0.5" pivotY="0.5"><Sweep frequency="15"/></SecondHand><Variant mode="AMBIENT" target="alpha" value="0"/></AnalogClock>
+        <AnalogClock x="2" y="3" width="450" height="450"><HourHand resource="hora_s" x="198" y="0" width="54" height="450" pivotX="0.5" pivotY="0.5"></HourHand><Variant mode="AMBIENT" target="alpha" value="0"/></AnalogClock>
+        <AnalogClock x="0" y="0" width="450" height="450"><HourHand resource="hora" x="198" y="0" width="54" height="450" pivotX="0.5" pivotY="0.5"></HourHand><Variant mode="AMBIENT" target="alpha" value="0"/></AnalogClock>
+        <AnalogClock x="0" y="0" width="450" height="450" alpha="0"><HourHand resource="hora_amb" x="198" y="0" width="54" height="450" pivotX="0.5" pivotY="0.5"></HourHand><Variant mode="AMBIENT" target="alpha" value="255"/></AnalogClock>
+        <AnalogClock x="3" y="5" width="450" height="450"><MinuteHand resource="minuto_s" x="200" y="0" width="50" height="450" pivotX="0.5" pivotY="0.5"></MinuteHand><Variant mode="AMBIENT" target="alpha" value="0"/></AnalogClock>
+        <AnalogClock x="0" y="0" width="450" height="450"><MinuteHand resource="minuto" x="200" y="0" width="50" height="450" pivotX="0.5" pivotY="0.5"></MinuteHand><Variant mode="AMBIENT" target="alpha" value="0"/></AnalogClock>
+        <AnalogClock x="0" y="0" width="450" height="450" alpha="0"><MinuteHand resource="minuto_amb" x="200" y="0" width="50" height="450" pivotX="0.5" pivotY="0.5"></MinuteHand><Variant mode="AMBIENT" target="alpha" value="255"/></AnalogClock>
+        <Group name="tapa" x="0" y="0" width="450" height="450">
+        <PartImage name="sombra" x="0" y="0" width="450" height="450"><Image resource="sombra"/></PartImage>
+        <PartImage name="cristal" x="0" y="0" width="450" height="450"><Image resource="cristal"/></PartImage>
+        <PartImage name="rejilla" x="0" y="0" width="450" height="450"><Image resource="rejilla"/></PartImage><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+    </Scene>
+</WatchFace>

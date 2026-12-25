@@ -1,0 +1,12 @@
+{
+  "id": "campania",
+  "nombre": "Campaña",
+  "descripcion": "Un reloj de trinchera de hace cien años: esmalte cachado, números con pintura luminosa vieja y una rejilla de metal que protege el vidrio.",
+  "estilo": "Analógica",
+  "acento": "#B8924E",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-25"
+}
