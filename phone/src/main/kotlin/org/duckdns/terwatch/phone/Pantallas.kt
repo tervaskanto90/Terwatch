@@ -178,7 +178,15 @@ fun MisCaras(
         }
         item(span = { GridItemSpan(2) }, key = "reloj", contentType = "reloj") {
             Column(verticalArrangement = Arrangement.spacedBy(TerEspacio.e3)) {
-                Kicker("EN EL RELOJ")
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Kicker("EN EL RELOJ", Modifier.weight(1f))
+                    // Elige entre las que se están viendo (respeta el filtro y la búsqueda), nunca la que ya está puesta.
+                    val puesta = actual?.let { catalogo.porPaquete(it.paquete)?.id }
+                    Boton(
+                        "Una al azar", { alAzar(caras, setOfNotNull(puesta), Cara::id)?.let(abrir) },
+                        variante = Variante.Fantasma, tamano = TerControl.chico, descripcion = "Ver una cara al azar",
+                    )
+                }
                 EnElReloj(catalogo, conexion, actual, abrir)
             }
         }
@@ -324,6 +332,7 @@ fun Ficha(
     volver: () -> Unit,
     favorita: Boolean,
     cambiarFavorita: () -> Unit,
+    abrir: (Cara) -> Unit,
 ) {
     var ambiente by rememberSaveable(cara.id) { mutableStateOf(false) }
     val estaEnElReloj = enReloj(conexion)?.paquete == cara.paquete
@@ -359,6 +368,39 @@ fun Ficha(
                     if (ambiente) "Ver modo normal" else "Ver modo ambiente", { ambiente = !ambiente }, Modifier.fillMaxWidth(),
                     lleno = true, variante = Variante.Secundario, icono = if (ambiente) Lucide.sun else Lucide.moon,
                 )
+            }
+            Parecidas(cara, catalogo, abrir)
+        }
+    }
+}
+
+/** Al pie de la ficha: tres caras del mismo estilo y un botón para saltar a cualquier otra. */
+@Composable
+private fun Parecidas(cara: Cara, catalogo: Catalogo, abrir: (Cara) -> Unit) {
+    val lista = remember(cara.id, catalogo) { parecidas(catalogo.caras, cara, 3, Cara::estilo, Cara::descripcion) }
+    Column(Modifier.padding(top = TerEspacio.e3), verticalArrangement = Arrangement.spacedBy(TerEspacio.e3)) {
+        Regla(Modifier.fillMaxWidth())
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Kicker(if (lista.isEmpty()) "SEGUIR MIRANDO" else "PARECIDAS", Modifier.weight(1f))
+            Boton(
+                "Otra al azar", { alAzar(catalogo.caras, setOf(cara.id), Cara::id)?.let(abrir) },
+                variante = Variante.Fantasma, tamano = TerControl.chico, descripcion = "Ver otra cara al azar",
+            )
+        }
+        if (lista.isNotEmpty()) {
+            Row(horizontalArrangement = Arrangement.spacedBy(TerEspacio.e3)) {
+                for (otra in lista) {
+                    Column(
+                        Modifier.weight(1f).tocable("ver la cara") { abrir(otra) },
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(TerEspacio.e2),
+                    ) {
+                        PreviewRedondo(rememberPreview(catalogo, otra.id), null, Modifier.fillMaxWidth().aspectRatio(1f), aro = TerColor.borde)
+                        Texto(otra.nombre, estilo = Ter.tipo.meta, alineacion = TextAlign.Center, maxLineas = 1)
+                    }
+                }
+                // Con una o dos, que no se agranden para llenar la fila.
+                repeat(3 - lista.size) { Spacer(Modifier.weight(1f)) }
             }
         }
     }

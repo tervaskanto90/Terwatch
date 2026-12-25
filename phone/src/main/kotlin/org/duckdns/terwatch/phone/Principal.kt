@@ -148,7 +148,8 @@ private fun App(modelo: Modelo) {
                         })
                         Destino.Ajustes -> Ajustes(modelo, conexion, volver = { ruta = null })
                         is Destino.Ficha -> Ficha(d.cara, modelo.catalogo, conexion, aplicar = { modelo.aplicar(d.cara) }, volver = { ruta = null },
-                            favorita = d.cara.id in favoritas, cambiarFavorita = { modelo.preferidas.cambiarFavorita(d.cara.id) })
+                            favorita = d.cara.id in favoritas, cambiarFavorita = { modelo.preferidas.cambiarFavorita(d.cara.id) },
+                            abrir = { ruta = it.id })
                         Destino.Inicio -> MisCaras(
                             modelo.catalogo, conexion, novedad, grilla, filtro, elegirFiltro = { filtro = it },
                             nuevas = modelo.preferidas.nuevas, favoritas = favoritas,
