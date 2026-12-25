@@ -418,3 +418,20 @@
   una, más de lo ideal para una cara quieta: la textura fina no se deja achicar.
 - **Sin probar en el reloj o el teléfono:** el lector de pantalla y el corazón; la caída del bloque de Glaciar, la
   entrada del tren en Subte, las chapitas de Vuelos, la espuma de Mate y el fuego de Ópalo al mover la muñeca.
+
+## 2026-12-25 — agente diario
+- **Diagnóstico:** la 1.6.0 salió sola el 24/12 a las 5:14 con las 120 caras: la publicación automática ya anda sin que
+  nadie la toque.
+- **Caras (10):** Porcelana, Ojo de tigre (`tigre`), Campaña (`campania`), Regata, Feria, Botella, Balcón (`balcon`),
+  Kiosco, Heladería (`heladeria`) e Imanes. Revisadas en los previews; las que cambian, con otras horas, climas y pasos.
+  Las 130 validan.
+- **Mejoras:** "Una al azar" en la lista, "Otra al azar" y "Parecidas" en la ficha (`Descubrir.kt`, con 6 pruebas). Pasan
+  las 23 pruebas y compilan las dos apps.
+- **Descubierto:**
+  - En `previews.cjs`, `TW_PASOS` es el porcentaje de la meta de pasos, no la cantidad.
+  - Para abrir un hueco en una imagen (`destination-out`) hay que poner antes un relleno opaco: con uno transparente el
+    hueco queda a medias.
+  - Algo que pase por encima de las agujas (la rejilla de `campania`) va en otro grupo activo, después de ellas.
+- **Peso:** la app del teléfono pesa 62 MB con 130 caras (55 con 120).
+- **Sin probar en el reloj o el teléfono:** los botones al azar y las parecidas; la franja de luz de Ojo de tigre al mover
+  la muñeca, el giro de Feria, el mar de Botella, el neón que titila en Kiosco y el temblor de los imanes.

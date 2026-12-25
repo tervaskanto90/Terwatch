@@ -143,6 +143,16 @@ marcas ni logos: cada una lleva su propio nombre en la esfera.
 | `vuelos` | Animada | Cartel de chapitas con datos del día (finde, pasos, batería, clima) y aviones detrás del vidrio. |
 | `mate` | Animada | La bombilla son los minutos y la medialuna, la hora; sube la espuma en cada minuto. |
 | `huevo` | Animada | "Huevo frito": tenedor = horas, cuchillo = minutos; la yema se achica con la batería. |
+| `porcelana` | Analógica | Peonías en azul cobalto; el ruido carga o agua el color como un pincel. Horas en medallones. |
+| `tigre` | Analógica | "Ojo de tigre": piedra calculada por fibras; una franja de luz corre con la muñeca (`Gyro`). |
+| `campania` | Analógica | "Campaña": esmalte cachado y una rejilla de metal que va por encima de las agujas. |
+| `regata` | Analógica | Esfera de tela de vela; cuenta hacia atrás cada diez minutos con cinco luces. |
+| `feria` | Animada | Vuelta al mundo: un giro por minuto, cabinas derechas (seno y coseno) y la de la hora prendida. |
+| `botella` | Animada | Barco en una botella: la biblioteca va encima, con el hueco del vidrio; el clima pasa adentro. |
+| `balcon` | Animada | "Balcón": las plantas tienen seis etapas, una cada 2.000 pasos. |
+| `kiosco` | Animada | Cartel de neón con la hora que a veces titila; el gato duerme de 1 a 6. |
+| `heladeria` | Analógica | "Heladería": doce gustos como horas; cucharita y cubanito de agujas y el gusto de turno escrito. |
+| `imanes` | Digital | Números de imán en la heladera, que tiemblan al cambiar el minuto; papelitos con datos vivos. |
 
 Las letras de las caras son de Google Fonts, todas con licencia SIL Open Font License 1.1 (se pueden meter recortadas en
 una app): Cormorant Garamond, Barlow, Saira Condensed, IBM Plex Sans Condensed, Jost, Outfit, VT323, Share Tech Mono,

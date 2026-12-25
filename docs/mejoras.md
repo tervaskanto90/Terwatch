@@ -4,9 +4,11 @@ Lista de trabajo del agente diario (`docs/AGENTE.md`). Arriba, lo más important
 
 ## Pendientes
 
-1. **Otra al azar.** Un botón que abra una cara cualquiera que no sea la puesta: con más de 100, ayuda a descubrirlas.
-2. **Parecidas.** Al pie de la ficha, dos o tres caras del mismo estilo para seguir mirando sin volver a la lista.
-3. **Volver arriba.** Con 120 caras la lista es larga: un botón que aparezca al bajar y lleve al principio.
+1. **Volver arriba.** Con 130 caras la lista es larga: un botón que aparezca al bajar y lleve al principio.
+2. **Volver a la ficha anterior.** Al saltar de una parecida a otra, volver lleva a la lista: que vuelva a la que estabas
+   mirando.
+3. **Más filtros por tema.** Hoy sólo por estilo: clima, Argentina, piedras y metales, juegos. Hace falta sumar el tema
+   en cada ficha.
 
 ## Para decidir (Octavio)
 
@@ -21,7 +23,7 @@ Para no repetir. Tachar (`~~así~~`) al usarlas y sumar las nuevas.
 
 - Clásicas y deportivas: esmalte crema con números de reloj de bolsillo · guilloché de pirámides azul · aventurina con
   estrellas · ~~lapislázuli~~ · ~~esfera salmón de los años 40~~ · ~~calendario perpetuo con cuatro subesferas~~ · hora mundial
-  con anillo de ciudades que gira · reloj de campaña militar · ~~carbono forjado~~ · ~~titanio cepillado con tubos de tritio~~
+  con anillo de ciudades que gira · ~~reloj de campaña militar~~ · ~~carbono forjado~~ · ~~titanio cepillado con tubos de tritio~~
   · ~~esfera de madera~~ · ~~papel japonés~~ · reserva de marcha con fase lunar · ~~reloj de bolsillo con tapa abierta~~ · ~~esmalte
   tabicado con hilos de oro~~ · ~~mosaico de piedritas~~ · ~~nácar con flores pintadas~~ · ~~cuero repujado con hebilla~~.
 - Animadas: ~~aurora austral~~ · ~~faro en la tormenta~~ · ~~reloj de arena que cae en un minuto~~ · mareas · pájaros que migran
@@ -29,19 +31,24 @@ Para no repetir. Tachar (`~~así~~`) al usarlas y sumar las nuevas.
   ~~glaciar que se parte~~ · ~~cataratas con arcoíris cuando hay sol~~ · ~~subte que pasa cada minuto~~.
 - Cultura pop, memes y Argentina (dibujos propios, sin nombres): dragón sobre su tesoro · cabina de nave espacial ·
   ~~robot amigable~~ · zombis que avanzan con los pasos · mago con reloj de arena · ~~invasores de píxeles~~ · ~~mate que se ceba
-  solo~~ · ~~cancha de fútbol con pelota que gira~~ · pareja de tango · ~~colectivo a la madrugada~~ · ~~fileteado porteño~~ · kiosco de
-  noche · heladería con gustos según la temperatura.
+  solo~~ · ~~cancha de fútbol con pelota que gira~~ · pareja de tango · ~~colectivo a la madrugada~~ · ~~fileteado porteño~~ · ~~kiosco de
+  noche~~ · ~~heladería (un gusto por hora)~~.
 - Sumadas: ajedrez con la hora en jugada · ~~acuario de medusas~~ · ~~mesa de pool con la hora en las bolas~~ · ~~bosque con ciervos según
   la estación~~ · tetera japonesa con vapor · ~~tablero de aeropuerto con vuelos~~ · casa de muñecas con un cuarto por hora.
 - Hechas sin estar en la lista: ~~esmalte borravino sobre guilloché~~ · ~~acero de Damasco~~ · ~~globos aerostáticos~~ · ~~sopa de letras~~ · ~~ópalo negro~~ · ~~vitral~~ ·
   ~~plumas de pavo real~~ · ~~bronce con verdín~~.
-- Nuevas: porcelana azul y blanca pintada a mano · ojo de tigre con su franja de luz que sigue la muñeca · tejido de crochet ·
-  tormenta en una botella · feria con vuelta al mundo que gira con los minutos · tablero de ascensor antiguo.
-- Locas: ~~huevo frito con la yema que baja con la batería~~ · heladera con imanes que forman la hora · ~~la hora escrita con fichas de dominó~~ · un ojo de pez que sigue la muñeca · plantas que crecen con los pasos ·
+- Nuevas: ~~porcelana azul y blanca pintada a mano~~ · ~~ojo de tigre con su franja de luz que sigue la muñeca~~ · tejido de crochet ·
+  ~~tormenta en una botella~~ · ~~feria con vuelta al mundo~~ · tablero de ascensor antiguo · ~~regata con cuenta regresiva~~.
+- Del 25/12: caja de acuarelas · panal con abejas que trabajan con los pasos · rocola · calesita con sortija · verdulería con
+  cartelitos · jade tallado · esmalte verde con abejas de oro · estación de esquí con aerosilla · máquina de escribir.
+- Locas: ~~huevo frito con la yema que baja con la batería~~ · ~~heladera con imanes que forman la hora~~ · ~~la hora escrita con fichas de dominó~~ · un ojo de pez que sigue la muñeca · ~~plantas que crecen con los pasos~~ ·
   ~~una torta con velitas que se apagan con la batería~~.
 
 ## Hechas
 
+- 2026-12-25 · **Una al azar.** Botón arriba de la lista que abre una cara cualquiera de las que se están viendo (respeta
+  el filtro y la búsqueda), nunca la puesta. En la ficha, "Otra al azar" salta a cualquier otra.
+- 2026-12-25 · **Parecidas.** Al pie de cada ficha, tres caras del mismo estilo, primero las que comparten tema.
 - 2026-12-24 · **Accesibilidad.** Los botones que son sólo un ícono ahora dicen su nombre al lector de pantalla (antes no
   decían nada), los filtros avisan cuál está elegido, los títulos sirven para saltar de sección, el nombre de cada cara no
   se lee dos veces y al aplicar se avisa cada paso. Todo lo que se toca ya medía 48 dp o más.
