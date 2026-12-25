@@ -48,3 +48,11 @@
 - Para reírse un rato: Mate y Huevo frito
 - Tus favoritas ahora tienen un corazón en la lista
 - La app se entiende mejor con el lector de pantalla
+
+## 1.7.0 (26122501) — 2026-12-25
+- 10 caras nuevas: ya son 130
+- De colección: Porcelana, Ojo de tigre, Campaña y Regata
+- Con movimiento: Feria, Botella, Kiosco y un Balcón que crece con tus pasos
+- Para divertirse: Heladería, con doce gustos, e Imanes, la puerta de la heladera
+- Botón nuevo para abrir una cara al azar
+- En cada cara, abajo, vas a ver otras parecidas
