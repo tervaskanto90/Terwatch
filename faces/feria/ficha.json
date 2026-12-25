@@ -1,0 +1,12 @@
+{
+  "id": "feria",
+  "nombre": "Feria",
+  "descripcion": "Una vuelta al mundo que da un giro por minuto. La cabina de la hora va prendida, de noche se encienden las luces y hay fuegos artificiales en cada hora en punto o si llegás a 10.000 pasos.",
+  "estilo": "Animada",
+  "acento": "#E0444A",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-25"
+}

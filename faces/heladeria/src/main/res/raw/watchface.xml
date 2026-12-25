@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Heladería (WFF 4). Doce gustos de helado como horas; cucharita y cubanito de agujas.
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="ANALOG"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="vitrina" x="0" y="0" width="450" height="450"><Image resource="vitrina"/></PartImage>
+        <PartImage name="mk0" x="175" y="10" width="100" height="100" alpha="0"><Image resource="marca"/><Transform target="alpha" value="[HOUR_0_23] % 12 == 0 ? 255 : 0"/></PartImage>
+        <PartImage name="mk1" x="258" y="32" width="100" height="100" alpha="0"><Image resource="marca"/><Transform target="alpha" value="[HOUR_0_23] % 12 == 1 ? 255 : 0"/></PartImage>
+        <PartImage name="mk2" x="318" y="93" width="100" height="100" alpha="0"><Image resource="marca"/><Transform target="alpha" value="[HOUR_0_23] % 12 == 2 ? 255 : 0"/></PartImage>
+        <PartImage name="mk3" x="340" y="175" width="100" height="100" alpha="0"><Image resource="marca"/><Transform target="alpha" value="[HOUR_0_23] % 12 == 3 ? 255 : 0"/></PartImage>
+        <PartImage name="mk4" x="318" y="257" width="100" height="100" alpha="0"><Image resource="marca"/><Transform target="alpha" value="[HOUR_0_23] % 12 == 4 ? 255 : 0"/></PartImage>
+        <PartImage name="mk5" x="258" y="318" width="100" height="100" alpha="0"><Image resource="marca"/><Transform target="alpha" value="[HOUR_0_23] % 12 == 5 ? 255 : 0"/></PartImage>
+        <PartImage name="mk6" x="175" y="340" width="100" height="100" alpha="0"><Image resource="marca"/><Transform target="alpha" value="[HOUR_0_23] % 12 == 6 ? 255 : 0"/></PartImage>
+        <PartImage name="mk7" x="93" y="318" width="100" height="100" alpha="0"><Image resource="marca"/><Transform target="alpha" value="[HOUR_0_23] % 12 == 7 ? 255 : 0"/></PartImage>
+        <PartImage name="mk8" x="32" y="258" width="100" height="100" alpha="0"><Image resource="marca"/><Transform target="alpha" value="[HOUR_0_23] % 12 == 8 ? 255 : 0"/></PartImage>
+        <PartImage name="mk9" x="10" y="175" width="100" height="100" alpha="0"><Image resource="marca"/><Transform target="alpha" value="[HOUR_0_23] % 12 == 9 ? 255 : 0"/></PartImage>
+        <PartImage name="mk10" x="32" y="93" width="100" height="100" alpha="0"><Image resource="marca"/><Transform target="alpha" value="[HOUR_0_23] % 12 == 10 ? 255 : 0"/></PartImage>
+        <PartImage name="mk11" x="92" y="32" width="100" height="100" alpha="0"><Image resource="marca"/><Transform target="alpha" value="[HOUR_0_23] % 12 == 11 ? 255 : 0"/></PartImage>
+        <PartText name="g0" x="143" y="264" width="164" height="28" alpha="0"><Text align="CENTER"><Font family="letra" size="17" color="#A01C44">CREMA AMERICANA</Font></Text><Transform target="alpha" value="[HOUR_0_23] % 12 == 0 ? 255 : 0"/></PartText>
+        <PartText name="g1" x="143" y="264" width="164" height="28" alpha="0"><Text align="CENTER"><Font family="letra" size="17" color="#A01C44">FRUTILLA</Font></Text><Transform target="alpha" value="[HOUR_0_23] % 12 == 1 ? 255 : 0"/></PartText>
+        <PartText name="g2" x="143" y="264" width="164" height="28" alpha="0"><Text align="CENTER"><Font family="letra" size="17" color="#A01C44">PISTACHO</Font></Text><Transform target="alpha" value="[HOUR_0_23] % 12 == 2 ? 255 : 0"/></PartText>
+        <PartText name="g3" x="143" y="264" width="164" height="28" alpha="0"><Text align="CENTER"><Font family="letra" size="17" color="#A01C44">CHOCOLATE</Font></Text><Transform target="alpha" value="[HOUR_0_23] % 12 == 3 ? 255 : 0"/></PartText>
+        <PartText name="g4" x="143" y="264" width="164" height="28" alpha="0"><Text align="CENTER"><Font family="letra" size="17" color="#A01C44">LIMÓN</Font></Text><Transform target="alpha" value="[HOUR_0_23] % 12 == 4 ? 255 : 0"/></PartText>
+        <PartText name="g5" x="143" y="264" width="164" height="28" alpha="0"><Text align="CENTER"><Font family="letra" size="17" color="#A01C44">DULCE DE LECHE</Font></Text><Transform target="alpha" value="[HOUR_0_23] % 12 == 5 ? 255 : 0"/></PartText>
+        <PartText name="g6" x="143" y="264" width="164" height="28" alpha="0"><Text align="CENTER"><Font family="letra" size="17" color="#A01C44">MENTA GRANIZADA</Font></Text><Transform target="alpha" value="[HOUR_0_23] % 12 == 6 ? 255 : 0"/></PartText>
+        <PartText name="g7" x="143" y="264" width="164" height="28" alpha="0"><Text align="CENTER"><Font family="letra" size="17" color="#A01C44">FRUTOS ROJOS</Font></Text><Transform target="alpha" value="[HOUR_0_23] % 12 == 7 ? 255 : 0"/></PartText>
+        <PartText name="g8" x="143" y="264" width="164" height="28" alpha="0"><Text align="CENTER"><Font family="letra" size="17" color="#A01C44">TRAMONTANA</Font></Text><Transform target="alpha" value="[HOUR_0_23] % 12 == 8 ? 255 : 0"/></PartText>
+        <PartText name="g9" x="143" y="264" width="164" height="28" alpha="0"><Text align="CENTER"><Font family="letra" size="17" color="#A01C44">MARACUYÁ</Font></Text><Transform target="alpha" value="[HOUR_0_23] % 12 == 9 ? 255 : 0"/></PartText>
+        <PartText name="g10" x="143" y="264" width="164" height="28" alpha="0"><Text align="CENTER"><Font family="letra" size="17" color="#A01C44">CREMA DEL CIELO</Font></Text><Transform target="alpha" value="[HOUR_0_23] % 12 == 10 ? 255 : 0"/></PartText>
+        <PartText name="g11" x="143" y="264" width="164" height="28" alpha="0"><Text align="CENTER"><Font family="letra" size="17" color="#A01C44">VAINILLA</Font></Text><Transform target="alpha" value="[HOUR_0_23] % 12 == 11 ? 255 : 0"/></PartText><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="amb" x="0" y="0" width="450" height="450"><Image resource="amb"/></PartImage><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+        <AnalogClock x="2" y="3" width="450" height="450"><HourHand resource="hora_s" x="200" y="0" width="50" height="450" pivotX="0.5" pivotY="0.5"></HourHand><Variant mode="AMBIENT" target="alpha" value="0"/></AnalogClock>
+        <AnalogClock x="0" y="0" width="450" height="450"><HourHand resource="hora" x="200" y="0" width="50" height="450" pivotX="0.5" pivotY="0.5"></HourHand><Variant mode="AMBIENT" target="alpha" value="0"/></AnalogClock>
+        <AnalogClock x="0" y="0" width="450" height="450" alpha="0"><HourHand resource="hora_amb" x="200" y="0" width="50" height="450" pivotX="0.5" pivotY="0.5"></HourHand><Variant mode="AMBIENT" target="alpha" value="255"/></AnalogClock>
+        <AnalogClock x="3" y="5" width="450" height="450"><MinuteHand resource="minuto_s" x="206" y="0" width="38" height="450" pivotX="0.5" pivotY="0.5"></MinuteHand><Variant mode="AMBIENT" target="alpha" value="0"/></AnalogClock>
+        <AnalogClock x="0" y="0" width="450" height="450"><MinuteHand resource="minuto" x="206" y="0" width="38" height="450" pivotX="0.5" pivotY="0.5"></MinuteHand><Variant mode="AMBIENT" target="alpha" value="0"/></AnalogClock>
+        <AnalogClock x="0" y="0" width="450" height="450" alpha="0"><MinuteHand resource="minuto_amb" x="206" y="0" width="38" height="450" pivotX="0.5" pivotY="0.5"></MinuteHand><Variant mode="AMBIENT" target="alpha" value="255"/></AnalogClock>
+        <AnalogClock x="4" y="7" width="450" height="450"><SecondHand resource="segundo_s" x="213" y="0" width="24" height="450" pivotX="0.5" pivotY="0.5"><Sweep frequency="15"/></SecondHand><Variant mode="AMBIENT" target="alpha" value="0"/></AnalogClock>
+        <AnalogClock x="0" y="0" width="450" height="450"><SecondHand resource="segundo" x="213" y="0" width="24" height="450" pivotX="0.5" pivotY="0.5"><Sweep frequency="15"/></SecondHand><Variant mode="AMBIENT" target="alpha" value="0"/></AnalogClock>
+    </Scene>
+</WatchFace>

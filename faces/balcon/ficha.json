@@ -1,0 +1,12 @@
+{
+  "id": "balcon",
+  "nombre": "Balcón",
+  "descripcion": "Un balcón con cuatro macetas que crecen con tus pasos. A los 10.000 está todo florecido: girasol, cactus, tomates y lavanda. De día pasa una mariposa y de noche, luciérnagas.",
+  "estilo": "Animada",
+  "acento": "#4FA84A",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-25"
+}

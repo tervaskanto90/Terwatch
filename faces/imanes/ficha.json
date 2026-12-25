@@ -1,0 +1,12 @@
+{
+  "id": "imanes",
+  "nombre": "Imanes",
+  "descripcion": "La puerta de la heladera de casa: la hora en números de imán, la lista del súper, el dibujo de los chicos y papelitos con tus pasos y la batería. Al cambiar el minuto, el imán se sacude.",
+  "estilo": "Digital",
+  "acento": "#34B8A6",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-25"
+}
