@@ -56,3 +56,11 @@
 - Para divertirse: Heladería, con doce gustos, e Imanes, la puerta de la heladera
 - Botón nuevo para abrir una cara al azar
 - En cada cara, abajo, vas a ver otras parecidas
+
+## 1.8.0 (26122601) — 2026-12-26
+- 10 caras nuevas: ya son 140
+- De colección: Kintsugi, Amonita, Jade y Rally
+- Con movimiento: Calesita, Esquí, Rocola y un Panal que se llena de miel con tus pasos
+- Para el invierno y la nostalgia: Tejido y Escribir, una máquina de escribir
+- Al bajar en la lista aparece un botón para volver arriba
+- Volver te lleva a la cara que estabas mirando antes
