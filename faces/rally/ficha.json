@@ -1,0 +1,12 @@
+{
+  "id": "rally",
+  "nombre": "Rally",
+  "descripcion": "Un cronógrafo de carreras de los setenta: celeste con franja naranja, borde a cuadros y escala de velocidad. Un relojito cuenta los pasos y el otro la batería.",
+  "estilo": "Analógica",
+  "acento": "#F26A14",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-26"
+}

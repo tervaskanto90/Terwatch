@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cara WFF: sin código, sólo recursos. El nombre sale de ficha.json (resValue nombre_cara). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-feature android:name="android.hardware.type.watch" />
+    <application android:label="@string/nombre_cara" android:hasCode="false">
+        <meta-data android:name="com.google.android.wearable.standalone" android:value="true" />
+        <property android:name="com.google.wear.watchface.format.version" android:value="4" />
+    </application>
+</manifest>

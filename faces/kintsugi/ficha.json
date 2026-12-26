@@ -1,0 +1,12 @@
+{
+  "id": "kintsugi",
+  "nombre": "Kintsugi",
+  "descripcion": "Un cuenco negro que se rompió y lo arreglaron con oro: las grietas quedan a la vista y son lo más lindo que tiene. Dos pedazos son de otra vajilla.",
+  "estilo": "Analógica",
+  "acento": "#DDA63C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-26"
+}
