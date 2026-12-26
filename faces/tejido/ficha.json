@@ -1,0 +1,12 @@
+{
+  "id": "tejido",
+  "nombre": "Tejido",
+  "descripcion": "Un pulóver de invierno con renos, pino y copos de nieve. La hora está tejida punto por punto en lana clara y un ovillo da la vuelta con los segundos.",
+  "estilo": "Digital",
+  "acento": "#C8323C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-26"
+}

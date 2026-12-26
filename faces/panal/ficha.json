@@ -1,0 +1,12 @@
+{
+  "id": "panal",
+  "nombre": "Panal",
+  "descripcion": "Las celdas se van llenando de miel con tus pasos y a los 10.000 está completo. Un cucharón marca la hora, una margarita los minutos, y tres abejas no paran de trabajar.",
+  "estilo": "Animada",
+  "acento": "#F2A81C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-26"
+}

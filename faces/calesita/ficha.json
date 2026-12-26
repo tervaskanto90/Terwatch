@@ -1,0 +1,12 @@
+{
+  "id": "calesita",
+  "nombre": "Calesita",
+  "descripcion": "La calesita de la plaza: los caballitos suben, bajan y dan vueltas alrededor de la hora, con el techo a rayas, las bombitas prendidas y la sortija esperando.",
+  "estilo": "Animada",
+  "acento": "#E23C4C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-26"
+}

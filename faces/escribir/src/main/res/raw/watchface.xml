@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Escribir (WFF 4). Máquina de escribir: una tecla y un martillo por segundo, hoja con datos vivos.
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="fondo" x="0" y="0" width="450" height="450"><Image resource="fondo"/></PartImage>
+        <Group name="papel" x="0" y="0" width="450" height="450">
+        <PartImage name="hoja" x="60" y="36" width="330" height="250"><Image resource="hoja"/></PartImage>
+        <PartText name="fecha" x="86" y="58" width="280" height="30"><Text align="CENTER"><Font family="maq" size="19" color="#241C1C"><Template>%s %d de %s<Parameter expression="[DAY_OF_WEEK_F]"/><Parameter expression="[DAY]"/><Parameter expression="[MONTH_F]"/></Template></Font></Text></PartText>
+        <PartText name="hora_r" x="72" y="85" width="310" height="106"><Text align="CENTER"><Font family="maq" size="98" color="#241C1C"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText>
+        <PartText name="pasos" x="86" y="188" width="280" height="26"><Text align="CENTER"><Font family="maq" size="18" color="#A81C28"><Template>%d pasos, pila al %d%%.<Parameter expression="[STEP_COUNT]"/><Parameter expression="[BATTERY_PERCENT]"/></Template></Font></Text></PartText><Transform target="x" value="(30 - floor([SECOND_MILLISECOND])) * 0.4 + clamp(0.5 - [SECOND_MILLISECOND], 0, 0.5) * -24"/>
+        </Group>
+        <PartImage name="rodillo" x="0" y="206" width="450" height="74"><Image resource="rodillo"/></PartImage>
+        <PartImage name="martillo" x="217" y="224" width="16" height="70"><Image resource="martillo"/><Transform target="y" value="262 - (1 - clamp(fract([SECOND_MILLISECOND]) * 5, 0, 1)) * 40"/></PartImage>
+        <PartImage name="cuerpo" x="0" y="250" width="450" height="230"><Image resource="cuerpo"/></PartImage>
+        <PartImage name="teclas" x="0" y="0" width="450" height="450"><Image resource="teclas"/></PartImage>
+        <PartImage name="ta0" x="143" y="300" width="40" height="44" alpha="0"><Image resource="t0"/><Transform target="alpha" value="floor([SECOND_MILLISECOND]) % 12 == 0 &amp;&amp; fract([SECOND_MILLISECOND]) &lt; 0.22 ? 255 : 0"/></PartImage>
+        <PartImage name="ta1" x="188" y="335" width="40" height="44" alpha="0"><Image resource="t1"/><Transform target="alpha" value="floor([SECOND_MILLISECOND]) % 12 == 1 &amp;&amp; fract([SECOND_MILLISECOND]) &lt; 0.22 ? 255 : 0"/></PartImage>
+        <PartImage name="ta2" x="320" y="300" width="40" height="44" alpha="0"><Image resource="t2"/><Transform target="alpha" value="floor([SECOND_MILLISECOND]) % 12 == 2 &amp;&amp; fract([SECOND_MILLISECOND]) &lt; 0.22 ? 255 : 0"/></PartImage>
+        <PartImage name="ta3" x="172" y="370" width="40" height="44" alpha="0"><Image resource="t3"/><Transform target="alpha" value="floor([SECOND_MILLISECOND]) % 12 == 3 &amp;&amp; fract([SECOND_MILLISECOND]) &lt; 0.22 ? 255 : 0"/></PartImage>
+        <PartImage name="ta4" x="294" y="335" width="40" height="44" alpha="0"><Image resource="t4"/><Transform target="alpha" value="floor([SECOND_MILLISECOND]) % 12 == 4 &amp;&amp; fract([SECOND_MILLISECOND]) &lt; 0.22 ? 255 : 0"/></PartImage>
+        <PartImage name="ta5" x="214" y="300" width="40" height="44" alpha="0"><Image resource="t5"/><Transform target="alpha" value="floor([SECOND_MILLISECOND]) % 12 == 5 &amp;&amp; fract([SECOND_MILLISECOND]) &lt; 0.22 ? 255 : 0"/></PartImage>
+        <PartImage name="ta6" x="81" y="335" width="40" height="44" alpha="0"><Image resource="t6"/><Transform target="alpha" value="floor([SECOND_MILLISECOND]) % 12 == 6 &amp;&amp; fract([SECOND_MILLISECOND]) &lt; 0.22 ? 255 : 0"/></PartImage>
+        <PartImage name="ta7" x="271" y="370" width="40" height="44" alpha="0"><Image resource="t7"/><Transform target="alpha" value="floor([SECOND_MILLISECOND]) % 12 == 7 &amp;&amp; fract([SECOND_MILLISECOND]) &lt; 0.22 ? 255 : 0"/></PartImage>
+        <PartImage name="ta8" x="72" y="300" width="40" height="44" alpha="0"><Image resource="t8"/><Transform target="alpha" value="floor([SECOND_MILLISECOND]) % 12 == 8 &amp;&amp; fract([SECOND_MILLISECOND]) &lt; 0.22 ? 255 : 0"/></PartImage>
+        <PartImage name="ta9" x="365" y="335" width="40" height="44" alpha="0"><Image resource="t9"/><Transform target="alpha" value="floor([SECOND_MILLISECOND]) % 12 == 9 &amp;&amp; fract([SECOND_MILLISECOND]) &lt; 0.22 ? 255 : 0"/></PartImage>
+        <PartImage name="ta10" x="117" y="335" width="40" height="44" alpha="0"><Image resource="t10"/><Transform target="alpha" value="floor([SECOND_MILLISECOND]) % 12 == 10 &amp;&amp; fract([SECOND_MILLISECOND]) &lt; 0.22 ? 255 : 0"/></PartImage>
+        <PartImage name="ta11" x="205" y="370" width="40" height="44" alpha="0"><Image resource="t11"/><Transform target="alpha" value="floor([SECOND_MILLISECOND]) % 12 == 11 &amp;&amp; fract([SECOND_MILLISECOND]) &lt; 0.22 ? 255 : 0"/></PartImage><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="amb" x="0" y="0" width="450" height="450"><Image resource="amb"/></PartImage>
+        <PartText name="hora_a" x="72" y="85" width="310" height="106"><Text align="CENTER"><Font family="maq" size="98" color="#F4E8C4"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+    </Scene>
+</WatchFace>

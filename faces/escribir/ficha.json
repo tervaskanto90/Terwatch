@@ -1,0 +1,12 @@
+{
+  "id": "escribir",
+  "nombre": "Escribir",
+  "descripcion": "Una máquina de escribir verde: la hora, la fecha y tus pasos salen tecleados en la hoja. Con cada segundo baja una tecla y el papel se corre un poquito.",
+  "estilo": "Digital",
+  "acento": "#2FA89C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-26"
+}

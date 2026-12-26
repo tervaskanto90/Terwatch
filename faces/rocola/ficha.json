@@ -1,0 +1,12 @@
+{
+  "id": "rocola",
+  "nombre": "Rocola",
+  "descripcion": "Una rocola de bar: tubos de colores con burbujas que suben, discos atrás del vidrio y el parlante que se mueve con la música. Las tarjetitas dicen los pasos y la batería.",
+  "estilo": "Animada",
+  "acento": "#FF8A2C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-26"
+}
