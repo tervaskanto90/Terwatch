@@ -1,3 +1,9 @@
 # Notas de la próxima versión: de 3 a 6 líneas cortas para quien usa la app, sin palabras técnicas.
 # Con las notas escritas, la PC publica sola (scripts/autopublicar.sh) cuando lo último lleve 45 minutos quieto.
 # Al publicar pasan a docs/CHANGELOG.md y acá quedan sólo estas líneas con #.
+10 caras nuevas: ya son 140
+De colección: Kintsugi, Amonita, Jade y Rally
+Con movimiento: Calesita, Esquí, Rocola y un Panal que se llena de miel con tus pasos
+Para el invierno y la nostalgia: Tejido y Escribir, una máquina de escribir
+Al bajar en la lista aparece un botón para volver arriba
+Volver te lleva a la cara que estabas mirando antes

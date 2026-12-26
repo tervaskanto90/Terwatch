@@ -153,6 +153,16 @@ marcas ni logos: cada una lleva su propio nombre en la esfera.
 | `kiosco` | Animada | Cartel de neón con la hora que a veces titila; el gato duerme de 1 a 6. |
 | `heladeria` | Analógica | "Heladería": doce gustos como horas; cucharita y cubanito de agujas y el gusto de turno escrito. |
 | `imanes` | Digital | Números de imán en la heladera, que tiemblan al cambiar el minuto; papelitos con datos vivos. |
+| `kintsugi` | Analógica | Cuenco partido en pedazos calculados; costuras de oro en relieve y dos pedazos de otra vajilla. |
+| `amonita` | Analógica | Fósil pulido: espiral logarítmica con tabiques; cada cámara tiene su cristal. |
+| `jade` | Analógica | Relieve tallado a partir de un dibujo en grises: loto, nubes y guarda. |
+| `rally` | Analógica | Cronógrafo de los 70: escala de velocidad exacta, subesferas de pasos y batería. |
+| `panal` | Animada | La miel llena las celdas en ocho tandas hasta los 10.000 pasos; tres abejas dan vueltas. |
+| `calesita` | Animada | Ocho caballitos en perspectiva (seno y coseno), dibujados adelante o atrás del eje. |
+| `esqui` | Animada | "Esquí": aerosilla, esquiadores que bajan en eses, clima y luz del día. |
+| `rocola` | Animada | Burbujas que suben por los tubos y siguen el arco; pasos y batería en las tarjetitas. |
+| `escribir` | Digital | Máquina de escribir: por segundo baja una tecla, pega un martillo y se corre la hoja. |
+| `tejido` | Digital | Pulóver dibujado punto por punto; la hora también está tejida. |
 
 Las letras de las caras son de Google Fonts, todas con licencia SIL Open Font License 1.1 (se pueden meter recortadas en
 una app): Cormorant Garamond, Barlow, Saira Condensed, IBM Plex Sans Condensed, Jost, Outfit, VT323, Share Tech Mono,

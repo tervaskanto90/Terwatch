@@ -435,3 +435,18 @@
 - **Peso:** la app del teléfono pesa 62 MB con 130 caras (55 con 120).
 - **Sin probar en el reloj o el teléfono:** los botones al azar y las parecidas; la franja de luz de Ojo de tigre al mover
   la muñeca, el giro de Feria, el mar de Botella, el neón que titila en Kiosco y el temblor de los imanes.
+
+## 2026-12-26 — agente diario
+- **Diagnóstico:** la 1.7.0 salió sola el 25/12 a las 4:55 con las 130 caras.
+- **Caras (10):** Kintsugi, Amonita, Jade, Rally, Panal, Calesita, Esquí (`esqui`), Rocola, Escribir y Tejido. Revisadas en
+  los previews; Panal, Calesita, Esquí, Rocola, Escribir y Tejido también con otras horas, climas o pasos. Las 140 validan.
+- **Mejoras:** botón "Volver arriba" en la lista y Volver que pasa por las fichas ya miradas (`Camino.kt`, con 4 pruebas).
+  Pasan las 27 pruebas y compilan las dos apps.
+- **Descubierto:**
+  - `T.B.ruido` sólo sirve de 0 a 450: fuera de ahí la textura sale rayada. Para otras escalas, espejar la coordenada
+    (`esp` en `esqui.js`).
+  - Para que algo gire alrededor de un eje: dibujarlo dos veces, atrás y adelante del eje, y prender una u otra según el
+    coseno (`calesita.js`).
+- **Peso:** la app del teléfono pesa 67 MB con 140 caras (62 con 130).
+- **Sin probar en el reloj o el teléfono:** el botón "Volver arriba" y el Volver entre fichas; el movimiento de las abejas,
+  los caballitos, la aerosilla, los esquiadores, las burbujas y las teclas.

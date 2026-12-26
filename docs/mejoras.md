@@ -4,11 +4,10 @@ Lista de trabajo del agente diario (`docs/AGENTE.md`). Arriba, lo más important
 
 ## Pendientes
 
-1. **Volver arriba.** Con 130 caras la lista es larga: un botón que aparezca al bajar y lleve al principio.
-2. **Volver a la ficha anterior.** Al saltar de una parecida a otra, volver lleva a la lista: que vuelva a la que estabas
-   mirando.
-3. **Más filtros por tema.** Hoy sólo por estilo: clima, Argentina, piedras y metales, juegos. Hace falta sumar el tema
+1. **Más filtros por tema.** Hoy sólo por estilo: clima, Argentina, piedras y metales, juegos. Hace falta sumar el tema
    en cada ficha.
+2. **Pasar de cara deslizando.** En la ficha, deslizar al costado para ver la siguiente de la lista sin volver.
+3. **Cuántas hay.** Al filtrar o buscar, decir cuántas caras quedaron.
 
 ## Para decidir (Octavio)
 
@@ -37,15 +36,20 @@ Para no repetir. Tachar (`~~así~~`) al usarlas y sumar las nuevas.
   la estación~~ · tetera japonesa con vapor · ~~tablero de aeropuerto con vuelos~~ · casa de muñecas con un cuarto por hora.
 - Hechas sin estar en la lista: ~~esmalte borravino sobre guilloché~~ · ~~acero de Damasco~~ · ~~globos aerostáticos~~ · ~~sopa de letras~~ · ~~ópalo negro~~ · ~~vitral~~ ·
   ~~plumas de pavo real~~ · ~~bronce con verdín~~.
-- Nuevas: ~~porcelana azul y blanca pintada a mano~~ · ~~ojo de tigre con su franja de luz que sigue la muñeca~~ · tejido de crochet ·
+- Nuevas: ~~porcelana azul y blanca pintada a mano~~ · ~~ojo de tigre con su franja de luz que sigue la muñeca~~ · ~~tejido (salió pulóver)~~ ·
   ~~tormenta en una botella~~ · ~~feria con vuelta al mundo~~ · tablero de ascensor antiguo · ~~regata con cuenta regresiva~~.
-- Del 25/12: caja de acuarelas · panal con abejas que trabajan con los pasos · rocola · calesita con sortija · verdulería con
-  cartelitos · jade tallado · esmalte verde con abejas de oro · estación de esquí con aerosilla · máquina de escribir.
+- Del 25/12: caja de acuarelas · ~~panal con abejas que trabajan con los pasos~~ · ~~rocola~~ · ~~calesita con sortija~~ · verdulería con
+  cartelitos · ~~jade tallado~~ · esmalte verde con abejas de oro · ~~estación de esquí con aerosilla~~ · ~~máquina de escribir~~.
+- Del 26/12: ~~loza arreglada con oro~~ · ~~amonita~~ · ~~cronógrafo de rally~~ · hueso tallado de marinero · ágata en rodajas · coral y
+  perlas · teatro de títeres · hormiguero que trabaja con los pasos · radio a válvulas con dial · tren eléctrico de juguete ·
+  pizarra de escuela · flipper con la hora de puntaje.
 - Locas: ~~huevo frito con la yema que baja con la batería~~ · ~~heladera con imanes que forman la hora~~ · ~~la hora escrita con fichas de dominó~~ · un ojo de pez que sigue la muñeca · ~~plantas que crecen con los pasos~~ ·
   ~~una torta con velitas que se apagan con la batería~~.
 
 ## Hechas
 
+- 2026-12-26 · **Volver arriba.** Al bajar en la lista aparece un botón que lleva al principio.
+- 2026-12-26 · **Volver a la ficha anterior.** Volver pasa por las fichas que miraste, de a una, antes de la lista.
 - 2026-12-25 · **Una al azar.** Botón arriba de la lista que abre una cara cualquiera de las que se están viendo (respeta
   el filtro y la búsqueda), nunca la puesta. En la ficha, "Otra al azar" salta a cualquier otra.
 - 2026-12-25 · **Parecidas.** Al pie de cada ficha, tres caras del mismo estilo, primero las que comparten tema.
