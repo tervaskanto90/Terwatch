@@ -72,8 +72,10 @@ private fun App(modelo: Modelo) {
     val conexion by modelo.conexion.collectAsStateWithLifecycle()
     val aplicacion by modelo.aplicacion.collectAsStateWithLifecycle()
     val aviso by modelo.aviso.collectAsStateWithLifecycle()
-    // Navegación: null = Mis caras; "ajustes"; o el id de una cara (Ficha). Aplicando tapa todo mientras dura.
-    var ruta by rememberSaveable { mutableStateOf<String?>(null) }
+    // Navegación: null = Mis caras; si no, los pasos separados por "/": "ajustes" o ids de caras (Ficha). Se ve el último.
+    // Aplicando tapa todo mientras dura.
+    var camino by rememberSaveable { mutableStateOf<String?>(null) }
+    val ruta = actual(camino)
     val ctx = androidx.compose.ui.platform.LocalContext.current
 
     val novedad by modelo.novedad.collectAsStateWithLifecycle()
@@ -115,13 +117,13 @@ private fun App(modelo: Modelo) {
     val destino: Destino = when {
         a != null -> Destino.Aplicando(a)
         ruta == "ajustes" -> Destino.Ajustes
-        cara != null -> Destino.Ficha(cara)
+        cara != null -> Destino.Ficha(cara, profundidad(camino))
         else -> Destino.Inicio
     }
     when (destino) {
         is Destino.Aplicando -> BackHandler { modelo.cerrarAplicacion() }
         Destino.Inicio -> BackHandler(enabled = busqueda.isNotEmpty()) { busqueda = "" }
-        else -> BackHandler { ruta = null }
+        else -> BackHandler { camino = retroceder(camino) }
     }
 
     Box(Modifier.fillMaxSize().background(TerColor.fondo).windowInsetsPadding(WindowInsets.safeDrawing)) {
@@ -143,19 +145,19 @@ private fun App(modelo: Modelo) {
                 CompositionLocalProvider(LocalTransicion provides this@SharedTransitionLayout, LocalEscena provides this) {
                     when (d) {
                         is Destino.Aplicando -> Aplicando(d.a, modelo.catalogo, reintentar = { modelo.aplicar(d.a.cara) }, cerrar = {
-                            if (d.a.paso is Paso.Listo) ruta = null
+                            if (d.a.paso is Paso.Listo) camino = null
                             modelo.cerrarAplicacion()
                         })
-                        Destino.Ajustes -> Ajustes(modelo, conexion, volver = { ruta = null })
-                        is Destino.Ficha -> Ficha(d.cara, modelo.catalogo, conexion, aplicar = { modelo.aplicar(d.cara) }, volver = { ruta = null },
+                        Destino.Ajustes -> Ajustes(modelo, conexion, volver = { camino = retroceder(camino) })
+                        is Destino.Ficha -> Ficha(d.cara, modelo.catalogo, conexion, aplicar = { modelo.aplicar(d.cara) }, volver = { camino = retroceder(camino) },
                             favorita = d.cara.id in favoritas, cambiarFavorita = { modelo.preferidas.cambiarFavorita(d.cara.id) },
-                            abrir = { ruta = it.id })
+                            abrir = { camino = avanzar(camino, it.id) })
                         Destino.Inicio -> MisCaras(
                             modelo.catalogo, conexion, novedad, grilla, filtro, elegirFiltro = { filtro = it },
                             nuevas = modelo.preferidas.nuevas, favoritas = favoritas,
                             orden = orden, cambiarOrden = modelo.preferidas::cambiarOrden,
                             busqueda = busqueda, buscar = { busqueda = it },
-                            instalar = modelo::instalarNovedad, abrir = { ruta = it.id }, ajustes = { ruta = "ajustes" },
+                            instalar = modelo::instalarNovedad, abrir = { camino = avanzar(camino, it.id) }, ajustes = { camino = avanzar(null, "ajustes") },
                         )
                     }
                 }
@@ -171,6 +173,6 @@ private sealed interface Destino {
 
     data object Inicio : Destino { override val nivel = 0; override val clave = "inicio" }
     data object Ajustes : Destino { override val nivel = 1; override val clave = "ajustes" }
-    data class Ficha(val cara: Cara) : Destino { override val nivel = 1; override val clave = "ficha:${cara.id}" }
-    data class Aplicando(val a: Aplicacion) : Destino { override val nivel = 2; override val clave = "aplicando" }
+    data class Ficha(val cara: Cara, override val nivel: Int) : Destino { override val clave = "ficha:${cara.id}" }
+    data class Aplicando(val a: Aplicacion) : Destino { override val nivel = 100; override val clave = "aplicando" }
 }

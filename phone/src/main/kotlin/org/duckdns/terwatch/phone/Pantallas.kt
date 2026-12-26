@@ -1,13 +1,20 @@
 // Las cuatro pantallas del teléfono: Mis caras, Ficha, Aplicando y Ajustes. Todo cuadrado salvo los previews.
 package org.duckdns.terwatch.phone
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionScope
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.ImageBitmap
@@ -70,6 +77,7 @@ import org.duckdns.terwatch.marca.Simbolo
 import org.duckdns.terwatch.marca.Ter
 import org.duckdns.terwatch.marca.TerColor
 import org.duckdns.terwatch.marca.TerControl
+import org.duckdns.terwatch.marca.TerDuracion
 import org.duckdns.terwatch.marca.TerEspacio
 import org.duckdns.terwatch.marca.TerTelefono
 import org.duckdns.terwatch.marca.Texto
@@ -148,97 +156,108 @@ fun MisCaras(
     val caras = remember(ordenadas, vigente, busqueda, nuevas, favoritas) {
         buscarCaras(filtrar(ordenadas, vigente, nuevas, favoritas, Cara::id, Cara::estilo), busqueda)
     }
-    LazyVerticalGrid(
-        columns = GridCells.Fixed(2),
-        state = grilla,
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(margen),
-        horizontalArrangement = Arrangement.spacedBy(TerEspacio.e4),
-        verticalArrangement = Arrangement.spacedBy(TerEspacio.e5),
-    ) {
-        item(span = { GridItemSpan(2) }, key = "cabeza", contentType = "cabeza") {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Simbolo(tamano = 36.dp)
-                Spacer(Modifier.width(TerEspacio.e2))
-                NombreTerwatch(Modifier.weight(1f))
-                Boton(null, ajustes, variante = Variante.Fantasma, tamano = TerControl.medio, icono = Lucide.settings, descripcion = "Ajustes")
-            }
-        }
-        if (novedad != null) {
-            item(span = { GridItemSpan(2) }, key = "novedad", contentType = "novedad") {
-                Column(
-                    Modifier.fillMaxWidth().background(TerColor.superficie).padding(TerEspacio.e4).animateItem(),
-                    verticalArrangement = Arrangement.spacedBy(TerEspacio.e3),
-                ) {
-                    Kicker("VERSIÓN NUEVA")
-                    Texto("Terwatch ${novedad.versionName} está lista. Se instala sola cuando no la estés usando.", estilo = Ter.tipo.chico)
-                    Boton("Instalar ahora", instalar, tamano = TerControl.medio, icono = Lucide.download)
-                }
-            }
-        }
-        item(span = { GridItemSpan(2) }, key = "reloj", contentType = "reloj") {
-            Column(verticalArrangement = Arrangement.spacedBy(TerEspacio.e3)) {
+    // Sólo cambia al cruzar el límite: mirar el índice directo redibujaría la lista en cada paso del scroll.
+    val lejos by remember(grilla) { derivedStateOf { grilla.firstVisibleItemIndex > 12 } }
+    val alcance = rememberCoroutineScope()
+    Box(Modifier.fillMaxSize()) {
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(2),
+            state = grilla,
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(margen),
+            horizontalArrangement = Arrangement.spacedBy(TerEspacio.e4),
+            verticalArrangement = Arrangement.spacedBy(TerEspacio.e5),
+        ) {
+            item(span = { GridItemSpan(2) }, key = "cabeza", contentType = "cabeza") {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Kicker("EN EL RELOJ", Modifier.weight(1f))
-                    // Elige entre las que se están viendo (respeta el filtro y la búsqueda), nunca la que ya está puesta.
-                    val puesta = actual?.let { catalogo.porPaquete(it.paquete)?.id }
-                    Boton(
-                        "Una al azar", { alAzar(caras, setOfNotNull(puesta), Cara::id)?.let(abrir) },
-                        variante = Variante.Fantasma, tamano = TerControl.chico, descripcion = "Ver una cara al azar",
-                    )
+                    Simbolo(tamano = 36.dp)
+                    Spacer(Modifier.width(TerEspacio.e2))
+                    NombreTerwatch(Modifier.weight(1f))
+                    Boton(null, ajustes, variante = Variante.Fantasma, tamano = TerControl.medio, icono = Lucide.settings, descripcion = "Ajustes")
                 }
-                EnElReloj(catalogo, conexion, actual, abrir)
             }
-        }
-        item(span = { GridItemSpan(2) }, key = "filtros", contentType = "filtros") {
-            Column(Modifier.padding(top = TerEspacio.e2), verticalArrangement = Arrangement.spacedBy(TerEspacio.e3)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Kicker("MIS CARAS · ${caras.size}", Modifier.weight(1f))
-                    val nombreOrden = if (orden == Orden.MasNuevas) "Más nuevas primero" else "Por nombre"
-                    Boton(nombreOrden, cambiarOrden, variante = Variante.Fantasma, tamano = TerControl.chico, descripcion = "Orden: $nombreOrden. Tocá para cambiarlo")
+            if (novedad != null) {
+                item(span = { GridItemSpan(2) }, key = "novedad", contentType = "novedad") {
+                    Column(
+                        Modifier.fillMaxWidth().background(TerColor.superficie).padding(TerEspacio.e4).animateItem(),
+                        verticalArrangement = Arrangement.spacedBy(TerEspacio.e3),
+                    ) {
+                        Kicker("VERSIÓN NUEVA")
+                        Texto("Terwatch ${novedad.versionName} está lista. Se instala sola cuando no la estés usando.", estilo = Ter.tipo.chico)
+                        Boton("Instalar ahora", instalar, tamano = TerControl.medio, icono = Lucide.download)
+                    }
                 }
-                Buscador(busqueda, buscar)
-                if (estilos.size > 1) {
-                    LazyRow(horizontalArrangement = Arrangement.spacedBy(TerEspacio.e2)) {
-                        if (nuevas.isNotEmpty()) item(key = FILTRO_NUEVAS) { Filtro("Nuevas ${nuevas.size}", FILTRO_NUEVAS, vigente, elegirFiltro) }
-                        item(key = "todas") { Filtro("Todas", null, vigente, elegirFiltro) }
-                        if (favoritas.isNotEmpty()) item(key = FILTRO_FAVORITAS) { Filtro("Favoritas ${favoritas.size}", FILTRO_FAVORITAS, vigente, elegirFiltro) }
-                        itemsDeFila(estilos, key = { it.key }) { (estilo, n) ->
-                            Filtro("${plural(estilo)} $n", estilo, vigente, elegirFiltro)
+            }
+            item(span = { GridItemSpan(2) }, key = "reloj", contentType = "reloj") {
+                Column(verticalArrangement = Arrangement.spacedBy(TerEspacio.e3)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Kicker("EN EL RELOJ", Modifier.weight(1f))
+                        // Elige entre las que se están viendo (respeta el filtro y la búsqueda), nunca la que ya está puesta.
+                        val puesta = actual?.let { catalogo.porPaquete(it.paquete)?.id }
+                        Boton(
+                            "Una al azar", { alAzar(caras, setOfNotNull(puesta), Cara::id)?.let(abrir) },
+                            variante = Variante.Fantasma, tamano = TerControl.chico, descripcion = "Ver una cara al azar",
+                        )
+                    }
+                    EnElReloj(catalogo, conexion, actual, abrir)
+                }
+            }
+            item(span = { GridItemSpan(2) }, key = "filtros", contentType = "filtros") {
+                Column(Modifier.padding(top = TerEspacio.e2), verticalArrangement = Arrangement.spacedBy(TerEspacio.e3)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Kicker("MIS CARAS · ${caras.size}", Modifier.weight(1f))
+                        val nombreOrden = if (orden == Orden.MasNuevas) "Más nuevas primero" else "Por nombre"
+                        Boton(nombreOrden, cambiarOrden, variante = Variante.Fantasma, tamano = TerControl.chico, descripcion = "Orden: $nombreOrden. Tocá para cambiarlo")
+                    }
+                    Buscador(busqueda, buscar)
+                    if (estilos.size > 1) {
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(TerEspacio.e2)) {
+                            if (nuevas.isNotEmpty()) item(key = FILTRO_NUEVAS) { Filtro("Nuevas ${nuevas.size}", FILTRO_NUEVAS, vigente, elegirFiltro) }
+                            item(key = "todas") { Filtro("Todas", null, vigente, elegirFiltro) }
+                            if (favoritas.isNotEmpty()) item(key = FILTRO_FAVORITAS) { Filtro("Favoritas ${favoritas.size}", FILTRO_FAVORITAS, vigente, elegirFiltro) }
+                            itemsDeFila(estilos, key = { it.key }) { (estilo, n) ->
+                                Filtro("${plural(estilo)} $n", estilo, vigente, elegirFiltro)
+                            }
                         }
                     }
                 }
             }
-        }
-        if (caras.isEmpty()) {
-            item(span = { GridItemSpan(2) }, key = "nada", contentType = "nada") {
-                Texto(
-                    if (vigente == null) "No hay caras con eso. Probá con otra palabra." else "No hay caras con eso en ${nombreDeFiltro(vigente)}. Probá en Todas.",
-                    estilo = Ter.tipo.chico, color = TerColor.texto2,
-                )
-            }
-        }
-        items(caras, key = { it.id }, contentType = { "cara" }) { cara ->
-            val esLaDelReloj = actual?.paquete == cara.paquete
-            Column(
-                Modifier.animateItem().tocable("ver la cara") { abrir(cara) },
-                verticalArrangement = Arrangement.spacedBy(TerEspacio.e2),
-            ) {
-                // Sin descripción: el nombre está escrito abajo y Talkback lo leería dos veces.
-                PreviewRedondo(
-                    rememberPreview(catalogo, cara.id), null,
-                    Modifier.compartido("cara-${cara.id}").fillMaxWidth().aspectRatio(1f),
-                    aro = if (esLaDelReloj) cara.acento else TerColor.borde,
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(TerEspacio.e2), verticalAlignment = Alignment.CenterVertically) {
-                    Texto(cara.nombre, Modifier.weight(1f, fill = false), estilo = Ter.tipo.t4, maxLineas = 1)
-                    if (cara.id in favoritas) {
-                        Icono(Lucide.heart, Modifier.semantics { contentDescription = "Favorita" }, tamano = 16.dp, color = TerColor.acento)
-                    }
-                    if (cara.id in nuevas) Texto("Nueva", estilo = Ter.tipo.meta, color = TerColor.acento, maxLineas = 1)
+            if (caras.isEmpty()) {
+                item(span = { GridItemSpan(2) }, key = "nada", contentType = "nada") {
+                    Texto(
+                        if (vigente == null) "No hay caras con eso. Probá con otra palabra." else "No hay caras con eso en ${nombreDeFiltro(vigente)}. Probá en Todas.",
+                        estilo = Ter.tipo.chico, color = TerColor.texto2,
+                    )
                 }
-                Texto(if (esLaDelReloj) "${cara.estilo} · En el reloj" else cara.estilo, estilo = Ter.tipo.meta, color = TerColor.texto2, maxLineas = 1)
             }
+            items(caras, key = { it.id }, contentType = { "cara" }) { cara ->
+                val esLaDelReloj = actual?.paquete == cara.paquete
+                Column(
+                    Modifier.animateItem().tocable("ver la cara") { abrir(cara) },
+                    verticalArrangement = Arrangement.spacedBy(TerEspacio.e2),
+                ) {
+                    // Sin descripción: el nombre está escrito abajo y Talkback lo leería dos veces.
+                    PreviewRedondo(
+                        rememberPreview(catalogo, cara.id), null,
+                        Modifier.compartido("cara-${cara.id}").fillMaxWidth().aspectRatio(1f),
+                        aro = if (esLaDelReloj) cara.acento else TerColor.borde,
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(TerEspacio.e2), verticalAlignment = Alignment.CenterVertically) {
+                        Texto(cara.nombre, Modifier.weight(1f, fill = false), estilo = Ter.tipo.t4, maxLineas = 1)
+                        if (cara.id in favoritas) {
+                            Icono(Lucide.heart, Modifier.semantics { contentDescription = "Favorita" }, tamano = 16.dp, color = TerColor.acento)
+                        }
+                        if (cara.id in nuevas) Texto("Nueva", estilo = Ter.tipo.meta, color = TerColor.acento, maxLineas = 1)
+                    }
+                    Texto(if (esLaDelReloj) "${cara.estilo} · En el reloj" else cara.estilo, estilo = Ter.tipo.meta, color = TerColor.texto2, maxLineas = 1)
+                }
+            }
+        }
+        AnimatedVisibility(
+            lejos, Modifier.align(Alignment.BottomCenter).padding(bottom = TerEspacio.e3),
+            enter = fadeIn(tween(TerDuracion.media)), exit = fadeOut(tween(TerDuracion.rapida)),
+        ) {
+            Boton("Volver arriba", { alcance.launch { grilla.animateScrollToItem(0) } }, tamano = TerControl.medio)
         }
     }
 }
