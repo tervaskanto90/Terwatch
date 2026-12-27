@@ -1,8 +1,3 @@
 # Notas de la próxima versión: de 3 a 6 líneas cortas para quien usa la app, sin palabras técnicas.
 # Con las notas escritas, la PC publica sola (scripts/autopublicar.sh) cuando lo último lleve 45 minutos quieto.
 # Al publicar pasan a docs/CHANGELOG.md y acá quedan sólo estas líneas con #.
-10 caras nuevas: ya son 150.
-Dragón duerme sobre un tesoro que crece con tus pasos y Trencito da una vuelta por minuto.
-Empanadas trae una docena, una por hora, y Flipper muestra la hora como puntaje.
-También llegan Ágata, Abejas, Marinero, Acuarela, Radio y Pizarrón.
-En Mis caras ahora podés filtrar por tema: clima, Argentina, piedras y metales, animales, juegos y retro.

@@ -64,3 +64,10 @@
 - Para el invierno y la nostalgia: Tejido y Escribir, una máquina de escribir
 - Al bajar en la lista aparece un botón para volver arriba
 - Volver te lleva a la cara que estabas mirando antes
+
+## 1.9.0 (26122701) — 2026-12-27
+- 10 caras nuevas: ya son 150.
+- Dragón duerme sobre un tesoro que crece con tus pasos y Trencito da una vuelta por minuto.
+- Empanadas trae una docena, una por hora, y Flipper muestra la hora como puntaje.
+- También llegan Ágata, Abejas, Marinero, Acuarela, Radio y Pizarrón.
+- En Mis caras ahora podés filtrar por tema: clima, Argentina, piedras y metales, animales, juegos y retro.
