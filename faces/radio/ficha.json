@@ -1,0 +1,15 @@
+{
+  "id": "radio",
+  "nombre": "Radio",
+  "descripcion": "La radio a válvulas de la abuela: la aguja roja recorre el dial a lo largo del día, el ojo verde late con la música y salen notas del parlante. De noche el dial se enciende.",
+  "estilo": "Digital",
+  "temas": [
+    "Retro"
+  ],
+  "acento": "#D8843C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-27"
+}

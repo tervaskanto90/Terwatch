@@ -1,0 +1,16 @@
+{
+  "id": "trencito",
+  "nombre": "Trencito",
+  "descripcion": "Un tren eléctrico de juguete da una vuelta por minuto alrededor del pueblo, largando humo. La locomotora marca los segundos y de noche prende el farol y se encienden las casitas.",
+  "estilo": "Animada",
+  "temas": [
+    "Juegos",
+    "Retro"
+  ],
+  "acento": "#D83440",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-27"
+}

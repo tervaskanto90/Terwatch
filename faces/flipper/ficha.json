@@ -1,0 +1,16 @@
+{
+  "id": "flipper",
+  "nombre": "Flipper",
+  "descripcion": "La mesa del flipper del bar: la hora es el puntaje, la bola rebota sin parar, los hongos se prenden cuando los toca y las paletas la mandan de vuelta. Abajo, tus pasos como récord.",
+  "estilo": "Digital",
+  "temas": [
+    "Juegos",
+    "Retro"
+  ],
+  "acento": "#FF5AA0",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-27"
+}

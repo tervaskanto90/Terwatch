@@ -1,0 +1,15 @@
+{
+  "id": "dragon",
+  "nombre": "Dragón",
+  "descripcion": "Un dragón duerme sobre su tesoro y respira despacito. El oro crece con tus pasos, hasta sumar el cofre a los 10.000; de noche abre el ojo y cada tanto larga fuego.",
+  "estilo": "Animada",
+  "temas": [
+    "Animales"
+  ],
+  "acento": "#38A872",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-27"
+}

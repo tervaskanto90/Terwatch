@@ -1,0 +1,15 @@
+{
+  "id": "pizarron",
+  "nombre": "Pizarrón",
+  "descripcion": "El pizarrón del grado: la fecha arriba, la hora en tiza bien grande y los dibujos que quedaron del recreo. La carita se pone contenta cuando pasás los 5.000 pasos.",
+  "estilo": "Digital",
+  "temas": [
+    "Retro"
+  ],
+  "acento": "#4FA884",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-27"
+}
