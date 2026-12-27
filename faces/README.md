@@ -163,6 +163,16 @@ marcas ni logos: cada una lleva su propio nombre en la esfera.
 | `rocola` | Animada | Burbujas que suben por los tubos y siguen el arco; pasos y batería en las tarjetitas. |
 | `escribir` | Digital | Máquina de escribir: por segundo baja una tecla, pega un martillo y se corre la hoja. |
 | `tejido` | Digital | Pulóver dibujado punto por punto; la hora también está tejida. |
+| `agata` | Analógica | Rodaja de ágata turquesa con bandas y cristales que chispean con la muñeca. |
+| `abejas` | Analógica | Esmalte verde sobre un grabado, con abejas de oro en relieve. |
+| `marinero` | Analógica | Hueso tallado y entintado: barco, cachalote y soga; arpones de agujas. |
+| `acuarela` | Analógica | Doce manchas de acuarela que se mezclan; pinceles de agujas. |
+| `trencito` | Animada | Tren de juguete que da una vuelta por minuto; de noche prende farol y casitas. |
+| `radio` | Digital | Radio a válvulas: la aguja recorre un dial de 24 horas; de noche se enciende. |
+| `dragon` | Animada | Dragón sobre su tesoro, que crece con los pasos; de noche despierta y larga fuego. |
+| `empanadas` | Analógica | Una docena, una por hora; a la que toca le van dando mordiscos. |
+| `pizarron` | Digital | Pizarrón de escuela con la hora en tiza y una carita según los pasos. |
+| `flipper` | Digital | Mesa de flipper: la hora es el puntaje y la bola rebota en un recorrido de 10 segundos. |
 
 Las letras de las caras son de Google Fonts, todas con licencia SIL Open Font License 1.1 (se pueden meter recortadas en
 una app): Cormorant Garamond, Barlow, Saira Condensed, IBM Plex Sans Condensed, Jost, Outfit, VT323, Share Tech Mono,
@@ -248,6 +258,7 @@ la inclinación de la muñeca. Todo sale de cuentas del formato (no hay video ni
 |---|---|
 | `id` | El nombre de la carpeta: minúsculas y números. **No se cambia nunca**: va en el paquete (`org.duckdns.terwatch.watchfacepush.<id>`). |
 | `nombre`, `descripcion`, `estilo` | Lo que muestra el teléfono. |
+| `temas` | Lista para los filtros de la app: `Clima`, `Argentina`, `Piedras y metales`, `Animales`, `Juegos`, `Retro`. Puede tener varios o ninguno. |
 | `acento` | Color (`#RRGGBB`) del botón principal y del aro del preview en la ficha de esta cara. |
 | `complicaciones` | Cuántas tiene (por ahora todas 0). |
 | `ambiente` | Si tiene modo ambiente propio. |

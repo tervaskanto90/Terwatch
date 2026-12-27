@@ -450,3 +450,13 @@
 - **Peso:** la app del teléfono pesa 67 MB con 140 caras (62 con 130).
 - **Sin probar en el reloj o el teléfono:** el botón "Volver arriba" y el Volver entre fichas; el movimiento de las abejas,
   los caballitos, la aerosilla, los esquiadores, las burbujas y las teclas.
+
+## 2026-12-27 — agente diario
+- La 1.8.0 salió sola el 26/12 con las 140 caras.
+- 10 caras nuevas (van 150): Ágata, Abejas, Marinero, Acuarela, Trencito, Radio, Dragón, Empanadas, Pizarrón y Flipper.
+- Teléfono: filtros por tema (Clima, Piedras y metales, Argentina, Retro, Animales y Juegos). Las fichas de las caras viejas
+  que tienen tema suman `temas`; no cambia su versión, así que el reloj no las vuelve a bajar.
+- **Descubierto:** `previews.cjs` no entiende `min()` en las expresiones; conviene escribirlo con `abs`. Un cuerpo de
+  dibujo grande (el dragón) necesita algo que lo tape por delante para que se vea apoyado.
+- **Pendiente:** ver las caras nuevas y los filtros en el reloj y el teléfono de verdad. La app del teléfono pesa 74 MB (67 ayer) y crece con
+  cada tanda (decisión en `docs/mejoras.md`).

@@ -4,10 +4,9 @@ Lista de trabajo del agente diario (`docs/AGENTE.md`). Arriba, lo más important
 
 ## Pendientes
 
-1. **Más filtros por tema.** Hoy sólo por estilo: clima, Argentina, piedras y metales, juegos. Hace falta sumar el tema
-   en cada ficha.
-2. **Pasar de cara deslizando.** En la ficha, deslizar al costado para ver la siguiente de la lista sin volver.
-3. **Cuántas hay.** Al filtrar o buscar, decir cuántas caras quedaron.
+1. **Pasar de cara deslizando.** En la ficha, deslizar al costado para ver la siguiente de la lista sin volver.
+2. **Los temas en la ficha.** Mostrar los temas de cada cara y que al tocar uno se abra la lista con ese filtro.
+3. **Parecidas por tema.** Que las tres de "Parecidas" usen los temas de la ficha además del estilo y las palabras.
 
 ## Para decidir (Octavio)
 
@@ -28,7 +27,7 @@ Para no repetir. Tachar (`~~así~~`) al usarlas y sumar las nuevas.
 - Animadas: ~~aurora austral~~ · ~~faro en la tormenta~~ · ~~reloj de arena que cae en un minuto~~ · mareas · pájaros que migran
   según la hora · ~~fogón en la Patagonia~~ · ~~lluvia en la ventana de un tren~~ · ~~ciudad de noche con luces que se prenden~~ ·
   ~~glaciar que se parte~~ · ~~cataratas con arcoíris cuando hay sol~~ · ~~subte que pasa cada minuto~~.
-- Cultura pop, memes y Argentina (dibujos propios, sin nombres): dragón sobre su tesoro · cabina de nave espacial ·
+- Cultura pop, memes y Argentina (dibujos propios, sin nombres): ~~dragón sobre su tesoro~~ · cabina de nave espacial ·
   ~~robot amigable~~ · zombis que avanzan con los pasos · mago con reloj de arena · ~~invasores de píxeles~~ · ~~mate que se ceba
   solo~~ · ~~cancha de fútbol con pelota que gira~~ · pareja de tango · ~~colectivo a la madrugada~~ · ~~fileteado porteño~~ · ~~kiosco de
   noche~~ · ~~heladería (un gusto por hora)~~.
@@ -38,16 +37,22 @@ Para no repetir. Tachar (`~~así~~`) al usarlas y sumar las nuevas.
   ~~plumas de pavo real~~ · ~~bronce con verdín~~.
 - Nuevas: ~~porcelana azul y blanca pintada a mano~~ · ~~ojo de tigre con su franja de luz que sigue la muñeca~~ · ~~tejido (salió pulóver)~~ ·
   ~~tormenta en una botella~~ · ~~feria con vuelta al mundo~~ · tablero de ascensor antiguo · ~~regata con cuenta regresiva~~.
-- Del 25/12: caja de acuarelas · ~~panal con abejas que trabajan con los pasos~~ · ~~rocola~~ · ~~calesita con sortija~~ · verdulería con
-  cartelitos · ~~jade tallado~~ · esmalte verde con abejas de oro · ~~estación de esquí con aerosilla~~ · ~~máquina de escribir~~.
-- Del 26/12: ~~loza arreglada con oro~~ · ~~amonita~~ · ~~cronógrafo de rally~~ · hueso tallado de marinero · ágata en rodajas · coral y
-  perlas · teatro de títeres · hormiguero que trabaja con los pasos · radio a válvulas con dial · tren eléctrico de juguete ·
-  pizarra de escuela · flipper con la hora de puntaje.
+- Del 25/12: ~~caja de acuarelas~~ · ~~panal con abejas que trabajan con los pasos~~ · ~~rocola~~ · ~~calesita con sortija~~ · verdulería con
+  cartelitos · ~~jade tallado~~ · ~~esmalte verde con abejas de oro~~ · ~~estación de esquí con aerosilla~~ · ~~máquina de escribir~~.
+- Del 26/12: ~~loza arreglada con oro~~ · ~~amonita~~ · ~~cronógrafo de rally~~ · ~~hueso tallado de marinero~~ · ~~ágata en rodajas~~ · coral y
+  perlas · teatro de títeres · hormiguero que trabaja con los pasos · ~~radio a válvulas con dial~~ · ~~tren eléctrico de
+  juguete~~ · ~~pizarra de escuela~~ · ~~flipper con la hora de puntaje~~.
+- Del 27/12: ~~docena de empanadas~~ · asado en la parrilla que se va cocinando · malaquita con ámbar y un insecto adentro ·
+  tinta china con montañas · libro que se abre · barrilete en la costanera · laboratorio con frascos que burbujean · bordado
+  a mano en bastidor · submarino con periscopio · estación espacial que orbita.
 - Locas: ~~huevo frito con la yema que baja con la batería~~ · ~~heladera con imanes que forman la hora~~ · ~~la hora escrita con fichas de dominó~~ · un ojo de pez que sigue la muñeca · ~~plantas que crecen con los pasos~~ ·
   ~~una torta con velitas que se apagan con la batería~~.
 
 ## Hechas
 
+- 2026-12-27 · **Más filtros por tema.** Al final de la fila de filtros: Clima, Piedras y metales, Argentina, Retro,
+  Animales y Juegos. Cada ficha dice sus temas (`temas`) y el buscador también los usa.
+- 2026-12-27 · **Cuántas hay.** Ya estaba: el título de la lista cuenta las que quedan al filtrar o buscar.
 - 2026-12-26 · **Volver arriba.** Al bajar en la lista aparece un botón que lleva al principio.
 - 2026-12-26 · **Volver a la ficha anterior.** Volver pasa por las fichas que miraste, de a una, antes de la lista.
 - 2026-12-25 · **Una al azar.** Botón arriba de la lista que abre una cara cualquiera de las que se están viendo (respeta
