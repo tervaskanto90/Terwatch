@@ -26,6 +26,8 @@ data class Cara(
     val versionNombre: String,
     /** Día en que se sumó (AAAA-MM-DD), o vacío en las primeras 80. */
     val agregada: String = "",
+    /** De qué se trata (Clima, Argentina, Juegos…), para los filtros. Muchas no tienen. */
+    val temas: List<String> = emptyList(),
 ) {
     val paquete: String get() = paqueteDeCara(id)
 }
@@ -55,6 +57,7 @@ class Catalogo(ctx: Context) {
             version = j.optLong("version", 1),
             versionNombre = j.optString("versionNombre", "1.0"),
             agregada = j.optString("agregada"),
+            temas = j.optJSONArray("temas")?.let { a -> List(a.length()) { a.getString(it) } } ?: emptyList(),
         )
     }
 

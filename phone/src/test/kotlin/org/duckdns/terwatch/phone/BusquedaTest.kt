@@ -32,7 +32,7 @@ class BusquedaTest {
     }
 
     @Test fun conviveConLosFiltros() {
-        val analogicas = filtrar(caras, "Analógica", emptySet(), emptySet(), { it.first }, { it.second })
+        val analogicas = filtrar(caras, "Analógica", emptySet(), emptySet(), { it.first }, { it.second }, { emptyList() })
         assertEquals(listOf("Lunar", "Selene"), buscar(analogicas, "luna", { it.first }, { it.second }, { it.third }).map { it.first })
     }
 }

@@ -24,7 +24,7 @@ internal fun alAbrir(previa: Memoria?, version: Long, caras: Set<String>, deArra
     return Memoria(version, caras, llegaron.ifEmpty { previa.nuevas intersect caras })
 }
 
-/** Las caras que deja ver [filtro]: null (todas), las nuevas, las favoritas o un estilo. */
+/** Las caras que deja ver [filtro]: null (todas), las nuevas, las favoritas, un estilo o un tema. */
 internal fun <T> filtrar(
     lista: List<T>,
     filtro: String?,
@@ -32,12 +32,17 @@ internal fun <T> filtrar(
     favoritas: Set<String>,
     idDe: (T) -> String,
     estiloDe: (T) -> String,
+    temasDe: (T) -> List<String>,
 ): List<T> = when (filtro) {
     null -> lista
     FILTRO_NUEVAS -> lista.filter { idDe(it) in nuevas }
     FILTRO_FAVORITAS -> lista.filter { idDe(it) in favoritas }
-    else -> lista.filter { estiloDe(it) == filtro }
+    else -> lista.filter { estiloDe(it) == filtro || filtro in temasDe(it) }
 }
+
+/** Los temas de las caras con cuántas tiene cada uno, del que más tiene al que menos. */
+internal fun <T> contarTemas(lista: List<T>, temasDe: (T) -> List<String>): List<Pair<String, Int>> =
+    lista.flatMap(temasDe).groupingBy { it }.eachCount().toList().sortedByDescending { it.second }
 
 /** Orden de Mis caras. */
 enum class Orden { MasNuevas, PorNombre }

@@ -3,6 +3,9 @@
   "nombre": "Pasitos",
   "descripcion": "Una pantalla de bolsa donde lo que cotiza son tus pasos: gráfico verde y PASITOS si llegaste a la mitad de la meta, rojo y NO PASITOS si no. La hora es el precio, la cinta de cotizaciones corre abajo, el precio actual sube con cada paso y de noche el mercado cierra.",
   "estilo": "Animada",
+  "temas": [
+    "Clima"
+  ],
   "acento": "#22E07E",
   "complicaciones": 0,
   "ambiente": true,

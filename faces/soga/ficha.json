@@ -3,6 +3,9 @@
   "nombre": "Talabartero",
   "descripcion": "Suela trabajada a mano como en un apero de campo: hojas y flor repujadas, costura de tiento crudo, tachas de plata en las horas y agujas con forma de facón.",
   "estilo": "Analógica",
+  "temas": [
+    "Argentina"
+  ],
   "acento": "#C9793F",
   "complicaciones": 0,
   "ambiente": true,

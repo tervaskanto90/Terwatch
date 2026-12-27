@@ -26,11 +26,18 @@ class PreferidasTest {
 
     @Test fun losFiltros() {
         val caras = listOf("a" to "Digital", "b" to "Animada", "c" to "Digital")
-        fun ids(f: String?) = filtrar(caras, f, setOf("b"), setOf("c", "a"), { it.first }, { it.second }).map { it.first }
+        fun ids(f: String?) = filtrar(caras, f, setOf("b"), setOf("c", "a"), { it.first }, { it.second }, { if (it.first == "a") emptyList() else listOf("Clima") }).map { it.first }
         assertEquals(listOf("a", "b", "c"), ids(null))
         assertEquals(listOf("b"), ids(FILTRO_NUEVAS))
         assertEquals(listOf("a", "c"), ids(FILTRO_FAVORITAS))
         assertEquals(listOf("a", "c"), ids("Digital"))
+        assertEquals(listOf("b", "c"), ids("Clima"))
+        assertEquals(emptyList<String>(), ids("Juegos"))
+    }
+
+    @Test fun losTemasSeCuentanDeMayorAMenor() {
+        val caras = listOf(listOf("Juegos"), emptyList(), listOf("Clima", "Juegos"))
+        assertEquals(listOf("Juegos" to 2, "Clima" to 1), contarTemas(caras) { it })
     }
 
     @Test fun elOrden() {

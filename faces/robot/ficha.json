@@ -3,6 +3,9 @@
   "nombre": "Robot",
   "descripcion": "Un robotito de chapa que te mira: un ojo es la hora y el otro los minutos. Parpadea, sigue tu muñeca, se duerme de noche y la boca muestra la batería; la lamparita cambia de color con el clima.",
   "estilo": "Animada",
+  "temas": [
+    "Clima"
+  ],
   "acento": "#3FB5AC",
   "complicaciones": 0,
   "ambiente": true,

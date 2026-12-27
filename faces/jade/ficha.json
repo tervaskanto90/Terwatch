@@ -3,6 +3,9 @@
   "nombre": "Jade",
   "descripcion": "Un disco de jade tallado: una flor de loto en el centro, nubes alrededor y una guarda en el borde. La piedra deja pasar un poco de luz donde el tallado es más fino.",
   "estilo": "Analógica",
+  "temas": [
+    "Piedras y metales"
+  ],
   "acento": "#4FB588",
   "complicaciones": 0,
   "ambiente": true,

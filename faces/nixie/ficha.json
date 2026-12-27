@@ -3,6 +3,9 @@
   "nombre": "Nixie",
   "descripcion": "Cuatro válvulas de neón sobre una base de nogal: cada número brilla con su resplandor y los dos puntos laten con los segundos. Siempre en 24 horas.",
   "estilo": "Digital",
+  "temas": [
+    "Retro"
+  ],
   "acento": "#FF9440",
   "complicaciones": 0,
   "ambiente": true,

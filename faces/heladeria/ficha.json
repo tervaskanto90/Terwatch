@@ -3,6 +3,9 @@
   "nombre": "Heladería",
   "descripcion": "Doce baldes de helado, uno por hora: dulce de leche, tramontana, crema del cielo… La cucharita marca la hora, el cubanito los minutos, y el cartelito dice el gusto de turno.",
   "estilo": "Analógica",
+  "temas": [
+    "Argentina"
+  ],
   "acento": "#F0547E",
   "complicaciones": 0,
   "ambiente": true,

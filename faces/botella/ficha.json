@@ -3,6 +3,9 @@
   "nombre": "Botella",
   "descripcion": "Un velero adentro de una botella, en el estante de los libros. El tiempo de afuera pasa ahí adentro: si llueve se moja, y con tormenta el mar se enfurece y caen rayos.",
   "estilo": "Animada",
+  "temas": [
+    "Clima"
+  ],
   "acento": "#3F9C86",
   "complicaciones": 0,
   "ambiente": true,

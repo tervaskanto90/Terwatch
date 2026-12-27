@@ -3,6 +3,11 @@
   "nombre": "Cancha",
   "descripcion": "Un partido desde el aire: el tablero marca la hora, la pelota va de pase en pase y la tribuna hace la ola. En cada hora en punto hay gol, con papelitos; de noche se prenden las torres de luz.",
   "estilo": "Animada",
+  "temas": [
+    "Clima",
+    "Argentina",
+    "Juegos"
+  ],
   "acento": "#6CC4F0",
   "complicaciones": 0,
   "ambiente": true,

@@ -3,6 +3,9 @@
   "nombre": "Nácar",
   "descripcion": "Madreperla que cambia de rosa a celeste y verde, con una rama de ciruelo en flor pintada en miniatura. Brillantes en el bisel y en las horas, y un reflejo que se corre al mover la muñeca.",
   "estilo": "Analógica",
+  "temas": [
+    "Piedras y metales"
+  ],
   "acento": "#D98AA6",
   "complicaciones": 0,
   "ambiente": true,

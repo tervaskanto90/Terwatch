@@ -3,6 +3,9 @@
   "nombre": "Esquí",
   "descripcion": "La aerosilla sube sin parar, dos esquiadores bajan haciendo eses y el refugio larga humo. Si afuera nieva o llueve, en la montaña también, y de noche se prenden las ventanas.",
   "estilo": "Animada",
+  "temas": [
+    "Clima"
+  ],
   "acento": "#3C9CE0",
   "complicaciones": 0,
   "ambiente": true,

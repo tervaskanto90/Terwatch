@@ -3,6 +3,10 @@
   "nombre": "Bondi",
   "descripcion": "El colectivo que esperabas, visto de frente: el cartel de luces es la hora y la patente, la fecha. De noche prende los faros y con lluvia mueve los limpiaparabrisas.",
   "estilo": "Animada",
+  "temas": [
+    "Clima",
+    "Argentina"
+  ],
   "acento": "#C8242C",
   "complicaciones": 0,
   "ambiente": true,

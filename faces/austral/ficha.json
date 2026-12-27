@@ -3,6 +3,11 @@
   "nombre": "Austral",
   "descripcion": "Aurora austral sobre un lago helado, con la Cruz del Sur y una familia de pingüinos mirando. Las cortinas de luz ondulan sin parar y se avivan a medida que sumás pasos. Si en tu zona hay mal tiempo, allá nieva.",
   "estilo": "Animada",
+  "temas": [
+    "Clima",
+    "Argentina",
+    "Animales"
+  ],
   "acento": "#4BE3A0",
   "complicaciones": 0,
   "ambiente": true,

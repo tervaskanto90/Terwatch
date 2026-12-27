@@ -3,6 +3,9 @@
   "nombre": "Gala",
   "descripcion": "De vestir, años 30: bisel de pirámides chiquitas, esfera opalina, índices y agujas facetados de oro rosa, perlitas en los minutos y segundero chico.",
   "estilo": "Analógica",
+  "temas": [
+    "Piedras y metales"
+  ],
   "acento": "#D49A7C",
   "complicaciones": 0,
   "ambiente": true,

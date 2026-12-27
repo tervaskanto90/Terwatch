@@ -3,6 +3,9 @@
   "nombre": "Terminal",
   "descripcion": "Una computadora vieja: letras verdes que brillan, líneas de barrido y el cursor que titila cada segundo.",
   "estilo": "Digital",
+  "temas": [
+    "Retro"
+  ],
   "acento": "#33FF66",
   "complicaciones": 0,
   "ambiente": true,

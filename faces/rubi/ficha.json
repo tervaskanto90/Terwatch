@@ -3,6 +3,9 @@
   "nombre": "Rubí",
   "descripcion": "El primer digital de LED de los 70: caja de oro cepillado, brazalete integrado y cifras rojas inclinadas que brillan detrás de un rubí. Siempre en 24 horas.",
   "estilo": "Digital",
+  "temas": [
+    "Retro"
+  ],
   "acento": "#FF4032",
   "complicaciones": 0,
   "ambiente": true,

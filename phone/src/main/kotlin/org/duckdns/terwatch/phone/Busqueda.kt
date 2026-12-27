@@ -32,4 +32,4 @@ internal fun <T> buscar(
 }
 
 internal fun buscarCaras(caras: List<Cara>, texto: String): List<Cara> =
-    buscar(caras, texto, Cara::nombre, Cara::estilo, Cara::descripcion)
+    buscar(caras, texto, Cara::nombre, { "${it.estilo} ${it.temas.joinToString(" ")}" }, Cara::descripcion)

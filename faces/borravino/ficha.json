@@ -3,6 +3,9 @@
   "nombre": "Borravino",
   "descripcion": "Esmalte color vino sobre metal grabado: las ondas se ven a través del vidrio y brillan según la luz. Aro marfil con números romanos y agujas de salón francés.",
   "estilo": "Analógica",
+  "temas": [
+    "Piedras y metales"
+  ],
   "acento": "#B3213F",
   "complicaciones": 0,
   "ambiente": true,

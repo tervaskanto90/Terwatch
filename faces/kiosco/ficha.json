@@ -3,6 +3,11 @@
   "nombre": "Kiosco",
   "descripcion": "El kiosco de la esquina, abierto toda la noche. La hora es el cartel de neón, el pizarrón lleva tus pasos y el gato del mostrador mueve la cola (y de madrugada duerme).",
   "estilo": "Animada",
+  "temas": [
+    "Clima",
+    "Argentina",
+    "Animales"
+  ],
   "acento": "#FF3F86",
   "complicaciones": 0,
   "ambiente": true,

@@ -3,6 +3,9 @@
   "nombre": "Siete Segmentos",
   "descripcion": "Despertador de LEDs rojos: los números se arman con segmentos y los apagados se adivinan atrás.",
   "estilo": "Digital",
+  "temas": [
+    "Retro"
+  ],
   "acento": "#FF3B30",
   "complicaciones": 0,
   "ambiente": true,

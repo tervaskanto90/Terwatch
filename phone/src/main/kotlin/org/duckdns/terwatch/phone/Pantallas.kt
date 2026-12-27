@@ -118,9 +118,10 @@ private fun plural(estilo: String): String = when (estilo) {
     else -> estilo + "s"
 }
 
-private fun nombreDeFiltro(filtro: String): String = when (filtro) {
-    FILTRO_NUEVAS -> "Nuevas"
-    FILTRO_FAVORITAS -> "Favoritas"
+private fun nombreDeFiltro(filtro: String, esTema: Boolean): String = when {
+    filtro == FILTRO_NUEVAS -> "Nuevas"
+    filtro == FILTRO_FAVORITAS -> "Favoritas"
+    esTema -> filtro
     else -> plural(filtro)
 }
 
@@ -146,6 +147,7 @@ fun MisCaras(
 ) {
     val actual = enReloj(conexion)
     val estilos = remember(catalogo) { catalogo.caras.groupingBy { it.estilo }.eachCount().entries.sortedByDescending { it.value } }
+    val temas = remember(catalogo) { contarTemas(catalogo.caras, Cara::temas) }
     // Si el filtro quedó vacío (se sacó la última favorita, o no hay nuevas), se ven todas.
     val vigente = when (filtro) {
         FILTRO_NUEVAS -> filtro.takeIf { nuevas.isNotEmpty() }
@@ -154,7 +156,7 @@ fun MisCaras(
     }
     val ordenadas = remember(catalogo, orden) { ordenar(catalogo.caras, orden, Cara::nombre, Cara::agregada) }
     val caras = remember(ordenadas, vigente, busqueda, nuevas, favoritas) {
-        buscarCaras(filtrar(ordenadas, vigente, nuevas, favoritas, Cara::id, Cara::estilo), busqueda)
+        buscarCaras(filtrar(ordenadas, vigente, nuevas, favoritas, Cara::id, Cara::estilo, Cara::temas), busqueda)
     }
     // Sólo cambia al cruzar el límite: mirar el índice directo redibujaría la lista en cada paso del scroll.
     val lejos by remember(grilla) { derivedStateOf { grilla.firstVisibleItemIndex > 12 } }
@@ -218,6 +220,9 @@ fun MisCaras(
                             itemsDeFila(estilos, key = { it.key }) { (estilo, n) ->
                                 Filtro("${plural(estilo)} $n", estilo, vigente, elegirFiltro)
                             }
+                            itemsDeFila(temas, key = { "tema-${it.first}" }) { (tema, n) ->
+                                Filtro("$tema $n", tema, vigente, elegirFiltro)
+                            }
                         }
                     }
                 }
@@ -225,7 +230,7 @@ fun MisCaras(
             if (caras.isEmpty()) {
                 item(span = { GridItemSpan(2) }, key = "nada", contentType = "nada") {
                     Texto(
-                        if (vigente == null) "No hay caras con eso. Probá con otra palabra." else "No hay caras con eso en ${nombreDeFiltro(vigente)}. Probá en Todas.",
+                        if (vigente == null) "No hay caras con eso. Probá con otra palabra." else "No hay caras con eso en ${nombreDeFiltro(vigente, temas.any { it.first == vigente })}. Probá en Todas.",
                         estilo = Ter.tipo.chico, color = TerColor.texto2,
                     )
                 }

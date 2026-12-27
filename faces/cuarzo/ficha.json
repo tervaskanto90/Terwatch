@@ -3,6 +3,9 @@
   "nombre": "Cuarzo",
   "descripcion": "El digital de resina de los 80: pantalla LCD con sus segmentos apagados de fondo, día, fecha y segundos. Siempre en 24 horas.",
   "estilo": "Digital",
+  "temas": [
+    "Retro"
+  ],
   "acento": "#4A8FE0",
   "complicaciones": 0,
   "ambiente": true,

@@ -3,6 +3,9 @@
   "nombre": "Pavo real",
   "descripcion": "Plumas de pavo real acomodadas a mano, vuelta sobre vuelta, con sus ojos azules apuntando a cada hora. Oro en el borde y agujas bien claras.",
   "estilo": "Analógica",
+  "temas": [
+    "Animales"
+  ],
   "acento": "#12908A",
   "complicaciones": 0,
   "ambiente": true,

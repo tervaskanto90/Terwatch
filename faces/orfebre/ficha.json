@@ -3,6 +3,9 @@
   "nombre": "Orfebre",
   "descripcion": "Plata grabada a mano: centro de pirámides, anillo de rombos, romanos sobre aro satinado y agujas Breguet azuladas. Fecha por aguja y reserva de marcha con la batería.",
   "estilo": "Analógica",
+  "temas": [
+    "Piedras y metales"
+  ],
   "acento": "#2F4BC4",
   "complicaciones": 0,
   "ambiente": true,

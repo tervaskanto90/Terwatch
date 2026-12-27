@@ -3,6 +3,9 @@
   "nombre": "Vitral",
   "descripcion": "Un rosetón de catedral hecho reloj: vidrios de colores unidos con plomo. De día lo atraviesa el sol y de noche queda en penumbra, con una vela temblando en el centro.",
   "estilo": "Analógica",
+  "temas": [
+    "Piedras y metales"
+  ],
   "acento": "#D8402F",
   "complicaciones": 0,
   "ambiente": true,

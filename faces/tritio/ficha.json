@@ -3,6 +3,9 @@
   "nombre": "Tritio",
   "descripcion": "Reloj de expedición: titanio granallado, esfera de carbono forjado y tubos de gas que brillan solos. Verdes las horas, naranjas las 12, celeste el minutero. En ambiente quedan sólo los tubos encendidos.",
   "estilo": "Analógica",
+  "temas": [
+    "Piedras y metales"
+  ],
   "acento": "#7DFF6A",
   "complicaciones": 0,
   "ambiente": true,

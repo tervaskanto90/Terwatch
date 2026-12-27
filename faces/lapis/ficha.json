@@ -3,6 +3,9 @@
   "nombre": "Lapislázuli",
   "descripcion": "Piedra azul profunda con vetas claras y chispas doradas, como un cielo de noche. Encima, un abanico de oro de los años 20 y horas en escalera.",
   "estilo": "Analógica",
+  "temas": [
+    "Piedras y metales"
+  ],
   "acento": "#3E66D8",
   "complicaciones": 0,
   "ambiente": true,

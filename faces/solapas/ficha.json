@@ -3,6 +3,9 @@
   "nombre": "Solapas",
   "descripcion": "Reloj de solapas de terminal: cada número cae en su chapa, con la bisagra al medio y la sombra de la mitad de arriba. Siempre en 24 horas.",
   "estilo": "Digital",
+  "temas": [
+    "Retro"
+  ],
   "acento": "#C9CCD0",
   "complicaciones": 0,
   "ambiente": true,

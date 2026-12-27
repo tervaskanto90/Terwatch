@@ -3,6 +3,10 @@
   "nombre": "Fogón",
   "descripcion": "Campamento en el sur: carpa, guitarra y la pava en el fuego. Las llamas se achican cuando baja la batería, y de noche aparece la Vía Láctea.",
   "estilo": "Animada",
+  "temas": [
+    "Clima",
+    "Argentina"
+  ],
   "acento": "#F0802C",
   "complicaciones": 0,
   "ambiente": true,

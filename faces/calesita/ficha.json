@@ -3,6 +3,10 @@
   "nombre": "Calesita",
   "descripcion": "La calesita de la plaza: los caballitos suben, bajan y dan vueltas alrededor de la hora, con el techo a rayas, las bombitas prendidas y la sortija esperando.",
   "estilo": "Animada",
+  "temas": [
+    "Argentina",
+    "Animales"
+  ],
   "acento": "#E23C4C",
   "complicaciones": 0,
   "ambiente": true,
