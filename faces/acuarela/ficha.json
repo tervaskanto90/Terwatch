@@ -1,0 +1,13 @@
+{
+  "id": "acuarela",
+  "nombre": "Acuarela",
+  "descripcion": "Doce manchas de acuarela, una por hora, que se mezclan en el papel mojado. Dos pinceles hacen de agujas y los números están escritos a lápiz.",
+  "estilo": "Analógica",
+  "temas": [],
+  "acento": "#3C84CC",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-27"
+}

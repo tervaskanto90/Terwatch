@@ -1,0 +1,15 @@
+{
+  "id": "agata",
+  "nombre": "Ágata",
+  "descripcion": "Una rodaja de ágata turquesa pulida: bandas finitas alrededor de un hueco lleno de cristales que chispean cuando movés la muñeca, con el borde en hoja de oro.",
+  "estilo": "Analógica",
+  "temas": [
+    "Piedras y metales"
+  ],
+  "acento": "#2FA3B8",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-27"
+}

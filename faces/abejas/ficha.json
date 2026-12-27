@@ -1,0 +1,16 @@
+{
+  "id": "abejas",
+  "nombre": "Abejas",
+  "descripcion": "Esmalte verde sobre un grabado que brilla como agua, con veinticuatro abejas de oro volando hacia afuera. Una apunta a cada hora.",
+  "estilo": "Analógica",
+  "temas": [
+    "Animales",
+    "Piedras y metales"
+  ],
+  "acento": "#1F9A6A",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-27"
+}

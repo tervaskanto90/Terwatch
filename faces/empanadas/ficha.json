@@ -1,0 +1,15 @@
+{
+  "id": "empanadas",
+  "nombre": "Empanadas",
+  "descripcion": "Una docena recién salida del horno, una por hora. A la que toca se la van comiendo de a mordiscos hasta que cambia la hora. La cuchara de madera marca la hora y el tenedor, los minutos.",
+  "estilo": "Analógica",
+  "temas": [
+    "Argentina"
+  ],
+  "acento": "#D88830",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-27"
+}

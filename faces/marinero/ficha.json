@@ -1,0 +1,15 @@
+{
+  "id": "marinero",
+  "nombre": "Marinero",
+  "descripcion": "Hueso tallado a cuchillo en un viaje largo: un barco de tres palos y un cachalote, hechos rayita por rayita y pasados con tinta. Las agujas son dos arpones.",
+  "estilo": "Analógica",
+  "temas": [
+    "Animales"
+  ],
+  "acento": "#B8864C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-27"
+}
