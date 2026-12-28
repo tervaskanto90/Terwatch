@@ -1,0 +1,13 @@
+{
+  "id": "laboratorio",
+  "nombre": "Laboratorio",
+  "descripcion": "Un experimento que no para: el frasco verde se llena con tus pasos, el tubo rosa muestra la batería y cae una gota por segundo. Todo burbujea.",
+  "estilo": "Animada",
+  "temas": [],
+  "acento": "#4CE8A0",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-28"
+}

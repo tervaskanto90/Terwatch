@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ascensor (WFF 4). Indicador de pisos con la hora; puertas que se abren cada veinte segundos.
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="cabina" x="0" y="0" width="450" height="450"><Image resource="cabina"/></PartImage>
+        <Group name="puertas" x="98" y="246" width="254" height="204">
+        <PartImage name="izq" x="0" y="0" width="127" height="204"><Image resource="izq"/><Transform target="x" value="0 - (clamp(((fract([SECOND_MILLISECOND] / 20 + 0) * 20) - 12) / 1.6, 0, 1) * clamp((19.6 - (fract([SECOND_MILLISECOND] / 20 + 0) * 20)) / 1.6, 0, 1)) * 112"/></PartImage>
+        <PartImage name="der" x="127" y="0" width="127" height="204"><Image resource="der"/><Transform target="x" value="127 + (clamp(((fract([SECOND_MILLISECOND] / 20 + 0) * 20) - 12) / 1.6, 0, 1) * clamp((19.6 - (fract([SECOND_MILLISECOND] / 20 + 0) * 20)) / 1.6, 0, 1)) * 112"/></PartImage>
+        </Group>
+        <PartImage name="pared" x="0" y="0" width="450" height="450"><Image resource="pared"/></PartImage>
+        <PartImage name="flecha" x="195" y="64" width="60" height="300" pivotX="0.5" pivotY="0.5"><Image resource="flecha"/><Transform target="angle" value="((([HOUR_0_23] + 11) % 12 + [MINUTE] / 60) > 11.95 ? 82.5 - ((([HOUR_0_23] + 11) % 12 + [MINUTE] / 60) - 11.95) * 3300 : (([HOUR_0_23] + 11) % 12 + [MINUTE] / 60) * 15 - 82.5)"/></PartImage>
+        <PartImage name="placa" x="127" y="291" width="196" height="58"><Image resource="placa"/></PartImage>
+        <PartText name="hora" x="140" y="299" width="170" height="40"><Text align="CENTER"><Font family="hora" size="36" color="#FFD890"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="amb" x="0" y="0" width="450" height="450"><Image resource="amb"/></PartImage>
+        <PartImage name="flecha_a" x="195" y="64" width="60" height="300" pivotX="0.5" pivotY="0.5"><Image resource="flecha_a"/><Transform target="angle" value="((([HOUR_0_23] + 11) % 12 + [MINUTE] / 60) > 11.95 ? 82.5 - ((([HOUR_0_23] + 11) % 12 + [MINUTE] / 60) - 11.95) * 3300 : (([HOUR_0_23] + 11) % 12 + [MINUTE] / 60) * 15 - 82.5)"/></PartImage>
+        <PartText name="hora_a" x="140" y="299" width="170" height="40"><Text align="CENTER"><Font family="hora" size="36" color="#FFD890"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+    </Scene>
+</WatchFace>

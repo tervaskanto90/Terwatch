@@ -1,0 +1,16 @@
+{
+  "id": "barrilete",
+  "nombre": "Barrilete",
+  "descripcion": "Una tarde en la costanera: el barrilete baila con su cola de moños y el nene lo aguanta del hilo. Con viento o lluvia se sacude más, y el cielo sigue la hora.",
+  "estilo": "Animada",
+  "temas": [
+    "Clima",
+    "Argentina"
+  ],
+  "acento": "#48B0EC",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-28"
+}

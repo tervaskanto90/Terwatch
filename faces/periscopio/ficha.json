@@ -1,0 +1,15 @@
+{
+  "id": "periscopio",
+  "nombre": "Periscopio",
+  "descripcion": "Espiás el mar desde un submarino: pasa un carguero por minuto, vuelan gaviotas y cada tanto salta un delfín. Con mal tiempo el agua se agita y la lente se moja.",
+  "estilo": "Animada",
+  "temas": [
+    "Clima"
+  ],
+  "acento": "#E8A84C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-28"
+}

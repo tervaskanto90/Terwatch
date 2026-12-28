@@ -1,0 +1,15 @@
+{
+  "id": "zombis",
+  "nombre": "Zombis",
+  "descripcion": "Corrés por el cementerio y te siguen tres zombis. Cuantos más pasos hagas, más atrás quedan: con 10.000 casi los perdés, y si no te movés te pisan los talones.",
+  "estilo": "Animada",
+  "temas": [
+    "Juegos"
+  ],
+  "acento": "#8CD05C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-28"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ascensor",
+  "nombre": "Ascensor",
+  "descripcion": "El ascensor de un edificio de otra época: la flecha roja señala la hora como si fuera el piso y las puertas de bronce se abren cada veinte segundos.",
+  "estilo": "Animada",
+  "temas": [
+    "Retro"
+  ],
+  "acento": "#D8A848",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-28"
+}
