@@ -1,3 +1,9 @@
 # Notas de la próxima versión: de 3 a 6 líneas cortas para quien usa la app, sin palabras técnicas.
 # Con las notas escritas, la PC publica sola (scripts/autopublicar.sh) cuando lo último lleve 45 minutos quieto.
 # Al publicar pasan a docs/CHANGELOG.md y acá quedan sólo estas líneas con #.
+10 caras nuevas: ya son 160.
+Asado se cocina con los minutos de cada hora y en Zombis te salvás haciendo pasos.
+Periscopio, Barrilete, Laboratorio y Ascensor se mueven solas.
+También llegan Ámbar, Carpas, Coral y Bordado.
+Ahora, mirando una cara, deslizá al costado para ver la siguiente.
+Las caras parecidas ahora también se eligen por tema.

@@ -4,9 +4,10 @@ Lista de trabajo del agente diario (`docs/AGENTE.md`). Arriba, lo más important
 
 ## Pendientes
 
-1. **Pasar de cara deslizando.** En la ficha, deslizar al costado para ver la siguiente de la lista sin volver.
-2. **Los temas en la ficha.** Mostrar los temas de cada cara y que al tocar uno se abra la lista con ese filtro.
-3. **Parecidas por tema.** Que las tres de "Parecidas" usen los temas de la ficha además del estilo y las palabras.
+1. **Los temas en la ficha.** Mostrar los temas de cada cara y que al tocar uno se abra la lista con ese filtro.
+2. **Dónde estás.** En la ficha, un "3 de 160" chico, para que se note que se puede deslizar.
+3. **Probá la hora.** En la ficha, ver la cara de noche o con otra batería (hace falta guardar otra imagen por cara: mirar el
+   peso antes).
 
 ## Para decidir (Octavio)
 
@@ -28,7 +29,7 @@ Para no repetir. Tachar (`~~así~~`) al usarlas y sumar las nuevas.
   según la hora · ~~fogón en la Patagonia~~ · ~~lluvia en la ventana de un tren~~ · ~~ciudad de noche con luces que se prenden~~ ·
   ~~glaciar que se parte~~ · ~~cataratas con arcoíris cuando hay sol~~ · ~~subte que pasa cada minuto~~.
 - Cultura pop, memes y Argentina (dibujos propios, sin nombres): ~~dragón sobre su tesoro~~ · cabina de nave espacial ·
-  ~~robot amigable~~ · zombis que avanzan con los pasos · mago con reloj de arena · ~~invasores de píxeles~~ · ~~mate que se ceba
+  ~~robot amigable~~ · ~~zombis que avanzan con los pasos~~ · mago con reloj de arena · ~~invasores de píxeles~~ · ~~mate que se ceba
   solo~~ · ~~cancha de fútbol con pelota que gira~~ · pareja de tango · ~~colectivo a la madrugada~~ · ~~fileteado porteño~~ · ~~kiosco de
   noche~~ · ~~heladería (un gusto por hora)~~.
 - Sumadas: ajedrez con la hora en jugada · ~~acuario de medusas~~ · ~~mesa de pool con la hora en las bolas~~ · ~~bosque con ciervos según
@@ -36,20 +37,27 @@ Para no repetir. Tachar (`~~así~~`) al usarlas y sumar las nuevas.
 - Hechas sin estar en la lista: ~~esmalte borravino sobre guilloché~~ · ~~acero de Damasco~~ · ~~globos aerostáticos~~ · ~~sopa de letras~~ · ~~ópalo negro~~ · ~~vitral~~ ·
   ~~plumas de pavo real~~ · ~~bronce con verdín~~.
 - Nuevas: ~~porcelana azul y blanca pintada a mano~~ · ~~ojo de tigre con su franja de luz que sigue la muñeca~~ · ~~tejido (salió pulóver)~~ ·
-  ~~tormenta en una botella~~ · ~~feria con vuelta al mundo~~ · tablero de ascensor antiguo · ~~regata con cuenta regresiva~~.
+  ~~tormenta en una botella~~ · ~~feria con vuelta al mundo~~ · ~~tablero de ascensor antiguo~~ · ~~regata con cuenta regresiva~~.
 - Del 25/12: ~~caja de acuarelas~~ · ~~panal con abejas que trabajan con los pasos~~ · ~~rocola~~ · ~~calesita con sortija~~ · verdulería con
   cartelitos · ~~jade tallado~~ · ~~esmalte verde con abejas de oro~~ · ~~estación de esquí con aerosilla~~ · ~~máquina de escribir~~.
-- Del 26/12: ~~loza arreglada con oro~~ · ~~amonita~~ · ~~cronógrafo de rally~~ · ~~hueso tallado de marinero~~ · ~~ágata en rodajas~~ · coral y
-  perlas · teatro de títeres · hormiguero que trabaja con los pasos · ~~radio a válvulas con dial~~ · ~~tren eléctrico de
+- Del 26/12: ~~loza arreglada con oro~~ · ~~amonita~~ · ~~cronógrafo de rally~~ · ~~hueso tallado de marinero~~ · ~~ágata en rodajas~~ · ~~coral y
+  perlas~~ · teatro de títeres · hormiguero que trabaja con los pasos · ~~radio a válvulas con dial~~ · ~~tren eléctrico de
   juguete~~ · ~~pizarra de escuela~~ · ~~flipper con la hora de puntaje~~.
-- Del 27/12: ~~docena de empanadas~~ · asado en la parrilla que se va cocinando · malaquita con ámbar y un insecto adentro ·
-  tinta china con montañas · libro que se abre · barrilete en la costanera · laboratorio con frascos que burbujean · bordado
-  a mano en bastidor · submarino con periscopio · estación espacial que orbita.
+- Del 27/12: ~~docena de empanadas~~ · ~~asado en la parrilla que se va cocinando~~ · ~~ámbar con un insecto adentro~~ ·
+  tinta china con montañas · libro que se abre · ~~barrilete en la costanera~~ · ~~laboratorio con frascos que burbujean~~ · ~~bordado
+  a mano en bastidor~~ · ~~submarino con periscopio~~ · estación espacial que orbita.
+- Del 28/12: ~~laca negra con carpas de oro~~ · amatista en geoda · abanico pintado que se abre · pista de patinaje con parejas ·
+  tranvía en la lluvia · caja de música con bailarina · mapa del tesoro que se descubre con los pasos · feria de vinilos ·
+  autito a cuerda · mesa de luz con velador y libro.
 - Locas: ~~huevo frito con la yema que baja con la batería~~ · ~~heladera con imanes que forman la hora~~ · ~~la hora escrita con fichas de dominó~~ · un ojo de pez que sigue la muñeca · ~~plantas que crecen con los pasos~~ ·
   ~~una torta con velitas que se apagan con la batería~~.
 
 ## Hechas
 
+- 2026-12-28 · **Pasar de cara deslizando.** En la ficha, deslizar al costado muestra la siguiente o la anterior de la
+  lista que estabas viendo (respeta filtro, búsqueda y orden). Volver sigue llevando adonde llevaba. Con el lector de
+  pantalla son dos acciones: "Cara siguiente" y "Cara anterior".
+- 2026-12-28 · **Parecidas por tema.** Las tres de "Parecidas" también miran los temas y pueden ser de otro estilo.
 - 2026-12-27 · **Más filtros por tema.** Al final de la fila de filtros: Clima, Piedras y metales, Argentina, Retro,
   Animales y Juegos. Cada ficha dice sus temas (`temas`) y el buscador también los usa.
 - 2026-12-27 · **Cuántas hay.** Ya estaba: el título de la lista cuenta las que quedan al filtrar o buscar.

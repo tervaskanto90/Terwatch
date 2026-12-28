@@ -460,3 +460,14 @@
   dibujo grande (el dragón) necesita algo que lo tape por delante para que se vea apoyado.
 - **Pendiente:** ver las caras nuevas y los filtros en el reloj y el teléfono de verdad. La app del teléfono pesa 74 MB (67 ayer) y crece con
   cada tanda (decisión en `docs/mejoras.md`).
+
+## 2026-12-28 — agente diario
+- La 1.9.0 salió sola el 27/12 con las 150 caras.
+- 10 caras nuevas (van 160): Ámbar, Carpas, Coral, Bordado, Ascensor, Barrilete, Laboratorio, Periscopio, Asado y Zombis.
+- Teléfono: en la ficha se pasa de una cara a otra deslizando (`Camino.kt`: `reemplazar` y `vecina`) y "Parecidas" también usa
+  los temas.
+- **Descubierto:** en el preview un `Group` no corta lo que se sale; lo que asoma por una ventana va detrás de una imagen
+  calada. Sin dato de clima no hay gris, pero "parcialmente nublado" (15) cae en `T.clima.NUBLADO`: para cielo cubierto de
+  verdad usar sólo el 2.
+- **Pendiente:** probar el deslizar en el teléfono de verdad (que no moleste al bajar por la ficha ni al gesto de volver del
+  borde) y las caras nuevas en el reloj. La app del teléfono pesa 80 MB (74 ayer).

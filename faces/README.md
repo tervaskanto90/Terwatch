@@ -173,6 +173,16 @@ marcas ni logos: cada una lleva su propio nombre en la esfera.
 | `empanadas` | Analógica | Una docena, una por hora; a la que toca le van dando mordiscos. |
 | `pizarron` | Digital | Pizarrón de escuela con la hora en tiza y una carita según los pasos. |
 | `flipper` | Digital | Mesa de flipper: la hora es el puntaje y la bola rebota en un recorrido de 10 segundos. |
+| `ambar` | Analógica | Ámbar con un mosquito y burbujas en capas que se corren con la muñeca. |
+| `carpas` | Analógica | Laca negra con polvo de oro; dos carpas dan una vuelta por minuto. |
+| `coral` | Analógica | Ramas de coral rojo sobre esmalte turquesa y 60 perlas. |
+| `bordado` | Analógica | Lino en un bastidor con flores bordadas; agujas de coser enhebradas. |
+| `ascensor` | Animada | Indicador de pisos de bronce con la hora; las puertas se abren cada 20 segundos. |
+| `barrilete` | Animada | Barrilete en la costanera, con viento, cielo por hora y clima. |
+| `laboratorio` | Animada | Frascos que burbujean: uno se llena con los pasos y otro con la batería. |
+| `periscopio` | Animada | El mar desde un submarino: carguero, gaviotas y delfín; cambia con hora y clima. |
+| `asado` | Animada | Parrilla sobre las brasas; la carne se dora con los minutos de cada hora. |
+| `zombis` | Animada | Persecución en el cementerio: con más pasos, los zombis quedan más atrás. |
 
 Las letras de las caras son de Google Fonts, todas con licencia SIL Open Font License 1.1 (se pueden meter recortadas en
 una app): Cormorant Garamond, Barlow, Saira Condensed, IBM Plex Sans Condensed, Jost, Outfit, VT323, Share Tech Mono,
@@ -250,6 +260,8 @@ la inclinación de la muñeca. Todo sale de cuentas del formato (no hay video ni
 - **Probar variantes sin tocar los previews:**
   `TW_SALIDA=/tmp/x.png TW_HORA=22:15:10 TW_CLIMA=6 TW_BATERIA=10 node scripts/previews.cjs faces/ventana`
   (también `TW_TEMP`, `TW_PASOS`, `TW_LUNA`, `TW_MES` y `TW_AMBIENTE=1`). Los códigos de clima están en `T.clima`.
+- Un `Group` no corta lo que se sale de sus bordes: si algo tiene que asomar por una ventana (las puertas de `ascensor`, la
+  cinta de `periscopio`), tapalo con la imagen de adelante, con el hueco calado.
 - Las animadas gastan más batería que una cara quieta mientras la pantalla está prendida.
 
 ## La ficha
