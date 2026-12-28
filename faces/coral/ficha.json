@@ -1,0 +1,15 @@
+{
+  "id": "coral",
+  "nombre": "Coral",
+  "descripcion": "Ramas de coral rojo sobre esmalte turquesa, rodeadas por una vuelta de perlas: una por minuto, y las de las horas son de coral.",
+  "estilo": "Analógica",
+  "temas": [
+    "Piedras y metales"
+  ],
+  "acento": "#E04C3C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-28"
+}

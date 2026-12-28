@@ -1,0 +1,16 @@
+{
+  "id": "ambar",
+  "nombre": "Ámbar",
+  "descripcion": "Una piedra de ámbar con un mosquito de otra era atrapado entre burbujas. Al mover la muñeca las capas se corren y se nota la profundidad.",
+  "estilo": "Analógica",
+  "temas": [
+    "Piedras y metales",
+    "Animales"
+  ],
+  "acento": "#E88C1C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-28"
+}

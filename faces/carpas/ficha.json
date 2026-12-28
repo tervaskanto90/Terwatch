@@ -1,0 +1,15 @@
+{
+  "id": "carpas",
+  "nombre": "Carpas",
+  "descripcion": "Laca negra con polvo de oro, una rama de cerezo en flor y dos carpas que nadan en círculo: dan una vuelta por minuto moviendo la cola.",
+  "estilo": "Analógica",
+  "temas": [
+    "Animales"
+  ],
+  "acento": "#E8563C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-28"
+}

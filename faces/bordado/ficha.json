@@ -1,0 +1,13 @@
+{
+  "id": "bordado",
+  "nombre": "Bordado",
+  "descripcion": "Un bastidor de madera con lino y una corona de flores bordada puntada por puntada. Los números también están cosidos y las agujas son, justamente, agujas.",
+  "estilo": "Analógica",
+  "temas": [],
+  "acento": "#D84C68",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-28"
+}
