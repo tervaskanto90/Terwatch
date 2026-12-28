@@ -9,11 +9,13 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -45,7 +47,10 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
@@ -148,12 +153,7 @@ fun MisCaras(
     val actual = enReloj(conexion)
     val estilos = remember(catalogo) { catalogo.caras.groupingBy { it.estilo }.eachCount().entries.sortedByDescending { it.value } }
     val temas = remember(catalogo) { contarTemas(catalogo.caras, Cara::temas) }
-    // Si el filtro quedó vacío (se sacó la última favorita, o no hay nuevas), se ven todas.
-    val vigente = when (filtro) {
-        FILTRO_NUEVAS -> filtro.takeIf { nuevas.isNotEmpty() }
-        FILTRO_FAVORITAS -> filtro.takeIf { favoritas.isNotEmpty() }
-        else -> filtro
-    }
+    val vigente = filtroVigente(filtro, nuevas, favoritas)
     val ordenadas = remember(catalogo, orden) { ordenar(catalogo.caras, orden, Cara::nombre, Cara::agregada) }
     val caras = remember(ordenadas, vigente, busqueda, nuevas, favoritas) {
         buscarCaras(filtrar(ordenadas, vigente, nuevas, favoritas, Cara::id, Cara::estilo, Cara::temas), busqueda)
@@ -347,6 +347,27 @@ private fun Aviso(texto: String, icono: List<String>, color: androidx.compose.ui
 
 // ---------- Ficha ----------
 
+/** Deslizar al costado: 1 pide la siguiente, -1 la anterior. Con el lector de pantalla, son dos acciones de la página. */
+@Composable
+private fun Modifier.alDeslizar(deslizar: (Int) -> Unit): Modifier {
+    val pedir by rememberUpdatedState(deslizar)
+    return pointerInput(Unit) {
+        var corrido = 0f
+        detectHorizontalDragGestures(
+            onDragStart = { corrido = 0f },
+            onDragEnd = { if (kotlin.math.abs(corrido) > 56.dp.toPx()) pedir(if (corrido < 0) 1 else -1) },
+        ) { toque, cuanto ->
+            toque.consume()
+            corrido += cuanto
+        }
+    }.semantics {
+        customActions = listOf(
+            CustomAccessibilityAction("Cara siguiente") { pedir(1); true },
+            CustomAccessibilityAction("Cara anterior") { pedir(-1); true },
+        )
+    }
+}
+
 @Composable
 fun Ficha(
     cara: Cara,
@@ -357,11 +378,12 @@ fun Ficha(
     favorita: Boolean,
     cambiarFavorita: () -> Unit,
     abrir: (Cara) -> Unit,
+    deslizar: (Int) -> Unit,
 ) {
     var ambiente by rememberSaveable(cara.id) { mutableStateOf(false) }
     val estaEnElReloj = enReloj(conexion)?.paquete == cara.paquete
     ConAcento(cara.acento) {
-        Pagina(volver) {
+        Pagina(volver, Modifier.alDeslizar(deslizar)) {
             PreviewRedondo(
                 rememberPreview(catalogo, cara.id, ambiente), if (ambiente) "Así se ve en modo ambiente" else "Así se ve en el reloj",
                 Modifier.compartido("cara-${cara.id}").fillMaxWidth(0.72f).widthIn(max = 288.dp).aspectRatio(1f)
@@ -398,10 +420,10 @@ fun Ficha(
     }
 }
 
-/** Al pie de la ficha: tres caras del mismo estilo y un botón para saltar a cualquier otra. */
+/** Al pie de la ficha: tres caras del mismo estilo o tema y un botón para saltar a cualquier otra. */
 @Composable
 private fun Parecidas(cara: Cara, catalogo: Catalogo, abrir: (Cara) -> Unit) {
-    val lista = remember(cara.id, catalogo) { parecidas(catalogo.caras, cara, 3, Cara::estilo, Cara::descripcion) }
+    val lista = remember(cara.id, catalogo) { parecidas(catalogo.caras, cara, 3, Cara::estilo, Cara::descripcion, Cara::temas) }
     Column(Modifier.padding(top = TerEspacio.e3), verticalArrangement = Arrangement.spacedBy(TerEspacio.e3)) {
         Regla(Modifier.fillMaxWidth())
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -547,8 +569,8 @@ fun Ajustes(
 // ---------- piezas ----------
 
 @Composable
-private fun Pagina(volver: () -> Unit, contenido: @Composable ColumnScope.() -> Unit) {
-    Column(Modifier.fillMaxSize()) {
+private fun Pagina(volver: () -> Unit, modifier: Modifier = Modifier, contenido: @Composable ColumnScope.() -> Unit) {
+    Column(modifier.fillMaxSize()) {
         Box(Modifier.padding(horizontal = TerEspacio.e1, vertical = TerEspacio.e1)) {
             Boton(null, volver, variante = Variante.Fantasma, tamano = TerControl.medio, icono = Lucide.chevronLeft, descripcion = "Volver")
         }

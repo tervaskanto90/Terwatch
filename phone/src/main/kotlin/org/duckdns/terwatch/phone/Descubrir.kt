@@ -18,7 +18,8 @@ internal fun temas(descripcion: String): Set<String> =
     simplificar(descripcion).split(noLetras).filter { it.length > 4 && it !in vacias }.map { it.removeSuffix("s") }.toSet()
 
 /**
- * Hasta [cuantas] caras parecidas a [cara]: del mismo estilo, primero las que comparten más temas en la descripción.
+ * Hasta [cuantas] caras parecidas a [cara]: del mismo estilo o de alguno de sus temas (Clima, Juegos…). Primero las que
+ * más comparten: cada tema vale por dos palabras de la descripción, y ser del mismo estilo, por una.
  * Si empatan, las que están más cerca en la [lista] (así no salen siempre las mismas).
  */
 internal fun <T> parecidas(
@@ -27,12 +28,19 @@ internal fun <T> parecidas(
     cuantas: Int,
     estiloDe: (T) -> String,
     descripcionDe: (T) -> String,
+    temasDe: (T) -> List<String>,
 ): List<T> {
     val aca = lista.indexOf(cara)
     val suyos = temas(descripcionDe(cara))
     return lista.withIndex()
-        .filter { (i, c) -> i != aca && estiloDe(c) == estiloDe(cara) }
-        .map { (i, c) -> Triple(c, temas(descripcionDe(c)).count { it in suyos }, kotlin.math.abs(i - aca)) }
+        .filter { (i, _) -> i != aca }
+        .mapNotNull { (i, c) ->
+            val comunes = temasDe(c).count { it in temasDe(cara) }
+            val mismoEstilo = estiloDe(c) == estiloDe(cara)
+            if (comunes == 0 && !mismoEstilo) return@mapNotNull null
+            val puntos = comunes * 2 + temas(descripcionDe(c)).count { it in suyos } + if (mismoEstilo) 1 else 0
+            Triple(c, puntos, kotlin.math.abs(i - aca))
+        }
         .sortedWith(compareByDescending<Triple<T, Int, Int>> { it.second }.thenBy { it.third })
         .take(cuantas)
         .map { it.first }

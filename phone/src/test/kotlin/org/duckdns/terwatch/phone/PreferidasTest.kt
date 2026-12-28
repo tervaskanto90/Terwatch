@@ -35,6 +35,13 @@ class PreferidasTest {
         assertEquals(emptyList<String>(), ids("Juegos"))
     }
 
+    @Test fun unFiltroVacioMuestraTodas() {
+        assertEquals(null, filtroVigente(FILTRO_NUEVAS, emptySet(), setOf("a")))
+        assertEquals(null, filtroVigente(FILTRO_FAVORITAS, setOf("a"), emptySet()))
+        assertEquals(FILTRO_FAVORITAS, filtroVigente(FILTRO_FAVORITAS, emptySet(), setOf("a")))
+        assertEquals("Clima", filtroVigente("Clima", emptySet(), emptySet()))
+    }
+
     @Test fun losTemasSeCuentanDeMayorAMenor() {
         val caras = listOf(listOf("Juegos"), emptyList(), listOf("Clima", "Juegos"))
         assertEquals(listOf("Juegos" to 2, "Clima" to 1), contarTemas(caras) { it })

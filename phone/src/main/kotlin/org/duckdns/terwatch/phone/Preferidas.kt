@@ -24,6 +24,13 @@ internal fun alAbrir(previa: Memoria?, version: Long, caras: Set<String>, deArra
     return Memoria(version, caras, llegaron.ifEmpty { previa.nuevas intersect caras })
 }
 
+/** El [filtro] elegido, o null (todas) si quedó vacío: se sacó la última favorita, o no hay nuevas. */
+internal fun filtroVigente(filtro: String?, nuevas: Set<String>, favoritas: Set<String>): String? = when (filtro) {
+    FILTRO_NUEVAS -> filtro.takeIf { nuevas.isNotEmpty() }
+    FILTRO_FAVORITAS -> filtro.takeIf { favoritas.isNotEmpty() }
+    else -> filtro
+}
+
 /** Las caras que deja ver [filtro]: null (todas), las nuevas, las favoritas, un estilo o un tema. */
 internal fun <T> filtrar(
     lista: List<T>,

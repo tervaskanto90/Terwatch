@@ -33,7 +33,9 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -76,6 +78,10 @@ private fun App(modelo: Modelo) {
     // Aplicando tapa todo mientras dura.
     var camino by rememberSaveable { mutableStateOf<String?>(null) }
     val ruta = actual(camino)
+    // Hacia qué lado se deslizó en la ficha (1 siguiente, -1 anterior); 0 si se llegó tocando.
+    var lado by remember { mutableIntStateOf(0) }
+    val abrir = { c: Cara -> lado = 0; camino = avanzar(camino, c.id) }
+    val volver = { lado = 0; camino = retroceder(camino) }
     val ctx = androidx.compose.ui.platform.LocalContext.current
 
     val novedad by modelo.novedad.collectAsStateWithLifecycle()
@@ -123,7 +129,7 @@ private fun App(modelo: Modelo) {
     when (destino) {
         is Destino.Aplicando -> BackHandler { modelo.cerrarAplicacion() }
         Destino.Inicio -> BackHandler(enabled = busqueda.isNotEmpty()) { busqueda = "" }
-        else -> BackHandler { camino = retroceder(camino) }
+        else -> BackHandler { volver() }
     }
 
     Box(Modifier.fillMaxSize().background(TerColor.fondo).windowInsetsPadding(WindowInsets.safeDrawing)) {
@@ -132,7 +138,8 @@ private fun App(modelo: Modelo) {
                 destino,
                 contentKey = { it.clave },
                 transitionSpec = {
-                    val adelante = targetState.nivel >= initialState.nivel
+                    val deslizando = lado != 0 && initialState is Destino.Ficha && targetState is Destino.Ficha
+                    val adelante = if (deslizando) lado > 0 else targetState.nivel >= initialState.nivel
                     val curva = tween<IntOffset>(TerDuracion.lenta, easing = TerCurva)
                     val entra = fadeIn(tween(TerDuracion.media, delayMillis = 60, easing = TerCurva)) +
                         slideInHorizontally(curva) { if (adelante) it / 10 else -it / 10 }
@@ -148,16 +155,26 @@ private fun App(modelo: Modelo) {
                             if (d.a.paso is Paso.Listo) camino = null
                             modelo.cerrarAplicacion()
                         })
-                        Destino.Ajustes -> Ajustes(modelo, conexion, volver = { camino = retroceder(camino) })
-                        is Destino.Ficha -> Ficha(d.cara, modelo.catalogo, conexion, aplicar = { modelo.aplicar(d.cara) }, volver = { camino = retroceder(camino) },
+                        Destino.Ajustes -> Ajustes(modelo, conexion, volver = volver)
+                        is Destino.Ficha -> Ficha(d.cara, modelo.catalogo, conexion, aplicar = { modelo.aplicar(d.cara) }, volver = volver,
                             favorita = d.cara.id in favoritas, cambiarFavorita = { modelo.preferidas.cambiarFavorita(d.cara.id) },
-                            abrir = { camino = avanzar(camino, it.id) })
+                            abrir = abrir,
+                            deslizar = { paso ->
+                                // La lista se arma recién al deslizar: es la misma que se ve en Mis caras.
+                                val nuevas = modelo.preferidas.nuevas
+                                val todas = ordenar(modelo.catalogo.caras, orden, Cara::nombre, Cara::agregada)
+                                val vistas = buscarCaras(filtrar(todas, filtroVigente(filtro, nuevas, favoritas), nuevas, favoritas, Cara::id, Cara::estilo, Cara::temas), busqueda)
+                                vecina(vistas, todas, d.cara.id, paso, Cara::id)?.let {
+                                    lado = paso
+                                    camino = reemplazar(camino, it.id)
+                                }
+                            })
                         Destino.Inicio -> MisCaras(
                             modelo.catalogo, conexion, novedad, grilla, filtro, elegirFiltro = { filtro = it },
                             nuevas = modelo.preferidas.nuevas, favoritas = favoritas,
                             orden = orden, cambiarOrden = modelo.preferidas::cambiarOrden,
                             busqueda = busqueda, buscar = { busqueda = it },
-                            instalar = modelo::instalarNovedad, abrir = { camino = avanzar(camino, it.id) }, ajustes = { camino = avanzar(null, "ajustes") },
+                            instalar = modelo::instalarNovedad, abrir = abrir, ajustes = { camino = avanzar(null, "ajustes") },
                         )
                     }
                 }
