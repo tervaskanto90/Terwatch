@@ -71,3 +71,11 @@
 - Empanadas trae una docena, una por hora, y Flipper muestra la hora como puntaje.
 - También llegan Ágata, Abejas, Marinero, Acuarela, Radio y Pizarrón.
 - En Mis caras ahora podés filtrar por tema: clima, Argentina, piedras y metales, animales, juegos y retro.
+
+## 1.10.0 (26122801) — 2026-12-28
+- 10 caras nuevas: ya son 160.
+- Asado se cocina con los minutos de cada hora y en Zombis te salvás haciendo pasos.
+- Periscopio, Barrilete, Laboratorio y Ascensor se mueven solas.
+- También llegan Ámbar, Carpas, Coral y Bordado.
+- Ahora, mirando una cara, deslizá al costado para ver la siguiente.
+- Las caras parecidas ahora también se eligen por tema.
