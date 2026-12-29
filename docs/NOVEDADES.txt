@@ -1,3 +1,9 @@
 # Notas de la próxima versión: de 3 a 6 líneas cortas para quien usa la app, sin palabras técnicas.
 # Con las notas escritas, la PC publica sola (scripts/autopublicar.sh) cuando lo último lleve 45 minutos quieto.
 # Al publicar pasan a docs/CHANGELOG.md y acá quedan sólo estas líneas con #.
+10 caras nuevas: ya son 170.
+En Tesoro el mapa se descubre caminando, y en Hormiguero trabajan más hormigas con tus pasos.
+Tranvía, Estación espacial, Caja de música y Abanico se mueven solas.
+También llegan Amatista, Filigrana, Tinta y Ajedrez.
+Mirando una cara, tocá su tema para ver todas las parecidas.
+Debajo de cada cara ahora dice en qué lugar de la lista estás.

@@ -4,8 +4,8 @@ Lista de trabajo del agente diario (`docs/AGENTE.md`). Arriba, lo más important
 
 ## Pendientes
 
-1. **Los temas en la ficha.** Mostrar los temas de cada cara y que al tocar uno se abra la lista con ese filtro.
-2. **Dónde estás.** En la ficha, un "3 de 160" chico, para que se note que se puede deslizar.
+1. **Filtros con búsqueda.** Al buscar, que los números de cada filtro cuenten sólo lo que coincide con la búsqueda.
+2. **Compartir una cara.** Botón en la ficha para mandar su imagen y su nombre por mensaje.
 3. **Probá la hora.** En la ficha, ver la cara de noche o con otra batería (hace falta guardar otra imagen por cara: mirar el
    peso antes).
 
@@ -32,7 +32,7 @@ Para no repetir. Tachar (`~~así~~`) al usarlas y sumar las nuevas.
   ~~robot amigable~~ · ~~zombis que avanzan con los pasos~~ · mago con reloj de arena · ~~invasores de píxeles~~ · ~~mate que se ceba
   solo~~ · ~~cancha de fútbol con pelota que gira~~ · pareja de tango · ~~colectivo a la madrugada~~ · ~~fileteado porteño~~ · ~~kiosco de
   noche~~ · ~~heladería (un gusto por hora)~~.
-- Sumadas: ajedrez con la hora en jugada · ~~acuario de medusas~~ · ~~mesa de pool con la hora en las bolas~~ · ~~bosque con ciervos según
+- Sumadas: ~~ajedrez (salió tablero redondo)~~ · ~~acuario de medusas~~ · ~~mesa de pool con la hora en las bolas~~ · ~~bosque con ciervos según
   la estación~~ · tetera japonesa con vapor · ~~tablero de aeropuerto con vuelos~~ · casa de muñecas con un cuarto por hora.
 - Hechas sin estar en la lista: ~~esmalte borravino sobre guilloché~~ · ~~acero de Damasco~~ · ~~globos aerostáticos~~ · ~~sopa de letras~~ · ~~ópalo negro~~ · ~~vitral~~ ·
   ~~plumas de pavo real~~ · ~~bronce con verdín~~.
@@ -41,19 +41,24 @@ Para no repetir. Tachar (`~~así~~`) al usarlas y sumar las nuevas.
 - Del 25/12: ~~caja de acuarelas~~ · ~~panal con abejas que trabajan con los pasos~~ · ~~rocola~~ · ~~calesita con sortija~~ · verdulería con
   cartelitos · ~~jade tallado~~ · ~~esmalte verde con abejas de oro~~ · ~~estación de esquí con aerosilla~~ · ~~máquina de escribir~~.
 - Del 26/12: ~~loza arreglada con oro~~ · ~~amonita~~ · ~~cronógrafo de rally~~ · ~~hueso tallado de marinero~~ · ~~ágata en rodajas~~ · ~~coral y
-  perlas~~ · teatro de títeres · hormiguero que trabaja con los pasos · ~~radio a válvulas con dial~~ · ~~tren eléctrico de
+  perlas~~ · teatro de títeres · ~~hormiguero que trabaja con los pasos~~ · ~~radio a válvulas con dial~~ · ~~tren eléctrico de
   juguete~~ · ~~pizarra de escuela~~ · ~~flipper con la hora de puntaje~~.
 - Del 27/12: ~~docena de empanadas~~ · ~~asado en la parrilla que se va cocinando~~ · ~~ámbar con un insecto adentro~~ ·
-  tinta china con montañas · libro que se abre · ~~barrilete en la costanera~~ · ~~laboratorio con frascos que burbujean~~ · ~~bordado
-  a mano en bastidor~~ · ~~submarino con periscopio~~ · estación espacial que orbita.
-- Del 28/12: ~~laca negra con carpas de oro~~ · amatista en geoda · abanico pintado que se abre · pista de patinaje con parejas ·
-  tranvía en la lluvia · caja de música con bailarina · mapa del tesoro que se descubre con los pasos · feria de vinilos ·
+  ~~tinta china con montañas~~ · libro que se abre · ~~barrilete en la costanera~~ · ~~laboratorio con frascos que burbujean~~ · ~~bordado
+  a mano en bastidor~~ · ~~submarino con periscopio~~ · ~~estación espacial que orbita~~.
+- Del 28/12: ~~laca negra con carpas de oro~~ · ~~amatista en geoda~~ · ~~abanico pintado que se abre~~ · pista de patinaje con parejas ·
+  ~~tranvía en la lluvia~~ · ~~caja de música con bailarina~~ · ~~mapa del tesoro que se descubre con los pasos~~ · feria de vinilos ·
   autito a cuerda · mesa de luz con velador y libro.
+- Del 29/12: ~~filigrana de plata~~ · camafeo de nácar · mármol con flores incrustadas · eclipse de sol · cueva con murciélagos ·
+  lavadero de autos · puesto de panchos · carrera de caracoles con los pasos · invernadero de cactus · cocina con pava que silba.
 - Locas: ~~huevo frito con la yema que baja con la batería~~ · ~~heladera con imanes que forman la hora~~ · ~~la hora escrita con fichas de dominó~~ · un ojo de pez que sigue la muñeca · ~~plantas que crecen con los pasos~~ ·
   ~~una torta con velitas que se apagan con la batería~~.
 
 ## Hechas
 
+- 2026-12-29 · **Los temas en la ficha.** Debajo de los datos de cada cara, un botón por tema: al tocarlo se abre Mis caras
+  con ese filtro, arriba de todo y con la fila de filtros corrida hasta él.
+- 2026-12-29 · **Dónde estás.** Debajo de la cara dice "3 de 170": el lugar en la lista por la que se desliza.
 - 2026-12-28 · **Pasar de cara deslizando.** En la ficha, deslizar al costado muestra la siguiente o la anterior de la
   lista que estabas viendo (respeta filtro, búsqueda y orden). Volver sigue llevando adonde llevaba. Con el lector de
   pantalla son dos acciones: "Cara siguiente" y "Cara anterior".

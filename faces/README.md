@@ -183,6 +183,16 @@ marcas ni logos: cada una lleva su propio nombre en la esfera.
 | `periscopio` | Animada | El mar desde un submarino: carguero, gaviotas y delfín; cambia con hora y clima. |
 | `asado` | Animada | Parrilla sobre las brasas; la carne se dora con los minutos de cada hora. |
 | `zombis` | Animada | Persecución en el cementerio: con más pasos, los zombis quedan más atrás. |
+| `amatista` | Analógica | Geoda calculada: cristales de seis caras que chispean con la muñeca y bandas de ágata. |
+| `filigrana` | Analógica | Encaje de hilo de plata retorcido sobre esmalte azul, con doce zafiros. |
+| `tinta` | Analógica | Montañas en tinta china; la niebla pasa entre los cerros. |
+| `ajedrez` | Analógica | Tablero redondo de marquetería; las agujas son el rey y la dama. |
+| `abanico` | Animada | Quince varillas que se abren con las horas: cerrado a las 12, casi abierto a las 11. |
+| `tranvia` | Animada | Tranvía quieto y ciudad que corre; luces de noche y reflejos con lluvia. |
+| `espacial` | Animada | "Estación espacial": la Tierra gira abajo (una vuelta cada 20 minutos), con ciudades de noche. |
+| `tesoro` | Animada | Mapa que se descubre con los pasos; a los 10.000 se abre el cofre. |
+| `cajamusica` | Animada | "Caja de música": bailarina en doce cuadros con su reflejo y cilindro que toca. |
+| `hormiguero` | Animada | Hormigas que siguen los túneles; con más pasos salen más y juntan más comida. |
 
 Las letras de las caras son de Google Fonts, todas con licencia SIL Open Font License 1.1 (se pueden meter recortadas en
 una app): Cormorant Garamond, Barlow, Saira Condensed, IBM Plex Sans Condensed, Jost, Outfit, VT323, Share Tech Mono,

@@ -471,3 +471,13 @@
   verdad usar sólo el 2.
 - **Pendiente:** probar el deslizar en el teléfono de verdad (que no moleste al bajar por la ficha ni al gesto de volver del
   borde) y las caras nuevas en el reloj. La app del teléfono pesa 80 MB (74 ayer).
+
+## 2026-12-29 — agente diario
+- La 1.10.0 salió sola el 28/12 con las 160 caras.
+- 10 caras nuevas (van 170): Amatista, Filigrana, Tinta, Ajedrez, Abanico, Tranvía, Estación espacial, Tesoro, Caja de música y
+  Hormiguero.
+- Teléfono: en la ficha, los temas son botones que abren la lista filtrada, y se ve el lugar en la lista ("3 de 170",
+  `Camino.kt`: `lugar`).
+- **Descubierto:** para que algo siga un camino con curvas (las hormigas), sumar un `clamp` por tramo en `x` y en `y`, y
+  elegir el ángulo con `? :`. Ver `anda` en `hormiguero.js`.
+- **Pendiente:** probar en el teléfono los botones de tema (que la lista arranque arriba) y las caras nuevas en el reloj. La app del teléfono pesa 87 MB (80 ayer).
