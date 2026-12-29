@@ -43,6 +43,14 @@ class CaminoTest {
         assertNull(ve("no", 1))
     }
 
+    @Test fun elLugarEsElDeLaListaPorLaQueSeDesliza() {
+        val todas = listOf("a", "b", "c", "d")
+        fun ve(id: String) = lugar(listOf("a", "c"), todas, id) { it }
+        assertEquals("2 de 2", ve("c"))
+        assertEquals("2 de 4", ve("b"))
+        assertNull(ve("no"))
+    }
+
     @Test fun losPasosViejosSeOlvidan() {
         val c = (1..50).fold(null as String?) { camino, n -> avanzar(camino, "c$n") }
         assertEquals("c50", actual(c))

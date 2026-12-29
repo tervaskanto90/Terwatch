@@ -20,10 +20,20 @@ internal fun reemplazar(camino: String?, id: String): String = avanzar(retrocede
  * Parecidas o al azar), en [todas]. En las puntas no hay más: null.
  */
 internal fun <T> vecina(lista: List<T>, todas: List<T>, id: String, paso: Int, idDe: (T) -> String): T? {
-    val donde = if (lista.any { idDe(it) == id }) lista else todas
+    val donde = dondeEsta(lista, todas, id, idDe)
     val i = donde.indexOfFirst { idDe(it) == id }
     return if (i < 0) null else donde.getOrNull(i + paso)
 }
+
+/** En qué lugar está [id] de la misma lista que recorre [vecina]: "3 de 160". Null si no está. */
+internal fun <T> lugar(lista: List<T>, todas: List<T>, id: String, idDe: (T) -> String): String? {
+    val donde = dondeEsta(lista, todas, id, idDe)
+    val i = donde.indexOfFirst { idDe(it) == id }
+    return if (i < 0) null else "${i + 1} de ${donde.size}"
+}
+
+private fun <T> dondeEsta(lista: List<T>, todas: List<T>, id: String, idDe: (T) -> String): List<T> =
+    if (lista.any { idDe(it) == id }) lista else todas
 
 /** Un paso para atrás. Null: Mis caras. */
 internal fun retroceder(camino: String?): String? = camino?.substringBeforeLast('/', "")?.ifEmpty { null }

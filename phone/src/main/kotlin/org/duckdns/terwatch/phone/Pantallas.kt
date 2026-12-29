@@ -11,6 +11,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -26,6 +27,8 @@ import org.duckdns.terwatch.marca.tocable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -213,7 +216,11 @@ fun MisCaras(
                     }
                     Buscador(busqueda, buscar)
                     if (estilos.size > 1) {
-                        LazyRow(horizontalArrangement = Arrangement.spacedBy(TerEspacio.e2)) {
+                        // Arranca en el filtro elegido: los temas están al final y no se verían al llegar desde una ficha.
+                        val enFila = listOfNotNull(FILTRO_NUEVAS.takeIf { nuevas.isNotEmpty() }, "", FILTRO_FAVORITAS.takeIf { favoritas.isNotEmpty() }) +
+                            estilos.map { it.key } + temas.map { it.first }
+                        val fila = rememberLazyListState(if (vigente == null) 0 else enFila.indexOf(vigente).coerceAtLeast(0))
+                        LazyRow(state = fila, horizontalArrangement = Arrangement.spacedBy(TerEspacio.e2)) {
                             if (nuevas.isNotEmpty()) item(key = FILTRO_NUEVAS) { Filtro("Nuevas ${nuevas.size}", FILTRO_NUEVAS, vigente, elegirFiltro) }
                             item(key = "todas") { Filtro("Todas", null, vigente, elegirFiltro) }
                             if (favoritas.isNotEmpty()) item(key = FILTRO_FAVORITAS) { Filtro("Favoritas ${favoritas.size}", FILTRO_FAVORITAS, vigente, elegirFiltro) }
@@ -368,6 +375,7 @@ private fun Modifier.alDeslizar(deslizar: (Int) -> Unit): Modifier {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun Ficha(
     cara: Cara,
@@ -378,6 +386,8 @@ fun Ficha(
     favorita: Boolean,
     cambiarFavorita: () -> Unit,
     abrir: (Cara) -> Unit,
+    lugar: String?,
+    verTema: (String) -> Unit,
     deslizar: (Int) -> Unit,
 ) {
     var ambiente by rememberSaveable(cara.id) { mutableStateOf(false) }
@@ -390,6 +400,9 @@ fun Ficha(
                     .align(Alignment.CenterHorizontally),
                 aro = if (estaEnElReloj) cara.acento else TerColor.borde,
             )
+            if (lugar != null) {
+                Texto(lugar, Modifier.align(Alignment.CenterHorizontally), estilo = Ter.tipo.meta, color = TerColor.texto3)
+            }
             Spacer(Modifier.height(TerEspacio.e2))
             Texto(cara.nombre, estilo = Ter.tipo.t1)
             Texto(cara.descripcion, estilo = Ter.tipo.cuerpo, color = TerColor.texto2)
@@ -403,6 +416,13 @@ fun Ficha(
                 ).joinToString(" · "),
                 estilo = Ter.tipo.meta, color = TerColor.texto3,
             )
+            if (cara.temas.isNotEmpty()) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(TerEspacio.e2), verticalArrangement = Arrangement.spacedBy(TerEspacio.e2)) {
+                    for (tema in cara.temas) {
+                        Boton(tema, { verTema(tema) }, tamano = TerControl.chico, variante = Variante.Secundario, descripcion = "Ver las caras de $tema")
+                    }
+                }
+            }
             Spacer(Modifier.height(TerEspacio.e3))
             Boton("Aplicar al reloj", aplicar, Modifier.fillMaxWidth(), lleno = true, icono = Lucide.watch, vibracion = HapticFeedbackType.Confirm)
             Boton(

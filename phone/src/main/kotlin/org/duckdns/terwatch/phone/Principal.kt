@@ -156,19 +156,31 @@ private fun App(modelo: Modelo) {
                             modelo.cerrarAplicacion()
                         })
                         Destino.Ajustes -> Ajustes(modelo, conexion, volver = volver)
-                        is Destino.Ficha -> Ficha(d.cara, modelo.catalogo, conexion, aplicar = { modelo.aplicar(d.cara) }, volver = volver,
-                            favorita = d.cara.id in favoritas, cambiarFavorita = { modelo.preferidas.cambiarFavorita(d.cara.id) },
-                            abrir = abrir,
-                            deslizar = { paso ->
-                                // La lista se arma recién al deslizar: es la misma que se ve en Mis caras.
-                                val nuevas = modelo.preferidas.nuevas
-                                val todas = ordenar(modelo.catalogo.caras, orden, Cara::nombre, Cara::agregada)
-                                val vistas = buscarCaras(filtrar(todas, filtroVigente(filtro, nuevas, favoritas), nuevas, favoritas, Cara::id, Cara::estilo, Cara::temas), busqueda)
-                                vecina(vistas, todas, d.cara.id, paso, Cara::id)?.let {
-                                    lado = paso
-                                    camino = reemplazar(camino, it.id)
-                                }
-                            })
+                        is Destino.Ficha -> {
+                            // La misma lista que se ve en Mis caras: por ahí se desliza.
+                            val nuevas = modelo.preferidas.nuevas
+                            val todas = remember(orden) { ordenar(modelo.catalogo.caras, orden, Cara::nombre, Cara::agregada) }
+                            val vistas = remember(todas, filtro, favoritas, busqueda) {
+                                buscarCaras(filtrar(todas, filtroVigente(filtro, nuevas, favoritas), nuevas, favoritas, Cara::id, Cara::estilo, Cara::temas), busqueda)
+                            }
+                            Ficha(d.cara, modelo.catalogo, conexion, aplicar = { modelo.aplicar(d.cara) }, volver = volver,
+                                favorita = d.cara.id in favoritas, cambiarFavorita = { modelo.preferidas.cambiarFavorita(d.cara.id) },
+                                abrir = abrir,
+                                lugar = remember(vistas, d.cara.id) { lugar(vistas, todas, d.cara.id, Cara::id) },
+                                verTema = { tema ->
+                                    filtro = tema
+                                    busqueda = ""
+                                    lado = 0
+                                    camino = null
+                                    grilla.requestScrollToItem(0)
+                                },
+                                deslizar = { paso ->
+                                    vecina(vistas, todas, d.cara.id, paso, Cara::id)?.let {
+                                        lado = paso
+                                        camino = reemplazar(camino, it.id)
+                                    }
+                                })
+                        }
                         Destino.Inicio -> MisCaras(
                             modelo.catalogo, conexion, novedad, grilla, filtro, elegirFiltro = { filtro = it },
                             nuevas = modelo.preferidas.nuevas, favoritas = favoritas,
