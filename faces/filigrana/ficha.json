@@ -1,0 +1,15 @@
+{
+  "id": "filigrana",
+  "nombre": "Filigrana",
+  "descripcion": "Encaje de hilo de plata, retorcido y soldado a mano, sobre esmalte azul noche. Doce zafiros marcan las horas y las agujas son de oro.",
+  "estilo": "Analógica",
+  "temas": [
+    "Piedras y metales"
+  ],
+  "acento": "#4C74E8",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-29"
+}

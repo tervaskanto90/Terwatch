@@ -1,0 +1,13 @@
+{
+  "id": "abanico",
+  "nombre": "Abanico",
+  "descripcion": "Un abanico pintado con grullas y olas que se abre con las horas: a las doce está cerrado y a las once, abierto casi del todo.",
+  "estilo": "Animada",
+  "temas": [],
+  "acento": "#D83C48",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-29"
+}
