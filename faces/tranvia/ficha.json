@@ -1,0 +1,17 @@
+{
+  "id": "tranvia",
+  "nombre": "Tranvía",
+  "descripcion": "Un tranvía de los de antes cruza Buenos Aires sin parar. De noche se encienden ventanas y faroles, y cuando llueve se refleja en el empedrado.",
+  "estilo": "Animada",
+  "temas": [
+    "Clima",
+    "Argentina",
+    "Retro"
+  ],
+  "acento": "#3C9C64",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-29"
+}

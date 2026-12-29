@@ -1,0 +1,15 @@
+{
+  "id": "tesoro",
+  "nombre": "Tesoro",
+  "descripcion": "Un mapa pirata que arranca borroso y se va descubriendo mientras caminás. Con 10.000 pasos llegás a la cruz y se abre el cofre.",
+  "estilo": "Animada",
+  "temas": [
+    "Juegos"
+  ],
+  "acento": "#D0402C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-29"
+}

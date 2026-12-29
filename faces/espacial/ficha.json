@@ -1,0 +1,13 @@
+{
+  "id": "espacial",
+  "nombre": "Estación espacial",
+  "descripcion": "La Tierra gira despacio debajo de una estación y un astronauta flota atado a un cable. De noche se ven las ciudades prendidas y al amanecer asoma el sol.",
+  "estilo": "Animada",
+  "temas": [],
+  "acento": "#4C9CF0",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-29"
+}

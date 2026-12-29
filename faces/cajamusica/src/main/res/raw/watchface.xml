@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Caja de música (WFF 4). Bailarina en doce cuadros con su reflejo, y cilindro de púas que corre detrás de una ventana.
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="fondo" x="0" y="0" width="450" height="450"><Image resource="fondo"/></PartImage>
+        <Group name="re" x="196" y="62" width="130" height="190" pivotX="0.5" pivotY="1" alpha="80">
+        <PartImage name="re0" x="0" y="0" width="130" height="190" alpha="0"><Image resource="ba6"/><Transform target="alpha" value="floor([SECOND_MILLISECOND] * 6) % 12 == 0 ? 255 : 0"/></PartImage>
+        <PartImage name="re1" x="0" y="0" width="130" height="190" alpha="0"><Image resource="ba5"/><Transform target="alpha" value="floor([SECOND_MILLISECOND] * 6) % 12 == 1 ? 255 : 0"/></PartImage>
+        <PartImage name="re2" x="0" y="0" width="130" height="190" alpha="0"><Image resource="ba4"/><Transform target="alpha" value="floor([SECOND_MILLISECOND] * 6) % 12 == 2 ? 255 : 0"/></PartImage>
+        <PartImage name="re3" x="0" y="0" width="130" height="190" alpha="0"><Image resource="ba3"/><Transform target="alpha" value="floor([SECOND_MILLISECOND] * 6) % 12 == 3 ? 255 : 0"/></PartImage>
+        <PartImage name="re4" x="0" y="0" width="130" height="190" alpha="0"><Image resource="ba2"/><Transform target="alpha" value="floor([SECOND_MILLISECOND] * 6) % 12 == 4 ? 255 : 0"/></PartImage>
+        <PartImage name="re5" x="0" y="0" width="130" height="190" alpha="0"><Image resource="ba1"/><Transform target="alpha" value="floor([SECOND_MILLISECOND] * 6) % 12 == 5 ? 255 : 0"/></PartImage>
+        <PartImage name="re6" x="0" y="0" width="130" height="190" alpha="0"><Image resource="ba0"/><Transform target="alpha" value="floor([SECOND_MILLISECOND] * 6) % 12 == 6 ? 255 : 0"/></PartImage>
+        <PartImage name="re7" x="0" y="0" width="130" height="190" alpha="0"><Image resource="ba11"/><Transform target="alpha" value="floor([SECOND_MILLISECOND] * 6) % 12 == 7 ? 255 : 0"/></PartImage>
+        <PartImage name="re8" x="0" y="0" width="130" height="190" alpha="0"><Image resource="ba10"/><Transform target="alpha" value="floor([SECOND_MILLISECOND] * 6) % 12 == 8 ? 255 : 0"/></PartImage>
+        <PartImage name="re9" x="0" y="0" width="130" height="190" alpha="0"><Image resource="ba9"/><Transform target="alpha" value="floor([SECOND_MILLISECOND] * 6) % 12 == 9 ? 255 : 0"/></PartImage>
+        <PartImage name="re10" x="0" y="0" width="130" height="190" alpha="0"><Image resource="ba8"/><Transform target="alpha" value="floor([SECOND_MILLISECOND] * 6) % 12 == 10 ? 255 : 0"/></PartImage>
+        <PartImage name="re11" x="0" y="0" width="130" height="190" alpha="0"><Image resource="ba7"/><Transform target="alpha" value="floor([SECOND_MILLISECOND] * 6) % 12 == 11 ? 255 : 0"/></PartImage><Transform target="scaleX" value="0.8"/><Transform target="scaleY" value="0.8"/>
+        </Group>
+        <PartImage name="luz" x="0" y="0" width="450" height="450"><Image resource="luz"/><Transform target="alpha" value="180 + sin(([SECOND_MILLISECOND] / 4 + 0) * 6.283185) * 60"/></PartImage>
+        <PartImage name="cilindro" x="145" y="338" width="160" height="96"><Image resource="cilindro"/><Transform target="y" value="338 + (fract([SECOND_MILLISECOND] / 4 + 0)) * 48"/></PartImage>
+        <PartImage name="peine" x="145" y="386" width="160" height="36"><Image resource="peine"/></PartImage>
+        <PartImage name="caja" x="0" y="0" width="450" height="450"><Image resource="caja"/></PartImage>
+        <Group name="bb" x="160" y="106" width="130" height="190" pivotX="0.5" pivotY="1" alpha="255">
+        <PartImage name="bb0" x="0" y="0" width="130" height="190" alpha="0"><Image resource="ba0"/><Transform target="alpha" value="floor([SECOND_MILLISECOND] * 6) % 12 == 0 ? 255 : 0"/></PartImage>
+        <PartImage name="bb1" x="0" y="0" width="130" height="190" alpha="0"><Image resource="ba1"/><Transform target="alpha" value="floor([SECOND_MILLISECOND] * 6) % 12 == 1 ? 255 : 0"/></PartImage>
+        <PartImage name="bb2" x="0" y="0" width="130" height="190" alpha="0"><Image resource="ba2"/><Transform target="alpha" value="floor([SECOND_MILLISECOND] * 6) % 12 == 2 ? 255 : 0"/></PartImage>
+        <PartImage name="bb3" x="0" y="0" width="130" height="190" alpha="0"><Image resource="ba3"/><Transform target="alpha" value="floor([SECOND_MILLISECOND] * 6) % 12 == 3 ? 255 : 0"/></PartImage>
+        <PartImage name="bb4" x="0" y="0" width="130" height="190" alpha="0"><Image resource="ba4"/><Transform target="alpha" value="floor([SECOND_MILLISECOND] * 6) % 12 == 4 ? 255 : 0"/></PartImage>
+        <PartImage name="bb5" x="0" y="0" width="130" height="190" alpha="0"><Image resource="ba5"/><Transform target="alpha" value="floor([SECOND_MILLISECOND] * 6) % 12 == 5 ? 255 : 0"/></PartImage>
+        <PartImage name="bb6" x="0" y="0" width="130" height="190" alpha="0"><Image resource="ba6"/><Transform target="alpha" value="floor([SECOND_MILLISECOND] * 6) % 12 == 6 ? 255 : 0"/></PartImage>
+        <PartImage name="bb7" x="0" y="0" width="130" height="190" alpha="0"><Image resource="ba7"/><Transform target="alpha" value="floor([SECOND_MILLISECOND] * 6) % 12 == 7 ? 255 : 0"/></PartImage>
+        <PartImage name="bb8" x="0" y="0" width="130" height="190" alpha="0"><Image resource="ba8"/><Transform target="alpha" value="floor([SECOND_MILLISECOND] * 6) % 12 == 8 ? 255 : 0"/></PartImage>
+        <PartImage name="bb9" x="0" y="0" width="130" height="190" alpha="0"><Image resource="ba9"/><Transform target="alpha" value="floor([SECOND_MILLISECOND] * 6) % 12 == 9 ? 255 : 0"/></PartImage>
+        <PartImage name="bb10" x="0" y="0" width="130" height="190" alpha="0"><Image resource="ba10"/><Transform target="alpha" value="floor([SECOND_MILLISECOND] * 6) % 12 == 10 ? 255 : 0"/></PartImage>
+        <PartImage name="bb11" x="0" y="0" width="130" height="190" alpha="0"><Image resource="ba11"/><Transform target="alpha" value="floor([SECOND_MILLISECOND] * 6) % 12 == 11 ? 255 : 0"/></PartImage>
+        </Group>
+        <PartImage name="no0" x="0" y="0" width="34" height="40" pivotX="0.5" pivotY="0.5"><Image resource="nota0"/><Transform target="x" value="103 + sin(([SECOND_MILLISECOND] / 3 + 0) * 6.283185) * 11"/><Transform target="y" value="258 - fract([SECOND_MILLISECOND] / 6 + 0) * 190"/><Transform target="angle" value="sin(([SECOND_MILLISECOND] / 3 + 0.2) * 6.283185) * 14"/><Transform target="alpha" value="clamp(fract([SECOND_MILLISECOND] / 6 + 0) * 6, 0, 1) * clamp((1 - fract([SECOND_MILLISECOND] / 6 + 0)) * 3, 0, 1) * 235"/></PartImage>
+        <PartImage name="no1" x="0" y="0" width="34" height="40" pivotX="0.5" pivotY="0.5"><Image resource="nota1"/><Transform target="x" value="303 + sin(([SECOND_MILLISECOND] / 3 + 0.3) * 6.283185) * 11"/><Transform target="y" value="258 - fract([SECOND_MILLISECOND] / 6 + 0.3) * 190"/><Transform target="angle" value="sin(([SECOND_MILLISECOND] / 3 + 0.5) * 6.283185) * 14"/><Transform target="alpha" value="clamp(fract([SECOND_MILLISECOND] / 6 + 0.3) * 6, 0, 1) * clamp((1 - fract([SECOND_MILLISECOND] / 6 + 0.3)) * 3, 0, 1) * 235"/></PartImage>
+        <PartImage name="no2" x="0" y="0" width="34" height="40" pivotX="0.5" pivotY="0.5"><Image resource="nota0"/><Transform target="x" value="133 + sin(([SECOND_MILLISECOND] / 3 + 0.55) * 6.283185) * 11"/><Transform target="y" value="258 - fract([SECOND_MILLISECOND] / 6 + 0.55) * 190"/><Transform target="angle" value="sin(([SECOND_MILLISECOND] / 3 + 0.75) * 6.283185) * 14"/><Transform target="alpha" value="clamp(fract([SECOND_MILLISECOND] / 6 + 0.55) * 6, 0, 1) * clamp((1 - fract([SECOND_MILLISECOND] / 6 + 0.55)) * 3, 0, 1) * 235"/></PartImage>
+        <PartImage name="no3" x="0" y="0" width="34" height="40" pivotX="0.5" pivotY="0.5"><Image resource="nota1"/><Transform target="x" value="275 + sin(([SECOND_MILLISECOND] / 3 + 0.8) * 6.283185) * 11"/><Transform target="y" value="258 - fract([SECOND_MILLISECOND] / 6 + 0.8) * 190"/><Transform target="angle" value="sin(([SECOND_MILLISECOND] / 3 + 1) * 6.283185) * 14"/><Transform target="alpha" value="clamp(fract([SECOND_MILLISECOND] / 6 + 0.8) * 6, 0, 1) * clamp((1 - fract([SECOND_MILLISECOND] / 6 + 0.8)) * 3, 0, 1) * 235"/></PartImage>
+        <PartText name="hora_s" x="125" y="315" width="200" height="70" alpha="220"><Text align="CENTER"><Font family="hora" size="60" color="#30040C"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText>
+        <PartText name="hora" x="125" y="312" width="200" height="70"><Text align="CENTER"><Font family="hora" size="60" color="#FFE4A4"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="amb" x="0" y="0" width="450" height="450"><Image resource="amb"/></PartImage>
+        <PartText name="hora_a" x="125" y="318" width="200" height="70"><Text align="CENTER"><Font family="hora" size="60" color="#F8D898"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+    </Scene>
+</WatchFace>
