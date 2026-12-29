@@ -79,3 +79,11 @@
 - También llegan Ámbar, Carpas, Coral y Bordado.
 - Ahora, mirando una cara, deslizá al costado para ver la siguiente.
 - Las caras parecidas ahora también se eligen por tema.
+
+## 1.11.0 (26122901) — 2026-12-29
+- 10 caras nuevas: ya son 170.
+- En Tesoro el mapa se descubre caminando, y en Hormiguero trabajan más hormigas con tus pasos.
+- Tranvía, Estación espacial, Caja de música y Abanico se mueven solas.
+- También llegan Amatista, Filigrana, Tinta y Ajedrez.
+- Mirando una cara, tocá su tema para ver todas las parecidas.
+- Debajo de cada cara ahora dice en qué lugar de la lista estás.
