@@ -1,0 +1,16 @@
+{
+  "id": "camafeo",
+  "nombre": "Camafeo",
+  "descripcion": "Un perfil tallado en nácar sobre piedra coral, como los broches de las abuelas. Alrededor, un cordón de oro y una vuelta de perlas.",
+  "estilo": "Analógica",
+  "temas": [
+    "Piedras y metales",
+    "Retro"
+  ],
+  "acento": "#D8583C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-30"
+}

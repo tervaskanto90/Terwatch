@@ -1,0 +1,13 @@
+{
+  "id": "eclipse",
+  "nombre": "Eclipse",
+  "descripcion": "Un eclipse total: la luna negra, la corona que respira y un destello que da la vuelta al borde una vez por minuto, en lugar del segundero.",
+  "estilo": "Analógica",
+  "temas": [],
+  "acento": "#F0B85C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-30"
+}

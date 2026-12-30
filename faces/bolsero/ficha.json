@@ -1,0 +1,15 @@
+{
+  "id": "bolsero",
+  "nombre": "Ferroviario",
+  "descripcion": "El reloj de bolsillo del jefe de estación: esmalte crema, números grandes que se leen de un vistazo, agujas de acero azul y caja de plata grabada.",
+  "estilo": "Analógica",
+  "temas": [
+    "Retro"
+  ],
+  "acento": "#4060D8",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-30"
+}

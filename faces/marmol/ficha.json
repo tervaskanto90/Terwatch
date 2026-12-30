@@ -1,0 +1,15 @@
+{
+  "id": "marmol",
+  "nombre": "Mármol",
+  "descripcion": "Una guirnalda de flores hecha con piedras de colores, cortadas pétalo por pétalo e incrustadas en mármol negro. Agujas de marfil y oro.",
+  "estilo": "Analógica",
+  "temas": [
+    "Piedras y metales"
+  ],
+  "acento": "#E0745C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-30"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "pava",
+  "nombre": "Pava",
+  "descripcion": "La cocina de la abuela con la pava al fuego. Va largando más vapor a medida que pasa la hora y en los últimos cinco minutos hierve y tiembla: hora del mate.",
+  "estilo": "Animada",
+  "temas": [
+    "Argentina",
+    "Clima",
+    "Retro"
+  ],
+  "acento": "#E04438",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-30"
+}
