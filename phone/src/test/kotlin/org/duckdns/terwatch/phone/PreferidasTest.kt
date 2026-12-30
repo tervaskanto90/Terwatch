@@ -53,4 +53,12 @@ class PreferidasTest {
         assertEquals(listOf("Ártico", "Ñandú", "Nácar", "Bola", "alba"), nombres(Orden.MasNuevas))
         assertEquals(listOf("alba", "Ártico", "Bola", "Nácar", "Ñandú"), nombres(Orden.PorNombre))
     }
+
+    @Test fun cadaFiltroCuentaLoMismoQueDejaVer() {
+        data class C(val id: String, val estilo: String, val temas: List<String>)
+        val lista = listOf(C("a", "Digital", listOf("Clima", "Juegos")), C("b", "Digital", emptyList()), C("c", "Animada", listOf("Clima")))
+        val n = contarPorFiltro(lista, setOf("b", "z"), emptySet(), C::id, C::estilo, C::temas)
+        assertEquals(mapOf("Digital" to 2, "Animada" to 1, "Clima" to 2, "Juegos" to 1, FILTRO_NUEVAS to 1), n)
+        for ((f, cuantas) in n) assertEquals(cuantas, filtrar(lista, f, setOf("b", "z"), emptySet(), C::id, C::estilo, C::temas).size)
+    }
 }

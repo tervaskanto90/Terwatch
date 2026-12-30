@@ -158,8 +158,13 @@ fun MisCaras(
     val temas = remember(catalogo) { contarTemas(catalogo.caras, Cara::temas) }
     val vigente = filtroVigente(filtro, nuevas, favoritas)
     val ordenadas = remember(catalogo, orden) { ordenar(catalogo.caras, orden, Cara::nombre, Cara::agregada) }
-    val caras = remember(ordenadas, vigente, busqueda, nuevas, favoritas) {
-        buscarCaras(filtrar(ordenadas, vigente, nuevas, favoritas, Cara::id, Cara::estilo, Cara::temas), busqueda)
+    // Primero lo buscado y después el filtro: así cada filtro dice cuántas hay de lo que se está buscando.
+    val coinciden = remember(ordenadas, busqueda) { buscarCaras(ordenadas, busqueda) }
+    val caras = remember(coinciden, vigente, nuevas, favoritas) {
+        filtrar(coinciden, vigente, nuevas, favoritas, Cara::id, Cara::estilo, Cara::temas)
+    }
+    val cuantas = remember(coinciden, nuevas, favoritas) {
+        contarPorFiltro(coinciden, nuevas, favoritas, Cara::id, Cara::estilo, Cara::temas)
     }
     // Sólo cambia al cruzar el límite: mirar el índice directo redibujaría la lista en cada paso del scroll.
     val lejos by remember(grilla) { derivedStateOf { grilla.firstVisibleItemIndex > 12 } }
@@ -217,18 +222,22 @@ fun MisCaras(
                     Buscador(busqueda, buscar)
                     if (estilos.size > 1) {
                         // Arranca en el filtro elegido: los temas están al final y no se verían al llegar desde una ficha.
-                        val enFila = listOfNotNull(FILTRO_NUEVAS.takeIf { nuevas.isNotEmpty() }, "", FILTRO_FAVORITAS.takeIf { favoritas.isNotEmpty() }) +
-                            estilos.map { it.key } + temas.map { it.first }
+                        // Los que no tienen nada de lo buscado no se muestran, salvo el elegido (para poder soltarlo).
+                        val seVe = { f: String -> f == vigente || f in cuantas }
+                        val estilosVistos = estilos.filter { seVe(it.key) }
+                        val temasVistos = temas.filter { seVe(it.first) }
+                        val enFila = listOfNotNull(FILTRO_NUEVAS.takeIf(seVe), "", FILTRO_FAVORITAS.takeIf(seVe)) +
+                            estilosVistos.map { it.key } + temasVistos.map { it.first }
                         val fila = rememberLazyListState(if (vigente == null) 0 else enFila.indexOf(vigente).coerceAtLeast(0))
                         LazyRow(state = fila, horizontalArrangement = Arrangement.spacedBy(TerEspacio.e2)) {
-                            if (nuevas.isNotEmpty()) item(key = FILTRO_NUEVAS) { Filtro("Nuevas ${nuevas.size}", FILTRO_NUEVAS, vigente, elegirFiltro) }
-                            item(key = "todas") { Filtro("Todas", null, vigente, elegirFiltro) }
-                            if (favoritas.isNotEmpty()) item(key = FILTRO_FAVORITAS) { Filtro("Favoritas ${favoritas.size}", FILTRO_FAVORITAS, vigente, elegirFiltro) }
-                            itemsDeFila(estilos, key = { it.key }) { (estilo, n) ->
-                                Filtro("${plural(estilo)} $n", estilo, vigente, elegirFiltro)
+                            if (seVe(FILTRO_NUEVAS)) item(key = FILTRO_NUEVAS) { Filtro("Nuevas ${cuantas[FILTRO_NUEVAS] ?: 0}", FILTRO_NUEVAS, vigente, elegirFiltro) }
+                            item(key = "todas") { Filtro(if (busqueda.isBlank()) "Todas" else "Todas ${coinciden.size}", null, vigente, elegirFiltro) }
+                            if (seVe(FILTRO_FAVORITAS)) item(key = FILTRO_FAVORITAS) { Filtro("Favoritas ${cuantas[FILTRO_FAVORITAS] ?: 0}", FILTRO_FAVORITAS, vigente, elegirFiltro) }
+                            itemsDeFila(estilosVistos, key = { it.key }) { (estilo, _) ->
+                                Filtro("${plural(estilo)} ${cuantas[estilo] ?: 0}", estilo, vigente, elegirFiltro)
                             }
-                            itemsDeFila(temas, key = { "tema-${it.first}" }) { (tema, n) ->
-                                Filtro("$tema $n", tema, vigente, elegirFiltro)
+                            itemsDeFila(temasVistos, key = { "tema-${it.first}" }) { (tema, _) ->
+                                Filtro("$tema ${cuantas[tema] ?: 0}", tema, vigente, elegirFiltro)
                             }
                         }
                     }

@@ -51,6 +51,19 @@ internal fun <T> filtrar(
 internal fun <T> contarTemas(lista: List<T>, temasDe: (T) -> List<String>): List<Pair<String, Int>> =
     lista.flatMap(temasDe).groupingBy { it }.eachCount().toList().sortedByDescending { it.second }
 
+/** Cuántas de la [lista] deja ver cada filtro (los que no dejan ninguna no están). Con lo que se está buscando, cuenta sólo eso. */
+internal fun <T> contarPorFiltro(
+    lista: List<T>,
+    nuevas: Set<String>,
+    favoritas: Set<String>,
+    idDe: (T) -> String,
+    estiloDe: (T) -> String,
+    temasDe: (T) -> List<String>,
+): Map<String, Int> = lista.flatMap { c ->
+    // Sin repetir: un estilo que se llame igual que un tema no cuenta dos veces.
+    (temasDe(c) + estiloDe(c) + listOfNotNull(FILTRO_NUEVAS.takeIf { idDe(c) in nuevas }, FILTRO_FAVORITAS.takeIf { idDe(c) in favoritas })).distinct()
+}.groupingBy { it }.eachCount()
+
 /** Orden de Mis caras. */
 enum class Orden { MasNuevas, PorNombre }
 
