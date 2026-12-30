@@ -1,3 +1,8 @@
 # Notas de la próxima versión: de 3 a 6 líneas cortas para quien usa la app, sin palabras técnicas.
 # Con las notas escritas, la PC publica sola (scripts/autopublicar.sh) cuando lo último lleve 45 minutos quieto.
 # Al publicar pasan a docs/CHANGELOG.md y acá quedan sólo estas líneas con #.
+10 caras nuevas: ya son 180.
+En Caracoles corrés una carrera con tus pasos, y el ojo de Camaleón mira para donde movés la muñeca.
+Pava hierve cuando está por cambiar la hora. Lavadero, Panchos y Cueva también se mueven solas.
+De agujas llegan Camafeo, Mármol, Eclipse y Ferroviario.
+Al buscar una cara, cada filtro te dice cuántas hay de lo que buscás.

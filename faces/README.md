@@ -193,6 +193,16 @@ marcas ni logos: cada una lleva su propio nombre en la esfera.
 | `tesoro` | Animada | Mapa que se descubre con los pasos; a los 10.000 se abre el cofre. |
 | `cajamusica` | Animada | "Caja de música": bailarina en doce cuadros con su reflejo y cilindro que toca. |
 | `hormiguero` | Animada | Hormigas que siguen los túneles; con más pasos salen más y juntan más comida. |
+| `camafeo` | Analógica | Perfil tallado en nácar sobre coral (relieve calculado), cordón de oro y perlas. |
+| `marmol` | Analógica | Guirnalda de flores de piedra incrustada en mármol negro. |
+| `eclipse` | Analógica | Eclipse total: corona que respira y un destello que hace de segundero. |
+| `bolsero` | Analógica | "Ferroviario": esmalte crema de reloj de bolsillo, segundero chico y caja de plata grabada. |
+| `pava` | Animada | La pava larga más vapor con los minutos y tiembla en los últimos cinco; ventana con cielo y lluvia. |
+| `murcielagos` | Animada | "Cueva": de día duermen colgados, de noche vuelan frente a la luna con su fase. |
+| `caracoles` | Animada | Carrera: el 1 avanza con los pasos (meta a los 10.000) y los otros con la hora del día. |
+| `lavadero` | Animada | Un autito pasa por el lavado cada 20 segundos; con lluvia, el cartel avisa. |
+| `panchos` | Animada | Puesto de panchos: la mostaza se dibuja en 12 tramos; de noche, lamparitas. |
+| `camaleon` | Animada | Ojo que sigue la muñeca; tres pieles que se funden según la hora. |
 
 Las letras de las caras son de Google Fonts, todas con licencia SIL Open Font License 1.1 (se pueden meter recortadas en
 una app): Cormorant Garamond, Barlow, Saira Condensed, IBM Plex Sans Condensed, Jost, Outfit, VT323, Share Tech Mono,

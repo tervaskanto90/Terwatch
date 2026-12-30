@@ -481,3 +481,13 @@
 - **Descubierto:** para que algo siga un camino con curvas (las hormigas), sumar un `clamp` por tramo en `x` y en `y`, y
   elegir el ángulo con `? :`. Ver `anda` en `hormiguero.js`.
 - **Pendiente:** probar en el teléfono los botones de tema (que la lista arranque arriba) y las caras nuevas en el reloj. La app del teléfono pesa 87 MB (80 ayer).
+
+## 2026-12-30 — agente diario
+- La 1.11.0 salió sola el 29/12 con las 170 caras.
+- 10 caras nuevas (van 180): Camafeo, Mármol, Eclipse, Ferroviario, Pava, Cueva, Caracoles, Lavadero, Panchos y Camaleón.
+- Teléfono: los números de los filtros cuentan sólo lo que se está buscando (`Preferidas.kt`: `contarPorFiltro`) y los que
+  quedan en cero se esconden.
+- **Descubierto:** una cinta de lluvia o papelitos se sale por arriba de su grupo; hace falta una tapa por encima (`lavadero`).
+  Cada piel completa con muchas escamas pesa cerca de 280 KB: no pasar de tres por cara (`camaleon`).
+- **Pendiente:** probar en el teléfono la fila de filtros mientras se escribe en el buscador, y las caras nuevas en el reloj
+  (sobre todo el ojo de Camaleón con la muñeca). La app del teléfono pesa 93 MB (87 ayer).

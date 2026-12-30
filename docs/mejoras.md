@@ -4,8 +4,8 @@ Lista de trabajo del agente diario (`docs/AGENTE.md`). Arriba, lo más important
 
 ## Pendientes
 
-1. **Filtros con búsqueda.** Al buscar, que los números de cada filtro cuenten sólo lo que coincide con la búsqueda.
-2. **Compartir una cara.** Botón en la ficha para mandar su imagen y su nombre por mensaje.
+1. **Compartir una cara.** Botón en la ficha para mandar su imagen y su nombre por mensaje.
+2. **Buscar en todas.** Si la búsqueda no encuentra nada con el filtro puesto pero sí sin él, un botón "Ver en todas".
 3. **Probá la hora.** En la ficha, ver la cara de noche o con otra batería (hace falta guardar otra imagen por cara: mirar el
    peso antes).
 
@@ -20,7 +20,7 @@ Lista de trabajo del agente diario (`docs/AGENTE.md`). Arriba, lo más important
 
 Para no repetir. Tachar (`~~así~~`) al usarlas y sumar las nuevas.
 
-- Clásicas y deportivas: esmalte crema con números de reloj de bolsillo · guilloché de pirámides azul · aventurina con
+- Clásicas y deportivas: ~~esmalte crema con números de reloj de bolsillo~~ · guilloché de pirámides azul · aventurina con
   estrellas · ~~lapislázuli~~ · ~~esfera salmón de los años 40~~ · ~~calendario perpetuo con cuatro subesferas~~ · hora mundial
   con anillo de ciudades que gira · ~~reloj de campaña militar~~ · ~~carbono forjado~~ · ~~titanio cepillado con tubos de tritio~~
   · ~~esfera de madera~~ · ~~papel japonés~~ · reserva de marcha con fase lunar · ~~reloj de bolsillo con tapa abierta~~ · ~~esmalte
@@ -49,13 +49,17 @@ Para no repetir. Tachar (`~~así~~`) al usarlas y sumar las nuevas.
 - Del 28/12: ~~laca negra con carpas de oro~~ · ~~amatista en geoda~~ · ~~abanico pintado que se abre~~ · pista de patinaje con parejas ·
   ~~tranvía en la lluvia~~ · ~~caja de música con bailarina~~ · ~~mapa del tesoro que se descubre con los pasos~~ · feria de vinilos ·
   autito a cuerda · mesa de luz con velador y libro.
-- Del 29/12: ~~filigrana de plata~~ · camafeo de nácar · mármol con flores incrustadas · eclipse de sol · cueva con murciélagos ·
-  lavadero de autos · puesto de panchos · carrera de caracoles con los pasos · invernadero de cactus · cocina con pava que silba.
+- Del 29/12: ~~filigrana de plata~~ · ~~camafeo de nácar~~ · ~~mármol con flores incrustadas~~ · ~~eclipse de sol~~ · ~~cueva con murciélagos~~ ·
+  ~~lavadero de autos~~ · ~~puesto de panchos~~ · ~~carrera de caracoles con los pasos~~ · invernadero de cactus · ~~cocina con pava que silba~~.
+- Del 30/12: ~~ojo de camaleón~~ · turquesa con plata martillada · seda bordada con grullas · cronógrafo de buceo antiguo · brújula de
+  explorador · fuegos artificiales sobre el río · pulpería de campo · circo con trapecista · granja que se despierta · nido con pichones.
 - Locas: ~~huevo frito con la yema que baja con la batería~~ · ~~heladera con imanes que forman la hora~~ · ~~la hora escrita con fichas de dominó~~ · un ojo de pez que sigue la muñeca · ~~plantas que crecen con los pasos~~ ·
   ~~una torta con velitas que se apagan con la batería~~.
 
 ## Hechas
 
+- 2026-12-30 · **Filtros con búsqueda.** Al buscar, cada filtro dice cuántas hay de lo buscado, "Todas" también lleva su
+  número y los filtros que quedarían vacíos se esconden (menos el elegido, para poder soltarlo).
 - 2026-12-29 · **Los temas en la ficha.** Debajo de los datos de cada cara, un botón por tema: al tocarlo se abre Mis caras
   con ese filtro, arriba de todo y con la fila de filtros corrida hasta él.
 - 2026-12-29 · **Dónde estás.** Debajo de la cara dice "3 de 170": el lugar en la lista por la que se desliza.
