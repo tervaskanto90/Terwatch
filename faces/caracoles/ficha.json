@@ -1,0 +1,16 @@
+{
+  "id": "caracoles",
+  "nombre": "Caracoles",
+  "descripcion": "La carrera más lenta del mundo. El 1 es el tuyo y avanza con tus pasos: llega a la meta a los 10.000. Los otros tres no paran en todo el día.",
+  "estilo": "Animada",
+  "temas": [
+    "Animales",
+    "Juegos"
+  ],
+  "acento": "#E84C3C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-30"
+}

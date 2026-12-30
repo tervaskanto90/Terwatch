@@ -1,0 +1,16 @@
+{
+  "id": "lavadero",
+  "nombre": "Lavadero",
+  "descripcion": "Un túnel de lavado en tu muñeca: entra un autito, giran los cepillos, llueve espuma y sale brillando. Si va a llover, el cartel te avisa que no lo laves.",
+  "estilo": "Animada",
+  "temas": [
+    "Clima",
+    "Retro"
+  ],
+  "acento": "#F0508C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-30"
+}

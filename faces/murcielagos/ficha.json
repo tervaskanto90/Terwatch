@@ -1,0 +1,15 @@
+{
+  "id": "murcielagos",
+  "nombre": "Cueva",
+  "descripcion": "Una cueva que mira al valle. De día los murciélagos duermen colgados; cuando oscurece salen volando frente a la luna, que tiene la forma de la de hoy.",
+  "estilo": "Animada",
+  "temas": [
+    "Animales"
+  ],
+  "acento": "#9C78C8",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-30"
+}

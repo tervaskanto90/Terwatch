@@ -1,0 +1,15 @@
+{
+  "id": "camaleon",
+  "nombre": "Camaleón",
+  "descripcion": "Un ojo enorme que mira para donde inclinás la muñeca. La piel cambia sola: verde de día, naranja cuando el sol sale o se pone y azul de noche.",
+  "estilo": "Animada",
+  "temas": [
+    "Animales"
+  ],
+  "acento": "#7CC83C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-30"
+}

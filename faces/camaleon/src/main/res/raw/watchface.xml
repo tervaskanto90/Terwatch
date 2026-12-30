@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Camaleón (WFF 4). Tres pieles que se funden según la hora; el ojo sigue la inclinación de la muñeca.
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="verde" x="0" y="0" width="450" height="450"><Image resource="verde"/></PartImage>
+        <PartImage name="fuego" x="0" y="0" width="450" height="450" alpha="0"><Image resource="fuego"/><Transform target="alpha" value="(clamp(([HOUR_0_23] + [MINUTE] / 60) - 5, 0, 1) * clamp(8.5 - ([HOUR_0_23] + [MINUTE] / 60), 0, 1) + clamp(([HOUR_0_23] + [MINUTE] / 60) - 16.5, 0, 1) * clamp(21.5 - ([HOUR_0_23] + [MINUTE] / 60), 0, 1)) * 255"/></PartImage>
+        <PartImage name="azul" x="0" y="0" width="450" height="450" alpha="0"><Image resource="azul"/><Transform target="alpha" value="(clamp(clamp(6.5 - ([HOUR_0_23] + [MINUTE] / 60), 0, 1) + clamp(([HOUR_0_23] + [MINUTE] / 60) - 20.5, 0, 1), 0, 1)) * 255"/></PartImage>
+        <PartImage name="sombra" x="101" y="74" width="260" height="260"><Image resource="sombra"/></PartImage>
+        <Group name="torre" x="115" y="86" width="220" height="220">
+        <Group name="torre_g" x="0" y="0" width="220" height="220">
+        <PartImage name="tv" x="0" y="0" width="220" height="220"><Image resource="tv"/></PartImage>
+        <PartImage name="tf" x="0" y="0" width="220" height="220" alpha="0"><Image resource="tf"/><Transform target="alpha" value="(clamp(([HOUR_0_23] + [MINUTE] / 60) - 5, 0, 1) * clamp(8.5 - ([HOUR_0_23] + [MINUTE] / 60), 0, 1) + clamp(([HOUR_0_23] + [MINUTE] / 60) - 16.5, 0, 1) * clamp(21.5 - ([HOUR_0_23] + [MINUTE] / 60), 0, 1)) * 255"/></PartImage>
+        <PartImage name="ta" x="0" y="0" width="220" height="220" alpha="0"><Image resource="ta"/><Transform target="alpha" value="(clamp(clamp(6.5 - ([HOUR_0_23] + [MINUTE] / 60), 0, 1) + clamp(([HOUR_0_23] + [MINUTE] / 60) - 20.5, 0, 1), 0, 1)) * 255"/></PartImage>
+        <Group name="ojo" x="0" y="0" width="220" height="220">
+        <PartImage name="iris" x="62" y="62" width="96" height="96"><Image resource="iris"/><Gyro x="clamp([ACCELEROMETER_ANGLE_X], -40, 40) * 0.22" y="clamp([ACCELEROMETER_ANGLE_Y], -40, 40) * 0.22"/></PartImage>
+        <PartImage name="brillo" x="62" y="62" width="96" height="96"><Image resource="brillo"/></PartImage>
+        <PartImage name="parpado" x="62" y="62" width="96" height="96" alpha="0"><Image resource="parpado"/><Transform target="alpha" value="clamp((fract([SECOND_MILLISECOND] / 6 + 0) - 0.965) * 90, 0, 1) * 255"/></PartImage><Transform target="x" value="sin(([SECOND_MILLISECOND] / 12 + 0) * 6.283185) * 6 + sin(([SECOND_MILLISECOND] / 5 + 0.3) * 6.283185) * 2.4000000000000004"/>
+        </Group><Gyro x="clamp([ACCELEROMETER_ANGLE_X], -40, 40) * 0.2" y="clamp([ACCELEROMETER_ANGLE_Y], -40, 40) * 0.2"/>
+        </Group><Transform target="x" value="115 + sin(([SECOND_MILLISECOND] / 12 + 0) * 6.283185) * 5 + sin(([SECOND_MILLISECOND] / 5 + 0.3) * 6.283185) * 2"/>
+        </Group>
+        <PartText name="hora_s" x="95" y="303" width="260" height="92" alpha="255"><Text align="CENTER"><Font family="hora" size="82" color="#000000"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText>
+        <PartText name="hora" x="95" y="300" width="260" height="92"><Text align="CENTER"><Font family="hora" size="82" color="#FFFFFF"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="amb" x="0" y="0" width="450" height="450"><Image resource="amb"/></PartImage>
+        <PartText name="hora_a" x="95" y="300" width="260" height="92"><Text align="CENTER"><Font family="hora" size="82" color="#E4F4D0"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+    </Scene>
+</WatchFace>

@@ -1,0 +1,15 @@
+{
+  "id": "panchos",
+  "nombre": "Panchos",
+  "descripcion": "El puesto de panchos de la plaza, con papas pay y todo. La mostaza dibuja su firulete, la olla larga vapor y de noche se prenden las lamparitas.",
+  "estilo": "Animada",
+  "temas": [
+    "Argentina"
+  ],
+  "acento": "#F0B41C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-30"
+}
