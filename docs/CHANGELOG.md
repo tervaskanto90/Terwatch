@@ -94,3 +94,11 @@
 - Pava hierve cuando está por cambiar la hora. Lavadero, Panchos y Cueva también se mueven solas.
 - De agujas llegan Camafeo, Mármol, Eclipse y Ferroviario.
 - Al buscar una cara, cada filtro te dice cuántas hay de lo que buscás.
+
+## 1.13.0 (26123101) — 2026-12-31
+- 10 caras nuevas: ya son 190.
+- Fuegos, para recibir el año: fuegos artificiales sobre el río, con función completa cada hora en punto.
+- Cactus florece con tus pasos, y en Lava la lámpara sube según la batería.
+- También se mueven Nido, Circo y Tocadiscos. De agujas llegan Pirámides, Turquesa, Seda y Brújula.
+- Ahora podés compartir una cara: el botón está al pie de su página.
+- Si buscás con un filtro puesto y no hay nada, un botón te muestra las que hay en todas.
