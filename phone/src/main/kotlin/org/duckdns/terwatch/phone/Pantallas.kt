@@ -51,6 +51,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
@@ -245,10 +246,18 @@ fun MisCaras(
             }
             if (caras.isEmpty()) {
                 item(span = { GridItemSpan(2) }, key = "nada", contentType = "nada") {
-                    Texto(
-                        if (vigente == null) "No hay caras con eso. Probá con otra palabra." else "No hay caras con eso en ${nombreDeFiltro(vigente, temas.any { it.first == vigente })}. Probá en Todas.",
-                        estilo = Ter.tipo.chico, color = TerColor.texto2,
-                    )
+                    // Si con el filtro no hay pero sin él sí, un botón para verlas sin volver a escribir.
+                    val enOtras = if (vigente == null) 0 else coinciden.size
+                    Column(verticalArrangement = Arrangement.spacedBy(TerEspacio.e3)) {
+                        Texto(
+                            if (vigente == null || enOtras == 0) "No hay caras con eso. Probá con otra palabra."
+                            else "No hay caras con eso en ${nombreDeFiltro(vigente, temas.any { it.first == vigente })}.",
+                            estilo = Ter.tipo.chico, color = TerColor.texto2,
+                        )
+                        if (enOtras > 0) {
+                            Boton("Ver en todas ($enOtras)", { elegirFiltro(null) }, tamano = TerControl.medio, variante = Variante.Secundario)
+                        }
+                    }
                 }
             }
             items(caras, key = { it.id }, contentType = { "cara" }) { cara ->
@@ -400,6 +409,8 @@ fun Ficha(
     deslizar: (Int) -> Unit,
 ) {
     var ambiente by rememberSaveable(cara.id) { mutableStateOf(false) }
+    val contexto = LocalContext.current
+    val alcance = rememberCoroutineScope()
     val estaEnElReloj = enReloj(conexion)?.paquete == cara.paquete
     ConAcento(cara.acento) {
         Pagina(volver, Modifier.alDeslizar(deslizar)) {
@@ -444,6 +455,10 @@ fun Ficha(
                     lleno = true, variante = Variante.Secundario, icono = if (ambiente) Lucide.sun else Lucide.moon,
                 )
             }
+            Boton(
+                "Compartir", { alcance.launch { compartir(contexto, cara) } }, Modifier.fillMaxWidth(),
+                lleno = true, variante = Variante.Secundario, icono = Lucide.share2, descripcion = "Compartir la imagen de ${cara.nombre}",
+            )
             Parecidas(cara, catalogo, abrir)
         }
     }
