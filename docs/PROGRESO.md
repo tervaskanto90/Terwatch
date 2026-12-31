@@ -501,3 +501,4 @@
   transparente no corta nada (pasó en `lava`). Un saludo por fecha se prueba con una copia de la cara y la fecha cambiada.
 - **Pendiente:** probar en el teléfono el botón Compartir (que la imagen llegue bien a otra app) y las caras nuevas en el reloj
   (sobre todo que la rosa de Brújula gire suave con la muñeca). La app del teléfono pesa 99 MB (93 ayer).
+- **Ojo:** el actualizador no acepta más de 100 MB (104.857.600 bytes). Hoy entra; mañana, primero achicar (ver `docs/mejoras.md`).

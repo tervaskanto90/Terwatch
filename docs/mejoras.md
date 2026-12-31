@@ -4,6 +4,11 @@ Lista de trabajo del agente diario (`docs/AGENTE.md`). Arriba, lo más important
 
 ## Pendientes
 
+0. **URGENTE, antes de sumar caras: achicar la app.** El actualizador rechaza todo lo que pase de 104.857.600 bytes
+   (`TAMANO_MAXIMO` en `Publicacion.kt`) y el 31/12 el teléfono pesaba 99.071.737: con otra tanda igual, los teléfonos dejan
+   de actualizarse. Los `preview.png` pesan 33 MB; pasados a WebP (calidad 90) en `compilar.sh`, paso 4, quedan en la cuarta
+   parte (medido en 19 caras). Hay que tocar también `Catalogo.kt` y `Compartir.kt`, y ver que la PC de casa pueda convertirlos.
+   No publicar nunca una versión que pase el tope.
 1. **Las últimas que miraste.** Una fila chica en Mis caras con las cinco últimas fichas abiertas, para volver rápido.
 2. **Qué trajo cada versión.** En Ajustes, poder leer las novedades de las últimas versiones.
 3. **Probá la hora.** En la ficha, ver la cara de noche o con otra batería (hace falta guardar otra imagen por cara: mirar el
@@ -11,6 +16,8 @@ Lista de trabajo del agente diario (`docs/AGENTE.md`). Arriba, lo más important
 
 ## Para decidir (Octavio)
 
+- **El tope de 100 MB del actualizador** (zona protegida): subirlo o dejarlo. Achicar las imágenes da aire para unos días;
+  el arreglo de fondo es el de abajo.
 - **Bajar las caras del servidor en vez de llevarlas adentro de la app.** La app pesaría unos pocos MB y cada cara se
   bajaría al aplicarla. Es el arreglo de fondo para el peso, pero cambia `publicar.sh`, el servidor y el
   actualizador (zona protegida).
