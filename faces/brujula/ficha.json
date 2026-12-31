@@ -1,0 +1,15 @@
+{
+  "id": "brujula",
+  "nombre": "Brújula",
+  "descripcion": "La brújula de un explorador, en bronce gastado y papel viejo. La rosa de los vientos flota y gira cuando inclinás la muñeca (es de adorno: no marca el norte).",
+  "estilo": "Analógica",
+  "temas": [
+    "Retro"
+  ],
+  "acento": "#D89838",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-31"
+}

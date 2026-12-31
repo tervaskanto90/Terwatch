@@ -1,0 +1,15 @@
+{
+  "id": "tocadiscos",
+  "nombre": "Tocadiscos",
+  "descripcion": "Un disco de vinilo girando, visto de arriba. La púa arranca en la orilla al empezar la hora y llega al centro cuando termina: así ves cuánto falta.",
+  "estilo": "Animada",
+  "temas": [
+    "Retro"
+  ],
+  "acento": "#F4703C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-31"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "piramides",
+  "nombre": "Pirámides",
+  "descripcion": "Cientos de pirámides diminutas talladas en metal azul, cada una con su brillo. El abanico de abajo es la reserva de marcha: marca la batería.",
+  "estilo": "Analógica",
+  "temas": [],
+  "acento": "#3C7CDC",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-31"
+}

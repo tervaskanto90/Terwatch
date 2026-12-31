@@ -1,0 +1,15 @@
+{
+  "id": "seda",
+  "nombre": "Seda",
+  "descripcion": "Tres grullas bordadas a mano, hilo por hilo, sobre seda verde noche. Un sol rojo y nubes de hilo de oro.",
+  "estilo": "Analógica",
+  "temas": [
+    "Animales"
+  ],
+  "acento": "#E0603C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-31"
+}

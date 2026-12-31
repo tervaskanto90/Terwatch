@@ -1,0 +1,15 @@
+{
+  "id": "turquesa",
+  "nombre": "Turquesa",
+  "descripcion": "Una turquesa con sus vetas de tierra, engarzada en plata martillada a mano. En las horas, gotas de coral rojo.",
+  "estilo": "Analógica",
+  "temas": [
+    "Piedras y metales"
+  ],
+  "acento": "#30B4B0",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-31"
+}

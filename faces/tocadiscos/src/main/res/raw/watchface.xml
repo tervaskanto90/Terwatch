@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tocadiscos (WFF 4). El brazo avanza con los minutos; disco a 30 vueltas por minuto con brillos fijos.
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="fondo" x="0" y="0" width="450" height="450"><Image resource="fondo"/></PartImage>
+        <PartImage name="borde" x="28" y="52" width="360" height="360" pivotX="0.5" pivotY="0.5"><Image resource="borde"/><Transform target="angle" value="fract([SECOND_MILLISECOND] / 2 + 0) * 360"/></PartImage>
+        <PartImage name="disco" x="38" y="62" width="340" height="340" pivotX="0.5" pivotY="0.5"><Image resource="disco"/><Transform target="angle" value="fract([SECOND_MILLISECOND] / 2 + 0) * 360"/></PartImage>
+        <PartImage name="brillo" x="38" y="62" width="340" height="340"><Image resource="brillo"/></PartImage>
+        <PartImage name="etiqueta" x="140" y="164" width="136" height="136" pivotX="0.5" pivotY="0.5"><Image resource="etiqueta"/><Transform target="angle" value="fract([SECOND_MILLISECOND] / 2 + 0) * 360"/></PartImage>
+        <PartText name="hora" x="148" y="200" width="120" height="56"><Text align="CENTER"><Font family="hora" size="44" color="#2C0C04"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText>
+        <PartText name="fecha" x="158" y="248" width="100" height="20"><Text align="CENTER"><Font family="letra" size="15" color="#C43C18"><Upper><Template>%s %d<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template></Upper></Font></Text></PartText>
+        <PartImage name="brazo" x="334" y="68" width="100" height="330" pivotX="0.5" pivotY="0.1818"><Image resource="brazo"/><Transform target="angle" value="(11 + ([MINUTE] + [SECOND] / 60) * 0.35)"/></PartImage>
+        <PartImage name="nota0" x="0" y="0" width="44" height="44"><Image resource="nota0"/><Transform target="x" value="70 + sin(([SECOND_MILLISECOND] / 3 + 0) * 6.283185) * 12"/><Transform target="y" value="150 - fract([SECOND_MILLISECOND] / 6 + 0) * 110"/><Transform target="alpha" value="clamp(fract([SECOND_MILLISECOND] / 6 + 0) * 5, 0, 1) * clamp((1 - fract([SECOND_MILLISECOND] / 6 + 0)) * 3, 0, 1) * 235"/></PartImage>
+        <PartImage name="nota1" x="0" y="0" width="44" height="44"><Image resource="nota1"/><Transform target="x" value="104 + sin(([SECOND_MILLISECOND] / 3 + 0.3333333333333333) * 6.283185) * 12"/><Transform target="y" value="150 - fract([SECOND_MILLISECOND] / 6 + 0.3333333333333333) * 110"/><Transform target="alpha" value="clamp(fract([SECOND_MILLISECOND] / 6 + 0.3333333333333333) * 5, 0, 1) * clamp((1 - fract([SECOND_MILLISECOND] / 6 + 0.3333333333333333)) * 3, 0, 1) * 235"/></PartImage>
+        <PartImage name="nota2" x="0" y="0" width="44" height="44"><Image resource="nota0"/><Transform target="x" value="138 + sin(([SECOND_MILLISECOND] / 3 + 0.6666666666666666) * 6.283185) * 12"/><Transform target="y" value="150 - fract([SECOND_MILLISECOND] / 6 + 0.6666666666666666) * 110"/><Transform target="alpha" value="clamp(fract([SECOND_MILLISECOND] / 6 + 0.6666666666666666) * 5, 0, 1) * clamp((1 - fract([SECOND_MILLISECOND] / 6 + 0.6666666666666666)) * 3, 0, 1) * 235"/></PartImage><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="amb" x="0" y="0" width="450" height="450"><Image resource="amb"/></PartImage>
+        <PartText name="hora_a" x="148" y="200" width="120" height="56"><Text align="CENTER"><Font family="hora" size="44" color="#FFE8D0"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText>
+        <PartImage name="brazo_a" x="334" y="68" width="100" height="330" pivotX="0.5" pivotY="0.1818"><Image resource="brazo_a"/><Transform target="angle" value="(11 + ([MINUTE] + [SECOND] / 60) * 0.35)"/></PartImage><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+    </Scene>
+</WatchFace>
