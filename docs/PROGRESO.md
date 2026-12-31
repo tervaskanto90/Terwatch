@@ -491,3 +491,13 @@
   Cada piel completa con muchas escamas pesa cerca de 280 KB: no pasar de tres por cara (`camaleon`).
 - **Pendiente:** probar en el teléfono la fila de filtros mientras se escribe en el buscador, y las caras nuevas en el reloj
   (sobre todo el ojo de Camaleón con la muñeca). La app del teléfono pesa 93 MB (87 ayer).
+
+## 2026-12-31 — agente diario
+- La 1.12.0 salió sola el 30/12 a las 21:09 con las 180 caras (unas 17 horas después de quedar lista: la PC habrá estado apagada).
+- 10 caras nuevas (van 190): Pirámides, Turquesa, Seda, Brújula, Tocadiscos, Circo, Fuegos, Nido, Cactus y Lava.
+- Teléfono: compartir una cara desde la ficha (`Compartir.kt`, con `FileProvider` que sólo ve la carpeta `compartir` de la
+  memoria temporal) y "Ver en todas" cuando la búsqueda no encuentra nada con el filtro puesto.
+- **Descubierto:** al calar un hueco con `destination-out` hay que poner antes un `fillStyle` opaco: con un degradé
+  transparente no corta nada (pasó en `lava`). Un saludo por fecha se prueba con una copia de la cara y la fecha cambiada.
+- **Pendiente:** probar en el teléfono el botón Compartir (que la imagen llegue bien a otra app) y las caras nuevas en el reloj
+  (sobre todo que la rosa de Brújula gire suave con la muñeca). La app del teléfono pesa 99 MB (93 ayer).

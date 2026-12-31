@@ -203,6 +203,16 @@ marcas ni logos: cada una lleva su propio nombre en la esfera.
 | `lavadero` | Animada | Un autito pasa por el lavado cada 20 segundos; con lluvia, el cartel avisa. |
 | `panchos` | Animada | Puesto de panchos: la mostaza se dibuja en 12 tramos; de noche, lamparitas. |
 | `camaleon` | Animada | Ojo que sigue la muñeca; tres pieles que se funden según la hora. |
+| `piramides` | Analógica | Guilloché de pirámides azules calculado; reserva de marcha con la batería y fecha. |
+| `turquesa` | Analógica | Turquesa con vetas, plata martillada y gotas de coral. |
+| `seda` | Analógica | Tres grullas bordadas hilo por hilo sobre seda verde noche. |
+| `brujula` | Analógica | De explorador; la rosa de los vientos gira con la muñeca (de adorno, no marca el norte). |
+| `tocadiscos` | Animada | Vinilo visto de arriba: la púa va de la orilla al centro en una hora. |
+| `circo` | Animada | Trapecistas y un oso en monociclo que cruza la cuerda en una hora. |
+| `fuegos` | Animada | Fuegos artificiales sobre el río; más en el minuto 0 de cada hora y saludo el 1 de enero. |
+| `nido` | Animada | Pichones: la madre llega cada 20 segundos; de noche duermen y con lluvia los tapa una hoja. |
+| `cactus` | Animada | Invernadero: una flor cada 1.000 pasos; cielo por hora y clima. |
+| `lava` | Animada | Lámpara de lava: el alto de las gotas sigue la batería; otro color de noche. |
 
 Las letras de las caras son de Google Fonts, todas con licencia SIL Open Font License 1.1 (se pueden meter recortadas en
 una app): Cormorant Garamond, Barlow, Saira Condensed, IBM Plex Sans Condensed, Jost, Outfit, VT323, Share Tech Mono,
