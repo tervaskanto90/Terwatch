@@ -1,0 +1,15 @@
+{
+  "id": "lava",
+  "nombre": "Lava",
+  "descripcion": "Una lámpara de lava de los setenta, prendida todo el día. La lava sube según la batería: si queda poca, casi no se despega del fondo. De noche cambia de color.",
+  "estilo": "Animada",
+  "temas": [
+    "Retro"
+  ],
+  "acento": "#FF8C2C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-31"
+}

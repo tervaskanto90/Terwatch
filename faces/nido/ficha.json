@@ -1,0 +1,16 @@
+{
+  "id": "nido",
+  "nombre": "Nido",
+  "descripcion": "Tres pichones en su nido. La mamá llega volando con comida y todos abren el pico. De noche duermen, y si llueve los tapa una hoja grande.",
+  "estilo": "Animada",
+  "temas": [
+    "Animales",
+    "Clima"
+  ],
+  "acento": "#F0B43C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-31"
+}

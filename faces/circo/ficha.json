@@ -1,0 +1,15 @@
+{
+  "id": "circo",
+  "nombre": "Circo",
+  "descripcion": "Función bajo la carpa: dos trapecistas van y vienen, y un oso en monociclo cruza la cuerda floja. Tarda justo una hora: así ves cuánto falta.",
+  "estilo": "Animada",
+  "temas": [
+    "Retro"
+  ],
+  "acento": "#F0503C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-31"
+}

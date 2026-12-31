@@ -1,0 +1,15 @@
+{
+  "id": "fuegos",
+  "nombre": "Fuegos",
+  "descripcion": "Fuegos artificiales sobre el río, con el obelisco enfrente y la gente mirando desde la costanera. Cada hora en punto, un minuto de función completa.",
+  "estilo": "Animada",
+  "temas": [
+    "Argentina"
+  ],
+  "acento": "#F0605C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2026-12-31"
+}
