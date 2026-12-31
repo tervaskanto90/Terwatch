@@ -87,3 +87,10 @@
 - También llegan Amatista, Filigrana, Tinta y Ajedrez.
 - Mirando una cara, tocá su tema para ver todas las parecidas.
 - Debajo de cada cara ahora dice en qué lugar de la lista estás.
+
+## 1.12.0 (26123001) — 2026-12-30
+- 10 caras nuevas: ya son 180.
+- En Caracoles corrés una carrera con tus pasos, y el ojo de Camaleón mira para donde movés la muñeca.
+- Pava hierve cuando está por cambiar la hora. Lavadero, Panchos y Cueva también se mueven solas.
+- De agujas llegan Camafeo, Mármol, Eclipse y Ferroviario.
+- Al buscar una cara, cada filtro te dice cuántas hay de lo que buscás.
