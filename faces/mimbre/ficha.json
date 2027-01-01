@@ -1,0 +1,13 @@
+{
+  "id": "mimbre",
+  "nombre": "Mimbre",
+  "descripcion": "La tapa de una canasta tejida a mano, varilla por varilla. Borde trenzado, números en cuero cosido y remaches de bronce.",
+  "estilo": "Analógica",
+  "temas": [],
+  "acento": "#D8984C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2027-01-01"
+}

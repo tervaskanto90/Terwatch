@@ -1,0 +1,15 @@
+{
+  "id": "tabaco",
+  "nombre": "Tabaco",
+  "descripcion": "Un cronógrafo de buceo que pasó sesenta años al sol: el negro se hizo marrón y la pintura que brillaba, crema. Los contadores dicen pasos (en miles), batería y las 24 horas.",
+  "estilo": "Analógica",
+  "temas": [
+    "Retro"
+  ],
+  "acento": "#D88C3C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2027-01-01"
+}

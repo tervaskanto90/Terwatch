@@ -1,0 +1,15 @@
+{
+  "id": "azulejos",
+  "nombre": "Azulejos",
+  "descripcion": "Un patio de azulejos pintados a mano, con un sol que te mira en el medio. El pincel se nota en cada trazo.",
+  "estilo": "Analógica",
+  "temas": [
+    "Retro"
+  ],
+  "acento": "#3C74D8",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2027-01-01"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "obsidiana",
+  "nombre": "Obsidiana",
+  "descripcion": "Vidrio negro de volcán, partido a golpes. Adentro tiene un resplandor dorado que se corre cuando movés la muñeca.",
+  "estilo": "Analógica",
+  "temas": [
+    "Piedras y metales"
+  ],
+  "acento": "#E0A840",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2027-01-01"
+}

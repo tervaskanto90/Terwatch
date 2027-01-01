@@ -1,0 +1,15 @@
+{
+  "id": "cruzdelsur",
+  "nombre": "Cruz del Sur",
+  "descripcion": "El cielo del sur con cada estrella en su lugar: la Cruz, Alfa Centauri, el Escorpión y la Vía Láctea. Gira todo el día y el año, como el de verdad en la Argentina.",
+  "estilo": "Analógica",
+  "temas": [
+    "Argentina"
+  ],
+  "acento": "#E8C068",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2027-01-01"
+}
