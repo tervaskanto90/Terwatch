@@ -105,7 +105,7 @@ for id in "${CARAS[@]}"; do
   cp "$apk" "$ASSETS/$id/cara.apk"
   printf '%s' "$token" > "$ASSETS/$id/token.txt"
   cp "$d/ficha.json" "$ASSETS/$id/ficha.json"
-  cp "$d/preview.png" "$ASSETS/$id/preview.png"
+  cp "$d/preview.webp" "$ASSETS/$id/preview.webp"
   cp "$d/preview_ambiente.png" "$ASSETS/$id/preview_ambiente.png"
   echo "  validada ($(( $(stat -c %s "$apk") / 1024 )) KB)"
 done
@@ -116,4 +116,8 @@ printf '%s\n' "${CARAS[@]}" > "$ASSETS/lista.txt"
 "${GRADLE[@]}" :wear:assembleRelease :phone:assembleRelease
 cp wear/build/outputs/apk/release/wear-release.apk salida/terwatch-reloj.apk
 cp phone/build/outputs/apk/release/phone-release.apk salida/terwatch-telefono.apk
+# El actualizador no baja nada de más de 100 MB (TAMANO_MAXIMO en Publicacion.kt): una versión más grande dejaría a los
+# teléfonos sin poder actualizarse. Mejor cortar acá, antes de publicar.
+TOPE=$((100 * 1024 * 1024)); PESO=$(stat -c %s salida/terwatch-telefono.apk)
+[ "$PESO" -le "$TOPE" ] || { echo "La app del teléfono pesa $PESO bytes y el actualizador acepta hasta $TOPE: hay que achicarla."; exit 1; }
 echo "Listo: salida/terwatch-telefono.apk y salida/terwatch-reloj.apk ($VERSION, $CODIGO)$([ "$FIRMA" = 0 ] && echo ' · SIN FIRMA')"

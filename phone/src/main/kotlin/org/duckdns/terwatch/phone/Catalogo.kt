@@ -70,7 +70,7 @@ class Catalogo(ctx: Context) {
     }
     private val lectores = Dispatchers.IO.limitedParallelism(3)
 
-    private fun clave(id: String, ambiente: Boolean) = if (ambiente) "$id/preview_ambiente.png" else "$id/preview.png"
+    private fun clave(id: String, ambiente: Boolean) = if (ambiente) "$id/preview_ambiente.png" else "$id/preview.webp"
 
     /** El preview si ya está leído (para dibujarlo sin esperar). */
     fun previewListo(id: String, ambiente: Boolean = false): ImageBitmap? = imagenes.get(clave(id, ambiente))

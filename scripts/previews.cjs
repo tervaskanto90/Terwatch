@@ -8,7 +8,7 @@
 // Si una cara usa otra cosa, avisa y hay que poner los PNG a mano (faces/<id>/preview*.png).
 //
 // Uso: node scripts/previews.cjs faces/<id> [...]
-//   Escribe faces/<id>/preview.png y preview_ambiente.png (450 × 450, para el teléfono) y
+//   Escribe faces/<id>/preview.png (para mirarlo), preview.webp y preview_ambiente.png (450 × 450, para el teléfono) y
 //   faces/<id>/src/main/res/drawable-nodpi/preview.png (el que muestra el reloj al elegir caras).
 //   Informa qué porcentaje de la pantalla queda prendido en ambiente (la guía de Wear OS pide 15 % o menos).
 const fs = require("node:fs");
@@ -305,7 +305,7 @@ async function dibujar(xmlTexto, fuentes, ambiente, fecha, imagenesB64) {
     const l = (0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]) / 255;
     if (l > 0.02) prendidos++;
   }
-  return { png: lienzo.toDataURL("image/png"), prendido: (100 * prendidos) / dentro, avisos: [...avisos] };
+  return { png: lienzo.toDataURL("image/png"), webp: lienzo.toDataURL("image/webp", 0.9), prendido: (100 * prendidos) / dentro, avisos: [...avisos] };
 }`;
 
 async function main() {
@@ -355,6 +355,8 @@ async function main() {
       const nombre = ambiente ? "preview_ambiente.png" : "preview.png";
       fs.writeFileSync(path.join(dir, nombre), png);
       if (!ambiente) {
+        // El que lleva la app del teléfono: se ve igual y pesa la cuarta parte.
+        fs.writeFileSync(path.join(dir, "preview.webp"), Buffer.from(r.webp.split(",")[1], "base64"));
         fs.mkdirSync(path.join(res, "drawable-nodpi"), { recursive: true });
         fs.writeFileSync(path.join(res, "drawable-nodpi/preview.png"), png);
       }

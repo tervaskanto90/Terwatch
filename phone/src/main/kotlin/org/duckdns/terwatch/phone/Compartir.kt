@@ -36,7 +36,7 @@ internal suspend fun compartir(ctx: Context, cara: Cara) {
 
 /** El preview sobre negro y con aire alrededor: las esquinas transparentes quedan feas en un chat. */
 private fun imagenParaCompartir(ctx: Context, id: String): File {
-    val cara = ctx.assets.open("caras/$id/preview.png").use { BitmapFactory.decodeStream(it) } ?: error("sin preview")
+    val cara = ctx.assets.open("caras/$id/preview.webp").use { BitmapFactory.decodeStream(it) } ?: error("sin preview")
     val aire = cara.width / 12
     val lienzo = Bitmap.createBitmap(cara.width + aire * 2, cara.height + aire * 2, Bitmap.Config.ARGB_8888)
     Canvas(lienzo).apply {
