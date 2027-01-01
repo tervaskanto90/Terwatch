@@ -4,20 +4,17 @@ Lista de trabajo del agente diario (`docs/AGENTE.md`). Arriba, lo más important
 
 ## Pendientes
 
-0. **URGENTE, antes de sumar caras: achicar la app.** El actualizador rechaza todo lo que pase de 104.857.600 bytes
-   (`TAMANO_MAXIMO` en `Publicacion.kt`) y el 31/12 el teléfono pesaba 99.071.737: con otra tanda igual, los teléfonos dejan
-   de actualizarse. Los `preview.png` pesan 33 MB; pasados a WebP (calidad 90) en `compilar.sh`, paso 4, quedan en la cuarta
-   parte (medido en 19 caras). Hay que tocar también `Catalogo.kt` y `Compartir.kt`, y ver que la PC de casa pueda convertirlos.
-   No publicar nunca una versión que pase el tope.
-1. **Las últimas que miraste.** Una fila chica en Mis caras con las cinco últimas fichas abiertas, para volver rápido.
+1. **Achicar también la imagen de adentro de cada cara.** Cada APK lleva su `preview.png` (el que muestra el reloj al elegir):
+   suman unos 30 MB. Pasarlo a WebP los bajaría a la cuarta parte. Probar antes con los validadores y con una sola cara en el
+   reloj, porque toca las caras que ya salieron.
 2. **Qué trajo cada versión.** En Ajustes, poder leer las novedades de las últimas versiones.
 3. **Probá la hora.** En la ficha, ver la cara de noche o con otra batería (hace falta guardar otra imagen por cara: mirar el
    peso antes).
 
 ## Para decidir (Octavio)
 
-- **El tope de 100 MB del actualizador** (zona protegida): subirlo o dejarlo. Achicar las imágenes da aire para unos días;
-  el arreglo de fondo es el de abajo.
+- **El tope de 100 MB del actualizador** (zona protegida): subirlo o dejarlo. El 01/01 se achicaron las imágenes y hay aire
+  para unos días más; el arreglo de fondo es el de abajo. Si una versión se pasa, `compilar.sh` corta y no se publica.
 - **Bajar las caras del servidor en vez de llevarlas adentro de la app.** La app pesaría unos pocos MB y cada cara se
   bajaría al aplicarla. Es el arreglo de fondo para el peso, pero cambia `publicar.sh`, el servidor y el
   actualizador (zona protegida).
@@ -58,16 +55,23 @@ Para no repetir. Tachar (`~~así~~`) al usarlas y sumar las nuevas.
   autito a cuerda · mesa de luz con velador y libro.
 - Del 29/12: ~~filigrana de plata~~ · ~~camafeo de nácar~~ · ~~mármol con flores incrustadas~~ · ~~eclipse de sol~~ · ~~cueva con murciélagos~~ ·
   ~~lavadero de autos~~ · ~~puesto de panchos~~ · ~~carrera de caracoles con los pasos~~ · ~~invernadero de cactus~~ · ~~cocina con pava que silba~~.
-- Del 30/12: ~~ojo de camaleón~~ · ~~turquesa con plata martillada~~ · ~~seda bordada con grullas~~ · cronógrafo de buceo antiguo · ~~brújula de
-  explorador~~ · ~~fuegos artificiales sobre el río~~ · pulpería de campo · ~~circo con trapecista~~ · granja que se despierta · ~~nido con pichones~~.
-- Del 31/12: ~~tocadiscos~~ · ~~lámpara de lava~~ · obsidiana con reflejo dorado · cestería de mimbre · azulejos con sol · reloj de
-  péndulo que canta la hora · pileta con flotadores · pesebre de estrellas con constelaciones del sur · taller de relojero · tortuga
-  que lleva una isla.
+- Del 30/12: ~~ojo de camaleón~~ · ~~turquesa con plata martillada~~ · ~~seda bordada con grullas~~ · ~~cronógrafo de buceo antiguo~~ · ~~brújula de
+  explorador~~ · ~~fuegos artificiales sobre el río~~ · pulpería de campo · ~~circo con trapecista~~ · ~~granja que se despierta~~ · ~~nido con pichones~~.
+- Del 31/12: ~~tocadiscos~~ · ~~lámpara de lava~~ · ~~obsidiana con reflejo dorado~~ · ~~cestería de mimbre~~ · ~~azulejos con sol~~ · ~~reloj de
+  péndulo que canta la hora~~ · ~~pileta con flotadores~~ · ~~constelaciones del sur~~ · taller de relojero · ~~tortuga
+  que lleva una isla~~.
+- Del 01/01: ~~tostadora~~ · lava de volcán enfriándose en placas · esmalte verde con abejas de oro · lona de circo antiguo · telar de
+  colores andinos · acuario de medusas de vidrio soplado · lavarropas con medias · tren de juguete bajo el árbol · heladera de helados
+  que se derriten con el calor · nave de cartón hecha por un chico.
 - Locas: ~~huevo frito con la yema que baja con la batería~~ · ~~heladera con imanes que forman la hora~~ · ~~la hora escrita con fichas de dominó~~ · un ojo de pez que sigue la muñeca · ~~plantas que crecen con los pasos~~ ·
   ~~una torta con velitas que se apagan con la batería~~.
 
 ## Hechas
 
+- 2027-01-01 · **App más liviana.** El teléfono lleva los previews en WebP (`preview.webp`, los escribe `previews.cjs`) en
+  vez de PNG. Y `compilar.sh` corta si la app pasa lo que el actualizador acepta (100 MB).
+- 2027-01-01 · **Las últimas que miraste.** Fila chica en Mis caras con las cinco últimas fichas donde te quedaste más de un
+  segundo y medio. No aparece mientras se busca.
 - 2026-12-31 · **Compartir una cara.** Botón al pie de la ficha: abre la hoja de compartir con la imagen (sobre negro) y el
   nombre con una frase.
 - 2026-12-31 · **Buscar en todas.** Si con el filtro puesto no hay nada de lo buscado pero sin él sí, aparece "Ver en todas"

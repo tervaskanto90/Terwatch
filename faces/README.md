@@ -6,7 +6,8 @@ compila a su propio APK, que el reloj instala con Watch Face Push.
 ```
 faces/<id>/
   ficha.json                     nombre, descripción, estilo, acento, complicaciones, ambiente, versión
-  preview.png, preview_ambiente.png   los dibuja scripts/previews.cjs (los ve el teléfono)
+  preview.png, preview_ambiente.png   los dibuja scripts/previews.cjs
+  preview.webp                        el mismo preview.png, liviano: es el que lleva el teléfono (también previews.cjs)
   src/main/AndroidManifest.xml   no se toca (versión de WFF: 4)
   src/main/res/raw/watchface.xml el diseño
   src/main/res/xml/watch_face_info.xml
@@ -213,6 +214,16 @@ marcas ni logos: cada una lleva su propio nombre en la esfera.
 | `nido` | Animada | Pichones: la madre llega cada 20 segundos; de noche duermen y con lluvia los tapa una hoja. |
 | `cactus` | Animada | Invernadero: una flor cada 1.000 pasos; cielo por hora y clima. |
 | `lava` | Animada | Lámpara de lava: el alto de las gotas sigue la batería; otro color de noche. |
+| `obsidiana` | Analógica | Vidrio de volcán partido; el resplandor dorado se corre con la muñeca. |
+| `mimbre` | Analógica | Tapa de canasta tejida, borde trenzado y números en cuero cosido. |
+| `azulejos` | Analógica | Azulejos pintados a mano con un sol en el medio. |
+| `tabaco` | Analógica | Cronógrafo de buceo virado por el sol; contadores de pasos, batería y 24 horas. |
+| `cruzdelsur` | Analógica | Estrellas del sur por coordenadas reales; gira con la hora y el día (hora oficial argentina). |
+| `cucu` | Animada | Reloj cucú: péndulo, y el pajarito sale en punto (12 s) y a la media (4 s). |
+| `pileta` | Animada | Pileta desde arriba con flotadores; luces de noche y gotas con lluvia. |
+| `tortuga` | Animada | Tortuga que nada con una isla en el lomo; cielo por hora y clima, luz en la casa de noche. |
+| `granja` | Animada | El sol cruza el cielo, el gallo canta a la mañana y en punto, de noche duermen; clima. |
+| `tostadora` | Animada | La hora tostada en dos panes que bajan y saltan con cada minuto. |
 
 Las letras de las caras son de Google Fonts, todas con licencia SIL Open Font License 1.1 (se pueden meter recortadas en
 una app): Cormorant Garamond, Barlow, Saira Condensed, IBM Plex Sans Condensed, Jost, Outfit, VT323, Share Tech Mono,

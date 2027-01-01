@@ -502,3 +502,13 @@
 - **Pendiente:** probar en el teléfono el botón Compartir (que la imagen llegue bien a otra app) y las caras nuevas en el reloj
   (sobre todo que la rosa de Brújula gire suave con la muñeca). La app del teléfono pesa 99 MB (93 ayer).
 - **Ojo:** el actualizador no acepta más de 100 MB (104.857.600 bytes). Hoy entra; mañana, primero achicar (ver `docs/mejoras.md`).
+
+## 2027-01-01 — agente diario
+- La 1.13.0 salió sola el 31/12 a las 5:09 con las 190 caras.
+- Peso: los previews del teléfono pasan a WebP. Los escribe `previews.cjs` con el mismo navegador que los dibuja y quedan en el repo,
+  así la PC de casa no necesita ninguna herramienta nueva. `compilar.sh` ahora corta si la app pasa los 100 MB del actualizador.
+- 10 caras nuevas (van 200): Obsidiana, Mimbre, Azulejos, Tabaco, Cruz del Sur, Cucú, Pileta, Tortuga, Granja y Tostadora.
+- Teléfono: "Las últimas que miraste" en Mis caras.
+- **Descubierto:** un anillo con dos `arc` y "evenodd" hay que cerrarlo en `Math.PI * 2` justo: con 7 queda una cuña de más. El giro
+  del cielo de Cruz del Sur es la hora sidérea para Buenos Aires con la hora oficial argentina (UTC − 3): en otro país queda corrido.
+- **Pendiente:** mirar en el teléfono que las imágenes se vean bien y la fila de últimas; en el reloj, las caras nuevas. La app del teléfono pesa 77 MB (99 ayer): entran unas 50 caras más antes del tope.
