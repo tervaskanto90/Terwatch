@@ -61,4 +61,10 @@ class PreferidasTest {
         assertEquals(mapOf("Digital" to 2, "Animada" to 1, "Clima" to 2, "Juegos" to 1, FILTRO_NUEVAS to 1), n)
         for ((f, cuantas) in n) assertEquals(cuantas, filtrar(lista, f, setOf("b", "z"), emptySet(), C::id, C::estilo, C::temas).size)
     }
+
+    @Test fun lasUltimasQueMiraste() {
+        assertEquals(listOf("a"), alMirar(emptyList(), "a"))
+        assertEquals(listOf("c", "a", "b"), alMirar(listOf("a", "b", "c"), "c"))
+        assertEquals(listOf("f", "a", "b", "c", "d"), alMirar(listOf("a", "b", "c", "d", "e"), "f"))
+    }
 }

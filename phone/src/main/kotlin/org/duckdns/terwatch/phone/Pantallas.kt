@@ -146,6 +146,7 @@ fun MisCaras(
     elegirFiltro: (String?) -> Unit,
     nuevas: Set<String>,
     favoritas: Set<String>,
+    ultimas: List<String>,
     orden: Orden,
     cambiarOrden: () -> Unit,
     busqueda: String,
@@ -212,6 +213,11 @@ fun MisCaras(
                     }
                     EnElReloj(catalogo, conexion, actual, abrir)
                 }
+            }
+            // Buscando no aparecen: ahí molestarían.
+            val miradas = ultimas.mapNotNull(catalogo::cara)
+            if (miradas.size > 1 && busqueda.isBlank()) {
+                item(span = { GridItemSpan(2) }, key = "ultimas", contentType = "ultimas") { Ultimas(miradas, catalogo, abrir) }
             }
             item(span = { GridItemSpan(2) }, key = "filtros", contentType = "filtros") {
                 Column(Modifier.padding(top = TerEspacio.e2), verticalArrangement = Arrangement.spacedBy(TerEspacio.e3)) {
@@ -288,6 +294,23 @@ fun MisCaras(
             enter = fadeIn(tween(TerDuracion.media)), exit = fadeOut(tween(TerDuracion.rapida)),
         ) {
             Boton("Volver arriba", { alcance.launch { grilla.animateScrollToItem(0) } }, tamano = TerControl.medio)
+        }
+    }
+}
+
+/** Fila chica con las últimas caras miradas, para volver a una sin buscarla. */
+@Composable
+private fun Ultimas(caras: List<Cara>, catalogo: Catalogo, abrir: (Cara) -> Unit) {
+    Column(Modifier.padding(top = TerEspacio.e2), verticalArrangement = Arrangement.spacedBy(TerEspacio.e3)) {
+        Kicker("LAS ÚLTIMAS QUE MIRASTE")
+        Row(horizontalArrangement = Arrangement.spacedBy(TerEspacio.e3)) {
+            for (cara in caras) {
+                PreviewRedondo(
+                    rememberPreview(catalogo, cara.id), cara.nombre,
+                    Modifier.weight(1f).tocable("ver la cara") { abrir(cara) }.aspectRatio(1f), aro = TerColor.borde,
+                )
+            }
+            repeat(CUANTAS_ULTIMAS - caras.size) { Spacer(Modifier.weight(1f)) }
         }
     }
 }

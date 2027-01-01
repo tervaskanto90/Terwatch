@@ -116,6 +116,7 @@ private fun App(modelo: Modelo) {
     var busqueda by rememberSaveable { mutableStateOf("") }
 
     val favoritas by modelo.preferidas.favoritas.collectAsStateWithLifecycle()
+    val ultimas by modelo.preferidas.ultimas.collectAsStateWithLifecycle()
     val orden by modelo.preferidas.orden.collectAsStateWithLifecycle()
 
     val a = aplicacion
@@ -125,6 +126,10 @@ private fun App(modelo: Modelo) {
         ruta == "ajustes" -> Destino.Ajustes
         cara != null -> Destino.Ficha(cara, profundidad(camino))
         else -> Destino.Inicio
+    }
+    // Cuenta como mirada si se quedó un momento: al deslizar rápido, las del medio no.
+    LaunchedEffect(cara?.id) {
+        cara?.let { delay(1_500); modelo.preferidas.mirar(it.id) }
     }
     when (destino) {
         is Destino.Aplicando -> BackHandler { modelo.cerrarAplicacion() }
@@ -183,7 +188,7 @@ private fun App(modelo: Modelo) {
                         }
                         Destino.Inicio -> MisCaras(
                             modelo.catalogo, conexion, novedad, grilla, filtro, elegirFiltro = { filtro = it },
-                            nuevas = modelo.preferidas.nuevas, favoritas = favoritas,
+                            nuevas = modelo.preferidas.nuevas, favoritas = favoritas, ultimas = ultimas,
                             orden = orden, cambiarOrden = modelo.preferidas::cambiarOrden,
                             busqueda = busqueda, buscar = { busqueda = it },
                             instalar = modelo::instalarNovedad, abrir = abrir, ajustes = { camino = avanzar(null, "ajustes") },

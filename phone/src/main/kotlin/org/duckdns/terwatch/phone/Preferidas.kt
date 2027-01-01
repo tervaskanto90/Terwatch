@@ -64,6 +64,12 @@ internal fun <T> contarPorFiltro(
     (temasDe(c) + estiloDe(c) + listOfNotNull(FILTRO_NUEVAS.takeIf { idDe(c) in nuevas }, FILTRO_FAVORITAS.takeIf { idDe(c) in favoritas })).distinct()
 }.groupingBy { it }.eachCount()
 
+/** Cuántas se muestran en "Las últimas que miraste". */
+internal const val CUANTAS_ULTIMAS = 5
+
+/** Las [ultimas] miradas, de la más reciente a la más vieja, después de mirar [id]: pasa adelante, sin repetirse. */
+internal fun alMirar(ultimas: List<String>, id: String): List<String> = (listOf(id) + (ultimas - id)).take(CUANTAS_ULTIMAS)
+
 /** Orden de Mis caras. */
 enum class Orden { MasNuevas, PorNombre }
 
@@ -103,6 +109,17 @@ class Preferidas(private val ctx: Context, private val catalogo: Catalogo) {
         val f = _favoritas.value.let { if (id in it) it - id else it + id }
         _favoritas.value = f
         prefs.edit().putStringSet("favoritas", f).apply()
+    }
+
+    private val _ultimas = MutableStateFlow(prefs.getString("ultimas", null)?.split(",")?.filter { it.isNotEmpty() } ?: emptyList())
+
+    /** Ids de las últimas caras miradas, la más reciente primero. */
+    val ultimas: StateFlow<List<String>> = _ultimas.asStateFlow()
+
+    fun mirar(id: String) {
+        val u = alMirar(_ultimas.value, id)
+        _ultimas.value = u
+        prefs.edit().putString("ultimas", u.joinToString(",")).apply()
     }
 
     private val _orden = MutableStateFlow(Orden.entries.find { it.name == prefs.getString("orden", null) } ?: Orden.MasNuevas)
