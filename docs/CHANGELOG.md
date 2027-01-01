@@ -102,3 +102,11 @@
 - También se mueven Nido, Circo y Tocadiscos. De agujas llegan Pirámides, Turquesa, Seda y Brújula.
 - Ahora podés compartir una cara: el botón está al pie de su página.
 - Si buscás con un filtro puesto y no hay nada, un botón te muestra las que hay en todas.
+
+## 1.14.0 (27010101) — 2027-01-01
+- 10 caras nuevas: llegamos a 200.
+- Cruz del Sur muestra las estrellas de verdad, giradas como están a esa hora en la Argentina.
+- En Cucú sale el pajarito cada hora, y en Tostadora la hora salta tostada en dos panes.
+- También se mueven Pileta, Tortuga y Granja. De agujas llegan Obsidiana, Mimbre, Azulejos y Tabaco.
+- En Mis caras ahora aparecen las últimas cinco que miraste, para volver rápido.
+- La app pesa mucho menos: cada cara se baja la primera vez que la ponés, en casa y con la PC prendida, y queda guardada.

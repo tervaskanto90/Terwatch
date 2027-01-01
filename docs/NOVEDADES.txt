@@ -1,9 +1,3 @@
 # Notas de la próxima versión: de 3 a 6 líneas cortas para quien usa la app, sin palabras técnicas.
 # Con las notas escritas, la PC publica sola (scripts/autopublicar.sh) cuando lo último lleve 45 minutos quieto.
 # Al publicar pasan a docs/CHANGELOG.md y acá quedan sólo estas líneas con #.
-10 caras nuevas: llegamos a 200.
-Cruz del Sur muestra las estrellas de verdad, giradas como están a esa hora en la Argentina.
-En Cucú sale el pajarito cada hora, y en Tostadora la hora salta tostada en dos panes.
-También se mueven Pileta, Tortuga y Granja. De agujas llegan Obsidiana, Mimbre, Azulejos y Tabaco.
-En Mis caras ahora aparecen las últimas cinco que miraste, para volver rápido.
-La app pesa mucho menos: cada cara se baja la primera vez que la ponés, en casa y con la PC prendida, y queda guardada.
