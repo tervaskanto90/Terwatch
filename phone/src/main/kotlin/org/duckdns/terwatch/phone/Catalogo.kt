@@ -1,18 +1,23 @@
-// Las caras que trae la app (las arma scripts/compilar.sh en assets/caras/<id>/: cara.apk, token.txt, ficha.json y
-// los dos previews).
+// Las caras que conoce la app (las arma scripts/compilar.sh en assets/caras/<id>/: apk.txt, token.txt, ficha.json y
+// los dos previews). El APK de cada una se baja al aplicarla (CarasGuardadas.kt).
 package org.duckdns.terwatch.phone
 
 import android.content.Context
 import android.graphics.BitmapFactory
+import android.util.Log
 import android.util.LruCache
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.duckdns.terwatch.actualizador.Archivo
+import org.duckdns.terwatch.actualizador.Publicacion
 import org.duckdns.terwatch.protocolo.paqueteDeCara
 import org.json.JSONObject
 import java.io.File
+import java.net.URL
 
 data class Cara(
     val id: String,
@@ -31,6 +36,12 @@ data class Cara(
 ) {
     val paquete: String get() = paqueteDeCara(id)
 }
+
+/** No se pudo bajar la cara. El mensaje es para la persona. */
+class SinCara(mensaje: String) : Exception(mensaje)
+
+const val SIN_BAJAR = "No pude bajar la cara. La primera vez que la ponés hace falta el Wi-Fi de casa, con la PC prendida. " +
+    "Las que ya pusiste andan en cualquier lado."
 
 class Catalogo(ctx: Context) {
     private val app = ctx.applicationContext
@@ -88,11 +99,35 @@ class Catalogo(ctx: Context) {
 
     fun token(id: String): String = assets.open("caras/$id/token.txt").bufferedReader().readText().trim()
 
-    /** Copia el APK de la cara a un archivo (el canal de Wear manda archivos, no assets). */
+    private val guardadas = CarasGuardadas(File(app.filesDir, "caras")) { a, destino ->
+        Publicacion.bajar(Archivo(URL(URL(Sincronizacion.URL_VERSION), a.archivo).toString(), a.sha256, a.tamano), destino)
+    }
+
+    private fun archivo(id: String) = ApkCara.leer(id, assets.open("caras/$id/apk.txt").bufferedReader().readText())
+
+    /** La cara ya está bajada en el teléfono. */
+    suspend fun guardada(id: String): Boolean = withContext(Dispatchers.IO) { guardadas.tiene(archivo(id)) }
+
+    /** El APK de la cara: el guardado, o lo baja de la PC de casa. Tira SinCara, con un texto para la persona. */
     suspend fun apk(id: String): File = withContext(Dispatchers.IO) {
-        val f = File(File(app.cacheDir, "caras").apply { mkdirs() }, "$id.apk")
-        assets.open("caras/$id/cara.apk").use { i -> f.outputStream().use { o -> i.copyTo(o) } }
-        f
+        val a = archivo(id)
+        if (!guardadas.tiene(a) && RedLocal.falta(app)) throw SinCara("Para bajar la cara " + RedLocal.AVISO)
+        try {
+            guardadas.traer(a)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w("TerwatchCaras", "no pude bajar $id", e)
+            throw SinCara(SIN_BAJAR)
+        }
+    }
+
+    /** Borra las guardadas que cambiaron y deja bajadas las de [ids], para poder ponerlas sin estar en casa. */
+    suspend fun ponerAlDia(ids: Collection<String>) = withContext(Dispatchers.IO) {
+        File(app.cacheDir, "caras").deleteRecursively() // de cuando venían adentro de la app
+        guardadas.limpiar(caras.map { archivo(it.id) })
+        // Si una falla es que se cortó la conexión: las demás quedan para la próxima revisión.
+        for (id in ids) if (cara(id) != null && !guardada(id)) try { apk(id) } catch (_: SinCara) { break }
     }
 
     private fun color(hex: String): Color = runCatching { Color(android.graphics.Color.parseColor(hex)) }.getOrDefault(Color(0xFFF2A33C))

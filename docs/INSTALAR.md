@@ -59,7 +59,8 @@ memoria, porque la PC también es el servidor. No publiques mientras alguien jue
    scripts/publicar.sh 1.0.0 $'Primera versión.\nDos caras: Ter Mínima y Ter Tipo.\nSe actualiza sola.'
    ```
 
-   Compila, firma, revisa que las dos apps tengan la huella de `docs/FIRMA.md`, copia todo a `~/catalogo/terwatch/`,
+   Compila, firma, revisa que las dos apps tengan la huella de `docs/FIRMA.md`, copia todo a `~/catalogo/terwatch/`
+   (las apps y un archivo por cara, `terwatch-cara-…`, que el teléfono baja al aplicarla),
    anota en `docs/CHANGELOG.md`, commitea y etiqueta. Para probar sin publicar: `--ensayo`.
 
 ## 2. Cada versión nueva

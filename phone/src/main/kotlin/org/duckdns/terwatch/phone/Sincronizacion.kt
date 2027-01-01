@@ -1,6 +1,7 @@
 // Autoactualización (como TerFlix): revisa lo publicado en terwatch.duckdns.org y pone todo al día.
 //   1. La app del reloj: si hay una más nueva, el teléfono la baja, la verifica y se la manda; el reloj se instala solo.
-//   2. Las caras: si la app trae una versión más nueva de la cara que está en el reloj, la reemplaza (sigue puesta).
+//   2. Las caras: si hay una versión más nueva de la cara que está en el reloj, la reemplaza (sigue puesta). Además deja
+//      bajadas las favoritas y las últimas que miraste.
 //   3. La app del teléfono: la baja y la verifica; se instala sola cuando no la estás usando (o al tocar "Instalar").
 // Corre al abrir la app, cada 6 h con la app abierta y cada 15 min en segundo plano (TrabajoSegundoPlano).
 package org.duckdns.terwatch.phone
@@ -12,6 +13,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.util.Log
 import androidx.core.content.edit
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -50,7 +52,13 @@ object Sincronizacion {
             val pub = if (RedLocal.falta(app)) Result.failure(Exception(RedLocal.AVISO))
             else runCatching { Publicacion.leer(URL_VERSION) }
             val partes = mutableListOf<String>()
-            partes += reloj(app, pub.getOrNull())
+            val catalogo = Catalogo(app)
+            partes += reloj(app, pub.getOrNull(), catalogo)
+            if (pub.isSuccess) {
+                val p = Preferidas(app, catalogo)
+                runCatching { catalogo.ponerAlDia(p.favoritas.value + p.ultimas.value) }
+                    .onFailure { if (it is CancellationException) throw it; Log.w(TAG, "no pude guardar las caras", it) }
+            }
             partes += telefono(app, pub, enPrimerPlano)
             partes.joinToString(" · ").also {
                 Log.i(TAG, it)
@@ -61,7 +69,7 @@ object Sincronizacion {
         }
     }
 
-    private suspend fun reloj(app: Context, pub: Publicada?): String {
+    private suspend fun reloj(app: Context, pub: Publicada?, catalogo: Catalogo): String {
         val reloj = Reloj(app)
         val n = reloj.nodo() ?: return "reloj: no está cerca"
         val est = reloj.estado(n) ?: return "reloj: no contesta"
@@ -79,7 +87,6 @@ object Sincronizacion {
             )
         }
         // Las caras: la que está en el reloj, si la app trae una versión más nueva.
-        val catalogo = Catalogo(app)
         for (c in est.caras) {
             val cara = catalogo.porPaquete(c.paquete) ?: continue
             if (cara.version > c.version) {

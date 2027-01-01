@@ -53,7 +53,7 @@ if [[ "$PREVIO" == "$HOY"* ]]; then CODIGO=$((PREVIO + 1)); else CODIGO=$((10#$H
 [ "$CODIGO" -gt "$PREVIO" ] || { echo "El versionCode $CODIGO no supera al último publicado ($PREVIO)."; exit 1; }
 echo "Terwatch $NOMBRE ($CODIGO)$([ "$ENSAYO" = 1 ] && echo ' · ENSAYO (no se publica)')"
 
-# Compila y firma todo (caras, reloj y teléfono con las caras adentro).
+# Compila y firma todo (caras, reloj y teléfono).
 bash scripts/compilar.sh --version "$NOMBRE" --codigo "$CODIGO"
 TEL=salida/terwatch-telefono.apk
 REL=salida/terwatch-reloj.apk
@@ -75,6 +75,28 @@ for apk in "$TEL" "$REL"; do
   [ "$h" = "$CERT" ] || { echo "$apk no está firmado con la clave de docs/FIRMA.md ($h): no se publica."; exit 1; }
 done
 echo "Firma comprobada: la de docs/FIRMA.md"
+
+# Las caras, una por archivo: el teléfono baja cada una al aplicarla. Van antes que version.json, así cuando un teléfono
+# tiene la versión nueva sus caras ya están. El nombre lleva parte del SHA-256: las que no cambiaron ya están copiadas.
+mkdir -p "$DESTINO"
+for f in salida/caras/terwatch-cara-*.apk; do
+  n=$(basename "$f")
+  cmp -s "$f" "$DESTINO/$n" || { cp "$f" "$DESTINO/$n.tmp"; mv "$DESTINO/$n.tmp" "$DESTINO/$n"; }
+done
+(cd salida/caras && ls -1 terwatch-cara-*.apk) > "$DESTINO/terwatch-caras-$CODIGO.txt"
+# Si el servidor contesta desde acá, tiene que entregar también las caras: sin eso, la versión nueva no podría poner
+# ninguna y es mejor no publicarla. Si no contesta (otra red, Caddy apagado), no se puede saber y se sigue.
+if [ "$ENSAYO" = 0 ] && [ "$DESTINO" = "$HOME/catalogo/terwatch" ]; then
+  SITIO=https://terwatch.duckdns.org
+  UNA=$(head -1 "$DESTINO/terwatch-caras-$CODIGO.txt")
+  if curl -fsS --max-time 15 -o /dev/null "$SITIO/version.json" 2>/dev/null; then
+    curl -fsS --max-time 30 "$SITIO/$UNA" | cmp -s - "$DESTINO/$UNA" \
+      || { echo "$SITIO no entrega las caras ($UNA): no se publica."; exit 1; }
+    echo "El servidor entrega las caras."
+  else
+    echo "No pude probar $SITIO desde acá: sigo sin esa comprobación."
+  fi
+fi
 
 # Copia y version.json (se escribe al final y de una vez: nadie ve una publicación a medias).
 mkdir -p "$DESTINO"
@@ -107,6 +129,10 @@ PY
 for parte in telefono reloj; do
   ls -1 "$DESTINO"/terwatch-$parte-2*.apk 2>/dev/null | sort -V | head -n -3 | xargs -r rm -f
 done
+# De las caras se guardan las de las 10 últimas versiones, por si un teléfono viene atrasado.
+ls -1 "$DESTINO"/terwatch-caras-2*.txt | sort -V | head -n -10 | xargs -r rm -f
+ls -1 "$DESTINO" | grep '^terwatch-cara-.*\.apk$' | grep -vxF -f <(cat "$DESTINO"/terwatch-caras-2*.txt) \
+  | sed "s|^|$DESTINO/|" | xargs -r -d '\n' rm -f || true
 echo "Publicado en $DESTINO: version.json, terwatch-telefono-$CODIGO.apk y terwatch-reloj-$CODIGO.apk"
 
 [ "$ENSAYO" = 1 ] && exit 0

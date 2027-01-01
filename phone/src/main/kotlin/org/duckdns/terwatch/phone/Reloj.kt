@@ -31,6 +31,8 @@ import java.util.UUID
 
 /** En qué va una cara que se está aplicando. */
 sealed interface Paso {
+    /** Bajando la cara al teléfono (la primera vez). */
+    data object Bajando : Paso
     data object Mandando : Paso
     data object Instalando : Paso
     data class Listo(val puesta: Boolean, val activacion: Activacion) : Paso
@@ -91,7 +93,11 @@ class Reloj(ctx: Context) {
         launch {
             trySend(Paso.Mandando)
             val n = nodo() ?: run { trySend(Paso.Fallo(SIN_RELOJ)); close(); return@launch }
-            val apk = catalogo.apk(cara.id)
+            if (!catalogo.guardada(cara.id)) trySend(Paso.Bajando)
+            val apk = try { catalogo.apk(cara.id) } catch (e: SinCara) {
+                trySend(Paso.Fallo(e.message ?: SIN_BAJAR)); close(); return@launch
+            }
+            trySend(Paso.Mandando)
             val pedido = PedidoAplicar(
                 transferencia = transferencia, id = cara.id, nombre = cara.nombre, version = cara.version,
                 token = catalogo.token(cara.id), tamano = apk.length(), sha256 = sha256(apk),

@@ -34,6 +34,11 @@ subprojects {
 
         buildFeatures { resValues = true }
 
+        // La misma cara tiene que dar siempre el mismo archivo, byte a byte: el teléfono guarda las que ya bajó y las
+        // reconoce por su SHA-256. Por eso van sin la lista de dependencias (va cifrada, distinta cada vez) y, abajo,
+        // sin el commit.
+        dependenciesInfo { includeInApk = false; includeInBundle = false }
+
         signingConfigs {
             if (firmaCaras.isNotEmpty()) {
                 create("caras") {
@@ -50,6 +55,7 @@ subprojects {
                 // Sin código: R8 no deja dex. No se recortan recursos (la cara es sólo recursos).
                 isMinifyEnabled = true
                 isShrinkResources = false
+                vcsInfo.include = false
                 signingConfig = signingConfigs.findByName("caras") ?: signingConfigs.getByName("debug")
             }
             debug { isMinifyEnabled = true }

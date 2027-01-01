@@ -4,20 +4,13 @@ Lista de trabajo del agente diario (`docs/AGENTE.md`). Arriba, lo más important
 
 ## Pendientes
 
-1. **Achicar también la imagen de adentro de cada cara.** Cada APK lleva su `preview.png` (el que muestra el reloj al elegir):
-   suman unos 30 MB. Pasarlo a WebP los bajaría a la cuarta parte. Probar antes con los validadores y con una sola cara en el
-   reloj, porque toca las caras que ya salieron.
-2. **Qué trajo cada versión.** En Ajustes, poder leer las novedades de las últimas versiones.
-3. **Probá la hora.** En la ficha, ver la cara de noche o con otra batería (hace falta guardar otra imagen por cara: mirar el
+1. **Qué trajo cada versión.** En Ajustes, poder leer las novedades de las últimas versiones.
+2. **Probá la hora.** En la ficha, ver la cara de noche o con otra batería (hace falta guardar otra imagen por cara: mirar el
    peso antes).
+3. **Bajar todas para viajar.** Un botón en Ajustes que deje las 200 guardadas en el teléfono antes de irse de casa.
 
 ## Para decidir (Octavio)
 
-- **El tope de 100 MB del actualizador** (zona protegida): subirlo o dejarlo. El 01/01 se achicaron las imágenes y hay aire
-  para unos días más; el arreglo de fondo es el de abajo. Si una versión se pasa, `compilar.sh` corta y no se publica.
-- **Bajar las caras del servidor en vez de llevarlas adentro de la app.** La app pesaría unos pocos MB y cada cara se
-  bajaría al aplicarla. Es el arreglo de fondo para el peso, pero cambia `publicar.sh`, el servidor y el
-  actualizador (zona protegida).
 - **Complicaciones** (que una cara muestre datos que elijas, como pasos o el próximo evento): hoy ninguna tiene.
 
 ## Ideas de caras
@@ -68,6 +61,8 @@ Para no repetir. Tachar (`~~así~~`) al usarlas y sumar las nuevas.
 
 ## Hechas
 
+- 2027-01-01 · **Las caras se bajan de a una** (con el OK de Octavio). La app trae fichas e imágenes; el archivo de cada cara se
+  baja de la PC al aplicarla y queda guardado. Las favoritas y las últimas cinco miradas se bajan solas en casa.
 - 2027-01-01 · **App más liviana.** El teléfono lleva los previews en WebP (`preview.webp`, los escribe `previews.cjs`) en
   vez de PNG. Y `compilar.sh` corta si la app pasa lo que el actualizador acepta (100 MB).
 - 2027-01-01 · **Las últimas que miraste.** Fila chica en Mis caras con las cinco últimas fichas donde te quedaste más de un

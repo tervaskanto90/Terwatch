@@ -8,8 +8,8 @@ sin ADB y sin la app de Google. Se actualiza sola desde `https://terwatch.duckdn
 
 ## Cómo funciona
 
-1. Las caras están hechas en Watch Face Format (XML, sin código). Se compilan en la PC y van adentro de la app del
-   teléfono.
+1. Las caras están hechas en Watch Face Format (XML, sin código). Se compilan en la PC. La app del teléfono trae
+   la ficha y las imágenes de todas; la cara en sí se baja de la PC la primera vez que se aplica y queda guardada.
 2. En el teléfono elegís una y tocás **Aplicar al reloj**. El teléfono le manda la cara al reloj por Bluetooth.
 3. La app del reloj la instala con Watch Face Push (la forma oficial de Wear OS 6 en adelante) y la pone.
    Hay un solo lugar: la cara nueva reemplaza a la anterior y queda puesta.

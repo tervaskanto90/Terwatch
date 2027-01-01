@@ -542,12 +542,13 @@ fun Aplicando(a: Aplicacion, catalogo: Catalogo, reintentar: () -> Unit, cerrar:
             PreviewRedondo(rememberPreview(catalogo, cara.id), null, Modifier.compartido("cara-${cara.id}").size(224.dp), aro = cara.acento)
             Texto(cara.nombre, estilo = Ter.tipo.t2, alineacion = TextAlign.Center)
             val progreso = when (a.paso) {
-                Paso.Mandando, Paso.Instalando -> null
+                Paso.Bajando, Paso.Mandando, Paso.Instalando -> null
                 is Paso.Listo -> 1f
                 is Paso.Fallo -> 0f
             }
             LineaProgreso(progreso, Modifier.fillMaxWidth(0.6f), color = cara.acento)
             val (texto, color) = when (val p = a.paso) {
+                Paso.Bajando -> "Bajando la cara…" to TerColor.texto2
                 Paso.Mandando -> "Mandando al reloj…" to TerColor.texto2
                 Paso.Instalando -> "Instalando…" to TerColor.texto2
                 is Paso.Listo -> when {

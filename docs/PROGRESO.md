@@ -511,4 +511,18 @@
 - Teléfono: "Las últimas que miraste" en Mis caras.
 - **Descubierto:** un anillo con dos `arc` y "evenodd" hay que cerrarlo en `Math.PI * 2` justo: con 7 queda una cuña de más. El giro
   del cielo de Cruz del Sur es la hora sidérea para Buenos Aires con la hora oficial argentina (UTC − 3): en otro país queda corrido.
-- **Pendiente:** mirar en el teléfono que las imágenes se vean bien y la fila de últimas; en el reloj, las caras nuevas. La app del teléfono pesa 77 MB (99 ayer): entran unas 50 caras más antes del tope.
+- **Pendiente:** mirar en el teléfono que las imágenes se vean bien y la fila de últimas; en el reloj, las caras nuevas. La app del teléfono pesa 77 MB (99 ayer) antes del cambio de abajo.
+
+### Las caras se bajan de a una (mismo día, con el OK de Octavio)
+- La app ya no lleva los APK de las caras: trae ficha, token, imágenes y `apk.txt` (SHA-256 y tamaño). Al aplicar una, el teléfono
+  baja `terwatch-cara-<id>-<sha>.apk` de la PC, comprueba el SHA-256 y la guarda (`CarasGuardadas.kt`). El SHA-256 viene en la app,
+  que está firmada, así que no hizo falta tocar `version.json`, el actualizador ni el reloj.
+- En cada revisión en casa deja bajadas las favoritas y las últimas cinco miradas, y borra las que cambiaron.
+- `publicar.sh`: copia las caras antes que `version.json`; si el servidor contesta pero no entrega una cara, no publica; guarda las de
+  las 10 últimas versiones.
+- **Descubierto:** el mismo código daba un APK distinto cada vez, porque Android le mete el commit y una lista cifrada de dependencias.
+  Se sacaron las dos cosas (`faces/build.gradle.kts`): sin eso, cada versión obligaba a bajar todo de nuevo.
+- **Pendiente:** probar en el teléfono: poner una cara nueva en casa, poner una ya bajada sin Wi-Fi, y ver el aviso al poner una
+  nueva afuera.
+- La app del teléfono pasó de 77 a 13,7 MB. Ensayado en una copia con claves de mentira: publicar, servidor que no entrega caras, y
+  bajada sana, dañada y faltante. Las 200 caras validadas.
