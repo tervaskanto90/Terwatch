@@ -1,0 +1,16 @@
+{
+  "id": "pileta",
+  "nombre": "Pileta",
+  "descripcion": "Tarde de pileta vista desde arriba: un flamenco, una rosquilla y un gato con anteojos de sol que flotan a la deriva. De noche se prenden las luces del agua, y si llueve caen gotas.",
+  "estilo": "Animada",
+  "temas": [
+    "Clima",
+    "Animales"
+  ],
+  "acento": "#3CC0DC",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2027-01-01"
+}

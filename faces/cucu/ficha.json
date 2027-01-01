@@ -1,0 +1,16 @@
+{
+  "id": "cucu",
+  "nombre": "Cucú",
+  "descripcion": "Un reloj cucú tallado en madera, con su péndulo que va y viene. Cada hora en punto se abre la puertita y sale el pajarito a cantar; a la media se asoma.",
+  "estilo": "Animada",
+  "temas": [
+    "Animales",
+    "Retro"
+  ],
+  "acento": "#C8844C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2027-01-01"
+}

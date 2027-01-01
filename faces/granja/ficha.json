@@ -1,0 +1,16 @@
+{
+  "id": "granja",
+  "nombre": "Granja",
+  "descripcion": "Un día entero en la granja. El gallo canta a la mañana y en cada hora en punto, las ovejas pastan, el molino gira y el sol cruza el cielo. De noche duermen todos.",
+  "estilo": "Animada",
+  "temas": [
+    "Animales",
+    "Clima"
+  ],
+  "acento": "#E0503C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2027-01-01"
+}

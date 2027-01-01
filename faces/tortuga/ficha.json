@@ -1,0 +1,16 @@
+{
+  "id": "tortuga",
+  "nombre": "Tortuga",
+  "descripcion": "Una tortuga gigante cruza el mar con una isla en el lomo: palmeras, pasto y una casita que prende la luz de noche. El cielo sigue la hora y el clima.",
+  "estilo": "Animada",
+  "temas": [
+    "Animales",
+    "Clima"
+  ],
+  "acento": "#4CB87C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2027-01-01"
+}

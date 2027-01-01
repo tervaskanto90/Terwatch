@@ -1,0 +1,15 @@
+{
+  "id": "tostadora",
+  "nombre": "Tostadora",
+  "descripcion": "La hora viene tostada en dos rodajas de pan. Cuando se termina el minuto las rodajas bajan, y saltan de golpe con la hora nueva.",
+  "estilo": "Animada",
+  "temas": [
+    "Retro"
+  ],
+  "acento": "#E0503C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2027-01-01"
+}

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pileta (WFF 4). Red de luz del agua en dos capas; flotadores a la deriva; luces de noche y gotas con lluvia.
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="agua" x="0" y="0" width="450" height="450"><Image resource="agua"/></PartImage>
+        <Group name="noche_a" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="noche" x="0" y="0" width="450" height="450"><Image resource="noche"/></PartImage><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255 * 0.62"/>
+        </Group>
+        <PartImage name="luces" x="0" y="0" width="450" height="450" alpha="0"><Image resource="luces"/><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/></PartImage>
+        <PartImage name="red1" x="-75" y="-75" width="600" height="600" alpha="200"><Image resource="red"/><Transform target="x" value="-75 + sin(([SECOND_MILLISECOND] / 20 + 0) * 6.283185) * 22"/><Transform target="y" value="-75 + sin(([SECOND_MILLISECOND] / 15 + 0.1) * 6.283185) * 18"/></PartImage>
+        <PartImage name="red2" x="-75" y="-75" width="600" height="600" alpha="130"><Image resource="red"/><Transform target="x" value="-75 + sin(([SECOND_MILLISECOND] / 15 + 0.3) * 6.283185) * 16"/><Transform target="y" value="-75 + sin(([SECOND_MILLISECOND] / 12 + 0) * 6.283185) * 14"/></PartImage>
+        <PartText name="hora_s" x="75" y="154" width="300" height="120" alpha="190"><Text align="CENTER"><Font family="hora" size="104" color="#04506C"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText>
+        <PartText name="hora" x="75" y="150" width="300" height="120"><Text align="CENTER"><Font family="hora" size="104" color="#FFFFFF"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText>
+        <PartImage name="flamenco" x="0" y="0" width="130" height="130" pivotX="0.5" pivotY="0.5"><Image resource="flamenco"/><Transform target="x" value="65 + sin(([SECOND_MILLISECOND] / 20 + 0) * 6.283185) * 13"/><Transform target="y" value="257 + sin(([SECOND_MILLISECOND] / 10 + 0.2) * 6.283185) * 6"/><Transform target="angle" value="sin(([SECOND_MILLISECOND] / 20 + 0.4) * 6.283185) * 13"/></PartImage>
+        <PartImage name="rosquilla" x="0" y="0" width="104" height="104" pivotX="0.5" pivotY="0.5"><Image resource="rosquilla"/><Transform target="x" value="270 + sin(([SECOND_MILLISECOND] / 30 + 0.4) * 6.283185) * 13"/><Transform target="y" value="264 + sin(([SECOND_MILLISECOND] / 15 + 0.6000000000000001) * 6.283185) * 6"/><Transform target="angle" value="sin(([SECOND_MILLISECOND] / 30 + 0.8) * 6.283185) * 13"/></PartImage>
+        <PartImage name="gato" x="0" y="0" width="150" height="100" pivotX="0.5" pivotY="0.5"><Image resource="gato"/><Transform target="x" value="161 + sin(([SECOND_MILLISECOND] / 20 + 0.6) * 6.283185) * 13"/><Transform target="y" value="54 + sin(([SECOND_MILLISECOND] / 10 + 0.8) * 6.283185) * 6"/><Transform target="angle" value="sin(([SECOND_MILLISECOND] / 20 + 1) * 6.283185) * 13"/></PartImage>
+        <Group name="gotas" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="go0" x="90" y="160" width="60" height="60" pivotX="0.5" pivotY="0.5"><Image resource="onda"/><Transform target="scaleX" value="0.1 + fract([SECOND_MILLISECOND] / 2 + 0)"/><Transform target="scaleY" value="0.1 + fract([SECOND_MILLISECOND] / 2 + 0)"/><Transform target="alpha" value="(1 - fract([SECOND_MILLISECOND] / 2 + 0)) * 255"/></PartImage>
+        <PartImage name="go1" x="270" y="120" width="60" height="60" pivotX="0.5" pivotY="0.5"><Image resource="onda"/><Transform target="scaleX" value="0.1 + fract([SECOND_MILLISECOND] / 2 + 0.125)"/><Transform target="scaleY" value="0.1 + fract([SECOND_MILLISECOND] / 2 + 0.125)"/><Transform target="alpha" value="(1 - fract([SECOND_MILLISECOND] / 2 + 0.125)) * 255"/></PartImage>
+        <PartImage name="go2" x="180" y="270" width="60" height="60" pivotX="0.5" pivotY="0.5"><Image resource="onda"/><Transform target="scaleX" value="0.1 + fract([SECOND_MILLISECOND] / 2 + 0.25)"/><Transform target="scaleY" value="0.1 + fract([SECOND_MILLISECOND] / 2 + 0.25)"/><Transform target="alpha" value="(1 - fract([SECOND_MILLISECOND] / 2 + 0.25)) * 255"/></PartImage>
+        <PartImage name="go3" x="310" y="220" width="60" height="60" pivotX="0.5" pivotY="0.5"><Image resource="onda"/><Transform target="scaleX" value="0.1 + fract([SECOND_MILLISECOND] / 2 + 0.375)"/><Transform target="scaleY" value="0.1 + fract([SECOND_MILLISECOND] / 2 + 0.375)"/><Transform target="alpha" value="(1 - fract([SECOND_MILLISECOND] / 2 + 0.375)) * 255"/></PartImage>
+        <PartImage name="go4" x="120" y="300" width="60" height="60" pivotX="0.5" pivotY="0.5"><Image resource="onda"/><Transform target="scaleX" value="0.1 + fract([SECOND_MILLISECOND] / 2 + 0.5)"/><Transform target="scaleY" value="0.1 + fract([SECOND_MILLISECOND] / 2 + 0.5)"/><Transform target="alpha" value="(1 - fract([SECOND_MILLISECOND] / 2 + 0.5)) * 255"/></PartImage>
+        <PartImage name="go5" x="220" y="80" width="60" height="60" pivotX="0.5" pivotY="0.5"><Image resource="onda"/><Transform target="scaleX" value="0.1 + fract([SECOND_MILLISECOND] / 2 + 0.625)"/><Transform target="scaleY" value="0.1 + fract([SECOND_MILLISECOND] / 2 + 0.625)"/><Transform target="alpha" value="(1 - fract([SECOND_MILLISECOND] / 2 + 0.625)) * 255"/></PartImage>
+        <PartImage name="go6" x="60" y="230" width="60" height="60" pivotX="0.5" pivotY="0.5"><Image resource="onda"/><Transform target="scaleX" value="0.1 + fract([SECOND_MILLISECOND] / 2 + 0.75)"/><Transform target="scaleY" value="0.1 + fract([SECOND_MILLISECOND] / 2 + 0.75)"/><Transform target="alpha" value="(1 - fract([SECOND_MILLISECOND] / 2 + 0.75)) * 255"/></PartImage>
+        <PartImage name="go7" x="240" y="320" width="60" height="60" pivotX="0.5" pivotY="0.5"><Image resource="onda"/><Transform target="scaleX" value="0.1 + fract([SECOND_MILLISECOND] / 2 + 0.875)"/><Transform target="scaleY" value="0.1 + fract([SECOND_MILLISECOND] / 2 + 0.875)"/><Transform target="alpha" value="(1 - fract([SECOND_MILLISECOND] / 2 + 0.875)) * 255"/></PartImage><Transform target="alpha" value="([WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 9) ? 255 : 0"/>
+        </Group>
+        <PartImage name="borde" x="0" y="0" width="450" height="450"><Image resource="borde"/></PartImage>
+        <PartImage name="borde_n" x="0" y="0" width="450" height="450" alpha="0"><Image resource="borde_n"/><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/></PartImage>
+        <PartText name="fecha_s" x="125" y="402" width="200" height="28" alpha="230"><Text align="CENTER"><Font family="letra" size="21" color="#0C3408"><Upper><Template>%s %d<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template></Upper></Font></Text></PartText>
+        <PartText name="fecha" x="125" y="400" width="200" height="28"><Text align="CENTER"><Font family="letra" size="21" color="#FFFFFF"><Upper><Template>%s %d<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template></Upper></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="amb" x="0" y="0" width="450" height="450"><Image resource="amb"/></PartImage>
+        <PartText name="hora_a" x="75" y="150" width="300" height="120"><Text align="CENTER"><Font family="hora" size="104" color="#DCFAFF"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+    </Scene>
+</WatchFace>
