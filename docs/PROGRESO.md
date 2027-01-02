@@ -526,3 +526,15 @@
   nueva afuera.
 - La app del teléfono pasó de 77 a 13,7 MB. Ensayado en una copia con claves de mentira: publicar, servidor que no entrega caras, y
   bajada sana, dañada y faltante. Las 200 caras validadas.
+
+## 2027-01-02 — agente diario
+- La 1.14.0 salió sola el 01/01 a las 5:31 con las 200 caras.
+- 10 caras nuevas (van 210): Volcán, Telar, Rosa del Inca, Cristal tallado, Relojero, Lavarropas, Marea, Pulpería, Nave de cartón y
+  Casa de muñecas.
+- Teléfono: "Qué trajo cada versión" al final de Ajustes. `compilar.sh` arma `assets/novedades.md` con `docs/CHANGELOG.md` más las
+  notas de la versión en curso, y `Novedades.kt` lo lee (con pruebas; una lee la lista de verdad, por si cambia el formato).
+- **Descubierto:** las mareas de Marea son aproximadas (dos por día lunar, con la alta cuando la luna está arriba): no sirven para
+  saber la marea de un lugar. `CL_P.madera` no abre un trazo nuevo: si antes quedó uno abierto, también lo pinta (poner `beginPath`).
+  Si la PC arma las notas sola, sin nada en `NOVEDADES.txt`, esa versión recién aparece en la lista con la siguiente.
+- **Pendiente:** mirar las caras nuevas en el reloj y la sección nueva en el teléfono. Sigue pendiente probar ahí la bajada de caras.
+- La app del teléfono pesa 14,4 MB (13,7 ayer). Las 210 caras validadas.

@@ -224,6 +224,16 @@ marcas ni logos: cada una lleva su propio nombre en la esfera.
 | `tortuga` | Animada | Tortuga que nada con una isla en el lomo; cielo por hora y clima, luz en la casa de noche. |
 | `granja` | Animada | El sol cruza el cielo, el gallo canta a la mañana y en punto, de noche duermen; clima. |
 | `tostadora` | Animada | La hora tostada en dos panes que bajan y saltan con cada minuto. |
+| `volcan` | Analógica | Placas de basalto con grietas de lava que laten y chispas que suben. |
+| `telar` | Analógica | Tejido norteño punto por punto, con guardas, llamas y agujas de lanzadera. |
+| `rosainca` | Analógica | Rodocrosita tallada en cuarenta pétalos con bandas, engarzada en plata. |
+| `cristal` | Analógica | Cristal tallado en facetas; los destellos de color cambian con la muñeca. |
+| `relojero` | Analógica | Mesa de relojero con tres ruedas engranadas que giran; agujas destornillador y pinza. |
+| `lavarropas` | Animada | Ropa que gira detrás del vidrio, centrifuga cada minuto y avisa si llueve. |
+| `marea` | Animada | Playa con dos mareas por día según la hora y la luna; el bote flota o queda en seco. |
+| `pulperia` | Animada | Almacén de campo con caballo en la puerta, farol de noche y la batería en la damajuana. |
+| `nave` | Animada | Cabina de cartón y crayón: planetas, un marciano, meteoritos si llueve y linterna de noche. |
+| `casita` | Animada | Casa de muñecas: se prende el cuarto de la hora y un duende recorre los pisos con los minutos. |
 
 Las letras de las caras son de Google Fonts, todas con licencia SIL Open Font License 1.1 (se pueden meter recortadas en
 una app): Cormorant Garamond, Barlow, Saira Condensed, IBM Plex Sans Condensed, Jost, Outfit, VT323, Share Tech Mono,

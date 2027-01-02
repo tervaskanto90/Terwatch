@@ -4,10 +4,12 @@ Lista de trabajo del agente diario (`docs/AGENTE.md`). Arriba, lo más important
 
 ## Pendientes
 
-1. **Qué trajo cada versión.** En Ajustes, poder leer las novedades de las últimas versiones.
+1. **Bajar todas para viajar.** Un botón en Ajustes que deje las 210 guardadas en el teléfono antes de irse de casa, con
+   cuántas van y cuánto ocupan.
 2. **Probá la hora.** En la ficha, ver la cara de noche o con otra batería (hace falta guardar otra imagen por cara: mirar el
    peso antes).
-3. **Bajar todas para viajar.** Un botón en Ajustes que deje las 200 guardadas en el teléfono antes de irse de casa.
+3. **Nuevas de cada versión.** En "Qué trajo cada versión", que al tocar una se vean las caras que llegaron ese día (la
+   ficha ya dice cuándo se sumó cada una).
 
 ## Para decidir (Octavio)
 
@@ -22,7 +24,7 @@ Para no repetir. Tachar (`~~así~~`) al usarlas y sumar las nuevas.
   con anillo de ciudades que gira · ~~reloj de campaña militar~~ · ~~carbono forjado~~ · ~~titanio cepillado con tubos de tritio~~
   · ~~esfera de madera~~ · ~~papel japonés~~ · reserva de marcha con fase lunar · ~~reloj de bolsillo con tapa abierta~~ · ~~esmalte
   tabicado con hilos de oro~~ · ~~mosaico de piedritas~~ · ~~nácar con flores pintadas~~ · ~~cuero repujado con hebilla~~.
-- Animadas: ~~aurora austral~~ · ~~faro en la tormenta~~ · ~~reloj de arena que cae en un minuto~~ · mareas · pájaros que migran
+- Animadas: ~~aurora austral~~ · ~~faro en la tormenta~~ · ~~reloj de arena que cae en un minuto~~ · ~~mareas~~ · pájaros que migran
   según la hora · ~~fogón en la Patagonia~~ · ~~lluvia en la ventana de un tren~~ · ~~ciudad de noche con luces que se prenden~~ ·
   ~~glaciar que se parte~~ · ~~cataratas con arcoíris cuando hay sol~~ · ~~subte que pasa cada minuto~~.
 - Cultura pop, memes y Argentina (dibujos propios, sin nombres): ~~dragón sobre su tesoro~~ · cabina de nave espacial ·
@@ -30,7 +32,7 @@ Para no repetir. Tachar (`~~así~~`) al usarlas y sumar las nuevas.
   solo~~ · ~~cancha de fútbol con pelota que gira~~ · pareja de tango · ~~colectivo a la madrugada~~ · ~~fileteado porteño~~ · ~~kiosco de
   noche~~ · ~~heladería (un gusto por hora)~~.
 - Sumadas: ~~ajedrez (salió tablero redondo)~~ · ~~acuario de medusas~~ · ~~mesa de pool con la hora en las bolas~~ · ~~bosque con ciervos según
-  la estación~~ · tetera japonesa con vapor · ~~tablero de aeropuerto con vuelos~~ · casa de muñecas con un cuarto por hora.
+  la estación~~ · tetera japonesa con vapor · ~~tablero de aeropuerto con vuelos~~ · ~~casa de muñecas con un cuarto por hora~~.
 - Hechas sin estar en la lista: ~~esmalte borravino sobre guilloché~~ · ~~acero de Damasco~~ · ~~globos aerostáticos~~ · ~~sopa de letras~~ · ~~ópalo negro~~ · ~~vitral~~ ·
   ~~plumas de pavo real~~ · ~~bronce con verdín~~.
 - Nuevas: ~~porcelana azul y blanca pintada a mano~~ · ~~ojo de tigre con su franja de luz que sigue la muñeca~~ · ~~tejido (salió pulóver)~~ ·
@@ -49,18 +51,24 @@ Para no repetir. Tachar (`~~así~~`) al usarlas y sumar las nuevas.
 - Del 29/12: ~~filigrana de plata~~ · ~~camafeo de nácar~~ · ~~mármol con flores incrustadas~~ · ~~eclipse de sol~~ · ~~cueva con murciélagos~~ ·
   ~~lavadero de autos~~ · ~~puesto de panchos~~ · ~~carrera de caracoles con los pasos~~ · ~~invernadero de cactus~~ · ~~cocina con pava que silba~~.
 - Del 30/12: ~~ojo de camaleón~~ · ~~turquesa con plata martillada~~ · ~~seda bordada con grullas~~ · ~~cronógrafo de buceo antiguo~~ · ~~brújula de
-  explorador~~ · ~~fuegos artificiales sobre el río~~ · pulpería de campo · ~~circo con trapecista~~ · ~~granja que se despierta~~ · ~~nido con pichones~~.
+  explorador~~ · ~~fuegos artificiales sobre el río~~ · ~~pulpería de campo~~ · ~~circo con trapecista~~ · ~~granja que se despierta~~ · ~~nido con pichones~~.
 - Del 31/12: ~~tocadiscos~~ · ~~lámpara de lava~~ · ~~obsidiana con reflejo dorado~~ · ~~cestería de mimbre~~ · ~~azulejos con sol~~ · ~~reloj de
-  péndulo que canta la hora~~ · ~~pileta con flotadores~~ · ~~constelaciones del sur~~ · taller de relojero · ~~tortuga
+  péndulo que canta la hora~~ · ~~pileta con flotadores~~ · ~~constelaciones del sur~~ · ~~taller de relojero~~ · ~~tortuga
   que lleva una isla~~.
-- Del 01/01: ~~tostadora~~ · lava de volcán enfriándose en placas · esmalte verde con abejas de oro · lona de circo antiguo · telar de
-  colores andinos · acuario de medusas de vidrio soplado · lavarropas con medias · tren de juguete bajo el árbol · heladera de helados
-  que se derriten con el calor · nave de cartón hecha por un chico.
+- Del 01/01: ~~tostadora~~ · ~~lava de volcán enfriándose en placas~~ · lona de circo antiguo · ~~telar de
+  colores andinos~~ · acuario de medusas de vidrio soplado · ~~lavarropas con medias~~ · tren de juguete bajo el árbol · heladera de helados
+  que se derriten con el calor · ~~nave de cartón hecha por un chico~~.
+- Del 02/01: ~~rosa del inca tallada~~ · ~~cristal tallado a rueda~~ · peltre con repujado de uvas · marquetería de maderas finas ·
+  ónix con vetas de miel · lagartija al sol que cambia de piedra con las horas · puerto con grúas que cargan contenedores ·
+  videoclub de barrio · peluquería con el poste que gira · pecera redonda con un pez que te mira · mudanza con cajas que se apilan
+  con los pasos.
 - Locas: ~~huevo frito con la yema que baja con la batería~~ · ~~heladera con imanes que forman la hora~~ · ~~la hora escrita con fichas de dominó~~ · un ojo de pez que sigue la muñeca · ~~plantas que crecen con los pasos~~ ·
   ~~una torta con velitas que se apagan con la batería~~.
 
 ## Hechas
 
+- 2027-01-02 · **Qué trajo cada versión.** Al final de Ajustes se leen las novedades de la versión instalada, y con "Ver
+  anteriores" las de antes, de a cinco. El texto sale de `docs/CHANGELOG.md` y `docs/NOVEDADES.txt`.
 - 2027-01-01 · **Las caras se bajan de a una** (con el OK de Octavio). La app trae fichas e imágenes; el archivo de cada cara se
   baja de la PC al aplicarla y queda guardado. Las favoritas y las últimas cinco miradas se bajan solas en casa.
 - 2027-01-01 · **App más liviana.** El teléfono lleva los previews en WebP (`preview.webp`, los escribe `previews.cjs`) en
