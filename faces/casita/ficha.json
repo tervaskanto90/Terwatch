@@ -1,0 +1,15 @@
+{
+  "id": "casita",
+  "nombre": "Casa de muñecas",
+  "descripcion": "Doce cuartos numerados, con sus muebles: a cada hora se prende la luz de uno. El duende recorre un piso cada veinte minutos, de abajo para arriba.",
+  "estilo": "Animada",
+  "temas": [
+    "Juegos"
+  ],
+  "acento": "#F07C9C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2027-01-02"
+}

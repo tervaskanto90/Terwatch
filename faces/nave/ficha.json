@@ -1,0 +1,16 @@
+{
+  "id": "nave",
+  "nombre": "Nave de cartón",
+  "descripcion": "La cabina que se armó un chico con una caja, marcadores y tapitas. Por la ventana pasan planetas de crayón y un marciano; si llueve, caen meteoritos. De noche alumbra la linterna y brillan las estrellitas.",
+  "estilo": "Animada",
+  "temas": [
+    "Juegos",
+    "Clima"
+  ],
+  "acento": "#F0A04C",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2027-01-02"
+}

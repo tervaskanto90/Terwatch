@@ -1,0 +1,16 @@
+{
+  "id": "marea",
+  "nombre": "Marea",
+  "descripcion": "El agua sube y baja dos veces por día siguiendo a la luna. Con marea alta el bote flota y se tapa el castillo; con marea baja queda en seco y sale a pasear el cangrejo.",
+  "estilo": "Animada",
+  "temas": [
+    "Clima",
+    "Animales"
+  ],
+  "acento": "#3CB8CC",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2027-01-02"
+}

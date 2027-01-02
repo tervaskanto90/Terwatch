@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Casa de muñecas (WFF 4). Cuarto prendido según la hora; el duende marca los minutos recorriendo los tres pisos.
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="casa" x="0" y="0" width="450" height="450"><Image resource="casa"/></PartImage>
+        <PartImage name="oscuro" x="0" y="0" width="450" height="450" alpha="0"><Image resource="oscuro"/><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/></PartImage>
+        <PartImage name="hu0" x="320" y="20" width="30" height="30" pivotX="0.5" pivotY="0.5"><Image resource="humo"/><Transform target="x" value="320 + fract([SECOND_MILLISECOND] / 6 + 0) * 12"/><Transform target="y" value="26 - fract([SECOND_MILLISECOND] / 6 + 0) * 30"/><Transform target="alpha" value="(1 - fract([SECOND_MILLISECOND] / 6 + 0)) * 200"/></PartImage>
+        <PartImage name="hu1" x="320" y="20" width="30" height="30" pivotX="0.5" pivotY="0.5"><Image resource="humo"/><Transform target="x" value="320 + fract([SECOND_MILLISECOND] / 6 + 0.33) * 12"/><Transform target="y" value="26 - fract([SECOND_MILLISECOND] / 6 + 0.33) * 30"/><Transform target="alpha" value="(1 - fract([SECOND_MILLISECOND] / 6 + 0.33)) * 200"/></PartImage>
+        <PartImage name="hu2" x="320" y="20" width="30" height="30" pivotX="0.5" pivotY="0.5"><Image resource="humo"/><Transform target="x" value="320 + fract([SECOND_MILLISECOND] / 6 + 0.66) * 12"/><Transform target="y" value="26 - fract([SECOND_MILLISECOND] / 6 + 0.66) * 30"/><Transform target="alpha" value="(1 - fract([SECOND_MILLISECOND] / 6 + 0.66)) * 200"/></PartImage>
+        <PartImage name="cu1" x="57" y="116" width="84" height="76" alpha="0"><Image resource="cu1"/><Transform target="alpha" value="[HOUR_0_11] == 1 ? 255 : 0"/></PartImage>
+        <PartImage name="cu2" x="141" y="116" width="84" height="76" alpha="0"><Image resource="cu2"/><Transform target="alpha" value="[HOUR_0_11] == 2 ? 255 : 0"/></PartImage>
+        <PartImage name="cu3" x="225" y="116" width="84" height="76" alpha="0"><Image resource="cu3"/><Transform target="alpha" value="[HOUR_0_11] == 3 ? 255 : 0"/></PartImage>
+        <PartImage name="cu4" x="309" y="116" width="84" height="76" alpha="0"><Image resource="cu4"/><Transform target="alpha" value="[HOUR_0_11] == 4 ? 255 : 0"/></PartImage>
+        <PartImage name="cu5" x="57" y="192" width="84" height="76" alpha="0"><Image resource="cu5"/><Transform target="alpha" value="[HOUR_0_11] == 5 ? 255 : 0"/></PartImage>
+        <PartImage name="cu6" x="141" y="192" width="84" height="76" alpha="0"><Image resource="cu6"/><Transform target="alpha" value="[HOUR_0_11] == 6 ? 255 : 0"/></PartImage>
+        <PartImage name="cu7" x="225" y="192" width="84" height="76" alpha="0"><Image resource="cu7"/><Transform target="alpha" value="[HOUR_0_11] == 7 ? 255 : 0"/></PartImage>
+        <PartImage name="cu8" x="309" y="192" width="84" height="76" alpha="0"><Image resource="cu8"/><Transform target="alpha" value="[HOUR_0_11] == 8 ? 255 : 0"/></PartImage>
+        <PartImage name="cu9" x="57" y="268" width="84" height="76" alpha="0"><Image resource="cu9"/><Transform target="alpha" value="[HOUR_0_11] == 9 ? 255 : 0"/></PartImage>
+        <PartImage name="cu10" x="141" y="268" width="84" height="76" alpha="0"><Image resource="cu10"/><Transform target="alpha" value="[HOUR_0_11] == 10 ? 255 : 0"/></PartImage>
+        <PartImage name="cu11" x="225" y="268" width="84" height="76" alpha="0"><Image resource="cu11"/><Transform target="alpha" value="[HOUR_0_11] == 11 ? 255 : 0"/></PartImage>
+        <PartImage name="cu12" x="309" y="268" width="84" height="76" alpha="0"><Image resource="cu12"/><Transform target="alpha" value="[HOUR_0_11] == 0 ? 255 : 0"/></PartImage>
+        <PartImage name="du0" x="57" y="292" width="34" height="46" alpha="0"><Image resource="duende0"/><Transform target="x" value="61 + (([MINUTE] + [SECOND_MILLISECOND] / 60) % 20) / 20 * 296"/><Transform target="y" value="292 - floor([MINUTE] / 20) * 76"/><Transform target="alpha" value="floor([SECOND_MILLISECOND] * 2) % 2 == 0 ? 255 : 0"/></PartImage>
+        <PartImage name="du1" x="57" y="292" width="34" height="46" alpha="0"><Image resource="duende1"/><Transform target="x" value="61 + (([MINUTE] + [SECOND_MILLISECOND] / 60) % 20) / 20 * 296"/><Transform target="y" value="292 - floor([MINUTE] / 20) * 76"/><Transform target="alpha" value="floor([SECOND_MILLISECOND] * 2) % 2 == 1 ? 255 : 0"/></PartImage>
+        <PartImage name="paredes" x="0" y="0" width="450" height="450"><Image resource="paredes"/></PartImage>
+        <PartText name="hora" x="145" y="41" width="160" height="60"><Text align="CENTER"><Font family="hora" size="48" color="#C83C6C"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText>
+        <PartText name="fecha_s" x="125" y="374" width="200" height="34" alpha="210"><Text align="CENTER"><Font family="letra" size="25" color="#4C2008"><Upper><Template>%s %d<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template></Upper></Font></Text></PartText>
+        <PartText name="fecha" x="125" y="372" width="200" height="34"><Text align="CENTER"><Font family="letra" size="25" color="#FFF8EC"><Upper><Template>%s %d<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template></Upper></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="amb" x="0" y="0" width="450" height="450"><Image resource="amb"/></PartImage>
+        <PartImage name="prendido" x="57" y="116" width="84" height="76"><Image resource="prendido"/><Transform target="x" value="57 + ((([HOUR_0_11] + 11) % 12) % 4) * 84"/><Transform target="y" value="116 + floor((([HOUR_0_11] + 11) % 12) / 4) * 76"/></PartImage>
+        <PartText name="hora_a" x="145" y="41" width="160" height="60"><Text align="CENTER"><Font family="hora" size="48" color="#FFD8E4"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+    </Scene>
+</WatchFace>

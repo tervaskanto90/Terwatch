@@ -1,0 +1,18 @@
+{
+  "id": "pulperia",
+  "nombre": "Pulpería",
+  "descripcion": "Un almacén de campo por dentro: botellas, guitarra y una mano de truco en el mostrador. El caballo se asoma por la puerta, el farol se prende de noche y el vino de la damajuana baja con la batería.",
+  "estilo": "Animada",
+  "temas": [
+    "Argentina",
+    "Clima",
+    "Animales",
+    "Retro"
+  ],
+  "acento": "#D84C38",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2027-01-02"
+}

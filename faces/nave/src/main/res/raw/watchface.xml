@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nave de cartón (WFF 4). Dibujos a crayón por pasadas; estrellas en cinta; nafta con la batería y kilómetros con los pasos.
+     Las imágenes de res/drawable-nodpi las dibuja scripts/taller (node scripts/taller/taller.cjs <id>): no se editan a mano. -->
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#000000">
+
+        <Group name="activa" x="0" y="0" width="450" height="450">
+        <PartImage name="espacio" x="0" y="0" width="450" height="260"><Image resource="espacio"/></PartImage>
+        <PartImage name="estrellas" x="0" y="0" width="900" height="260"><Image resource="estrellas"/><Transform target="x" value="0 + (fract([SECOND_MILLISECOND] / 20 + 0)) * -450"/></PartImage>
+        <PartImage name="saturno" x="0" y="74" width="150" height="150" pivotX="0.5" pivotY="0.5"><Image resource="saturno"/><Transform target="x" value="420 - fract([SECOND_MILLISECOND] / 30 + 0.1) * 590"/><Transform target="y" value="74 + sin(([SECOND_MILLISECOND] / 6 + 0.1) * 6.283185) * 5"/><Transform target="angle" value="sin(([SECOND_MILLISECOND] / 6 + 0.4) * 6.283185) * 6"/></PartImage>
+        <PartImage name="marciano" x="0" y="104" width="120" height="120" pivotX="0.5" pivotY="0.5"><Image resource="marciano"/><Transform target="x" value="420 - fract([SECOND_MILLISECOND] / 20 + 0.62) * 560"/><Transform target="y" value="104 + sin(([SECOND_MILLISECOND] / 4 + 0.62) * 6.283185) * 16"/><Transform target="angle" value="sin(([SECOND_MILLISECOND] / 4 + 0.9199999999999999) * 6.283185) * 6"/></PartImage>
+        <Group name="meteoros" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="me0" x="300" y="0" width="70" height="70"><Image resource="meteoro"/><Transform target="x" value="390 - fract([SECOND_MILLISECOND] / 3 + 0) * 330"/><Transform target="y" value="fract([SECOND_MILLISECOND] / 3 + 0) * 300 - 40"/></PartImage>
+        <PartImage name="me1" x="300" y="0" width="70" height="70"><Image resource="meteoro"/><Transform target="x" value="430 - fract([SECOND_MILLISECOND] / 3 + 0.33) * 330"/><Transform target="y" value="fract([SECOND_MILLISECOND] / 3 + 0.33) * 300 - 40"/></PartImage>
+        <PartImage name="me2" x="300" y="0" width="70" height="70"><Image resource="meteoro"/><Transform target="x" value="360 - fract([SECOND_MILLISECOND] / 3 + 0.7) * 330"/><Transform target="y" value="fract([SECOND_MILLISECOND] / 3 + 0.7) * 300 - 40"/></PartImage><Transform target="alpha" value="([WEATHER.CONDITION] == 4 || [WEATHER.CONDITION] == 6 || [WEATHER.CONDITION] == 10 || [WEATHER.CONDITION] == 12 || [WEATHER.CONDITION] == 9 || [WEATHER.CONDITION] == 5 || [WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11) ? 255 : 0"/>
+        </Group>
+        <PartImage name="cabina" x="0" y="0" width="450" height="450"><Image resource="cabina"/></PartImage>
+        <PartImage name="fo0" x="62" y="262" width="44" height="44" alpha="0"><Image resource="foco"/><Transform target="alpha" value="fract([SECOND_MILLISECOND] / 4 + 0) &lt; 0.18 ? 230 : 0"/></PartImage>
+        <PartImage name="fo1" x="44" y="304" width="44" height="44" alpha="0"><Image resource="foco"/><Transform target="alpha" value="fract([SECOND_MILLISECOND] / 4 + 0.3) &lt; 0.18 ? 230 : 0"/></PartImage>
+        <PartImage name="fo2" x="344" y="262" width="44" height="44" alpha="0"><Image resource="foco"/><Transform target="alpha" value="fract([SECOND_MILLISECOND] / 4 + 0.5) &lt; 0.18 ? 230 : 0"/></PartImage>
+        <PartImage name="fo3" x="362" y="304" width="44" height="44" alpha="0"><Image resource="foco"/><Transform target="alpha" value="fract([SECOND_MILLISECOND] / 4 + 0.75) &lt; 0.18 ? 230 : 0"/></PartImage>
+        <PartImage name="aguja" x="120" y="376" width="64" height="64" pivotX="0.5" pivotY="0.5"><Image resource="aguja"/><Transform target="angle" value="clamp([BATTERY_PERCENT], 0, 100) * 1.44 - 72 + sin(([SECOND_MILLISECOND] / 1 + 0) * 6.283185) * 2"/></PartImage>
+        <PartText name="km" x="222" y="378" width="100" height="26"><Text align="CENTER"><Font family="letra" size="17" color="#1C6C30"><Template>%d km<Parameter expression="[STEP_COUNT]"/></Template></Font></Text></PartText>
+        <PartText name="hora" x="123" y="262" width="204" height="86"><Text align="CENTER"><Font family="hora" size="66" color="#2438A8"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText>
+        <PartImage name="penumbra" x="0" y="0" width="450" height="450" alpha="0"><Image resource="penumbra"/><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/></PartImage>
+        <PartImage name="brillan" x="0" y="0" width="450" height="450" alpha="0"><Image resource="brillan"/><Transform target="alpha" value="(1 - (clamp([HOUR_0_23_MINUTE] - 6, 0, 1) * clamp(20 - [HOUR_0_23_MINUTE], 0, 1))) * 255"/></PartImage><Variant mode="AMBIENT" target="alpha" value="0"/>
+        </Group>
+        <Group name="ambiente" x="0" y="0" width="450" height="450" alpha="0">
+        <PartImage name="amb" x="0" y="0" width="450" height="450"><Image resource="amb"/></PartImage>
+        <PartText name="hora_a" x="123" y="262" width="204" height="86"><Text align="CENTER"><Font family="hora" size="66" color="#FFF0D0"><Template>%d:%02d<Parameter expression="[HOUR_0_23]"/><Parameter expression="[MINUTE]"/></Template></Font></Text></PartText><Variant mode="AMBIENT" target="alpha" value="255"/>
+        </Group>
+    </Scene>
+</WatchFace>

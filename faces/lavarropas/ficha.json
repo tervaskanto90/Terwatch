@@ -1,0 +1,16 @@
+{
+  "id": "lavarropas",
+  "nombre": "Lavarropas",
+  "descripcion": "Medias, un jean y una remera dan vueltas detrás del vidrio, con agua y espuma. En el último cuarto de cada minuto centrifuga. Si llueve, el cartel avisa que hoy no se cuelga.",
+  "estilo": "Animada",
+  "temas": [
+    "Clima",
+    "Retro"
+  ],
+  "acento": "#48C8F0",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2027-01-02"
+}
