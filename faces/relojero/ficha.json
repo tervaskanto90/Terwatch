@@ -1,0 +1,15 @@
+{
+  "id": "relojero",
+  "nombre": "Relojero",
+  "descripcion": "La mesa de un taller, con un reloj a medio armar: tornillos azules, rubíes, la lupa y tres ruedas que siguen girando. Las agujas son el destornillador y la pinza.",
+  "estilo": "Analógica",
+  "temas": [
+    "Retro"
+  ],
+  "acento": "#D8A848",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2027-01-02"
+}

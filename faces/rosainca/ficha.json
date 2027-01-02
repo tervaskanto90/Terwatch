@@ -1,0 +1,16 @@
+{
+  "id": "rosainca",
+  "nombre": "Rosa del Inca",
+  "descripcion": "La piedra nacional argentina, rosa y con bandas, tallada en cuarenta pétalos que forman una flor. Engarce y agujas de plata.",
+  "estilo": "Analógica",
+  "temas": [
+    "Piedras y metales",
+    "Argentina"
+  ],
+  "acento": "#F0587E",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2027-01-02"
+}

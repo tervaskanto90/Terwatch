@@ -1,0 +1,15 @@
+{
+  "id": "telar",
+  "nombre": "Telar",
+  "descripcion": "Un tejido del norte hecho punto por punto: guardas, rombos y una fila de llamas. Las horas son pompones de lana y las agujas, lanzaderas con el hilo enrollado.",
+  "estilo": "Analógica",
+  "temas": [
+    "Argentina"
+  ],
+  "acento": "#F04A94",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2027-01-02"
+}

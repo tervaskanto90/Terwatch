@@ -1,0 +1,15 @@
+{
+  "id": "volcan",
+  "nombre": "Volcán",
+  "descripcion": "Lava que se enfría en placas de piedra negra. Por las grietas todavía se ve el fuego, que respira despacio y larga chispas.",
+  "estilo": "Analógica",
+  "temas": [
+    "Piedras y metales"
+  ],
+  "acento": "#FF7A2A",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2027-01-02"
+}

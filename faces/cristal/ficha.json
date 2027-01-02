@@ -1,0 +1,15 @@
+{
+  "id": "cristal",
+  "nombre": "Cristal tallado",
+  "descripcion": "El fondo de una copa antigua, tallado a mano en cientos de facetas. Cuando movés la muñeca, los destellos de colores cambian de lugar.",
+  "estilo": "Analógica",
+  "temas": [
+    "Retro"
+  ],
+  "acento": "#7CB8F8",
+  "complicaciones": 0,
+  "ambiente": true,
+  "version": 1,
+  "versionNombre": "1.0",
+  "agregada": "2027-01-02"
+}
