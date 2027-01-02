@@ -110,3 +110,10 @@
 - También se mueven Pileta, Tortuga y Granja. De agujas llegan Obsidiana, Mimbre, Azulejos y Tabaco.
 - En Mis caras ahora aparecen las últimas cinco que miraste, para volver rápido.
 - La app pesa mucho menos: cada cara se baja la primera vez que la ponés, en casa y con la PC prendida, y queda guardada.
+
+## 1.15.0 (27010201) — 2027-01-02
+- 10 caras nuevas: llegamos a 210.
+- En Marea el agua sube y baja dos veces por día con la luna, y el bote flota o queda en la arena.
+- Lavarropas da vueltas la ropa y avisa si no conviene colgar. En Casa de muñecas se prende el cuarto de la hora.
+- También se mueven Pulpería y Nave de cartón. De agujas llegan Volcán, Telar, Rosa del Inca, Cristal tallado y Relojero.
+- En Ajustes, abajo de todo, podés leer qué trajo cada versión.
