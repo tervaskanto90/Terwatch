@@ -52,6 +52,11 @@ class Catalogo(ctx: Context) {
         ids.map { it.trim() }.filter { it.isNotEmpty() }.mapNotNull { id -> runCatching { leerFicha(id) }.getOrNull() }
     }
 
+    /** Qué trajo cada versión, de la más nueva a la más vieja. */
+    suspend fun novedades(hasta: Long): List<NovedadesDeVersion> = withContext(Dispatchers.IO) {
+        runCatching { leerNovedades(assets.open("novedades.md").bufferedReader().use { it.readText() }, hasta) }.getOrDefault(emptyList())
+    }
+
     fun cara(id: String): Cara? = caras.firstOrNull { it.id == id }
     fun porPaquete(paquete: String): Cara? = caras.firstOrNull { it.paquete == paquete }
 

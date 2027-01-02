@@ -65,6 +65,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -630,6 +631,26 @@ fun Ajustes(
                 estilo = Ter.tipo.cuerpo, color = if (r != null) TerColor.texto else TerColor.texto2,
             )
             Texto("Caras en la app: ${modelo.catalogo.caras.size}", estilo = Ter.tipo.cuerpo)
+        }
+        QueTrajo(modelo)
+    }
+}
+
+/** Las novedades de la última versión y, si las pedís, las de las anteriores de a cinco. */
+@Composable
+private fun QueTrajo(modelo: Modelo) {
+    val versiones by produceState(emptyList<NovedadesDeVersion>()) { value = modelo.catalogo.novedades(modelo.version.second) }
+    var cuantas by rememberSaveable { mutableIntStateOf(1) }
+    if (versiones.isEmpty()) return
+    Seccion("QUÉ TRAJO CADA VERSIÓN") {
+        versiones.take(cuantas).forEach { v ->
+            Column(verticalArrangement = Arrangement.spacedBy(TerEspacio.e1)) {
+                Texto(v.nombre + if (v.fecha.isEmpty()) "" else " · ${v.fecha}", estilo = Ter.tipo.cuerpo)
+                v.lineas.forEach { Texto("– $it", estilo = Ter.tipo.chico, color = TerColor.texto2) }
+            }
+        }
+        if (cuantas < versiones.size) {
+            Boton("Ver anteriores", { cuantas += 5 }, variante = Variante.Secundario, tamano = TerControl.medio)
         }
     }
 }

@@ -117,6 +117,14 @@ done
 if [ -n "$SOLO" ]; then echo "Listo: ${#CARAS[@]} caras validadas (no armé las apps)."; exit 0; fi
 printf '%s\n' "${CARAS[@]}" > "$ASSETS/lista.txt"
 
+# Qué trajo cada versión, para leerlo en Ajustes (Novedades.kt). La de ahora todavía no está en docs/CHANGELOG.md
+# (publicar.sh la anota al final): sale de docs/NOVEDADES.txt, si hay notas escritas.
+{
+  cat docs/CHANGELOG.md 2>/dev/null || true
+  printf '\n## %s (%s) — %s\n' "$VERSION" "$CODIGO" "$(date +%Y-%m-%d)"
+  sed '/^[[:space:]]*#/d; /^[[:space:]]*$/d; s/^[[:space:]]*[-·*]*[[:space:]]*/- /' docs/NOVEDADES.txt 2>/dev/null || true
+} > salida/assets/novedades.md
+
 # 5. Apps
 "${GRADLE[@]}" :wear:assembleRelease :phone:assembleRelease
 cp wear/build/outputs/apk/release/wear-release.apk salida/terwatch-reloj.apk
